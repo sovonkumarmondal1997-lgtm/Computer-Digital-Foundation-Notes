@@ -1,0 +1,1571 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>03 — Hardware, Software, Firmware and Data | Learning note</title><style>:root{color-scheme:light;--bg:#fff;--panel:#f7f7f8;--surface:#f3f4f6;--text:#202123;--muted:#565b65;--border:#dedfe3;--accent:#087f69;--accent-bg:#e9f6f1;--hw:#2563a7;--hwbg:#eaf2fc;--sw:#7541af;--swbg:#f2ebfb;--fw:#925900;--fwbg:#fff3db;--data:#20794b;--databg:#e7f5ed;--warning:#b33a36;--warnbg:#fff0ee;--shadow:0 1px 3px #00000009;--header:66px}html[data-theme=dark]{color-scheme:dark;--bg:#212121;--panel:#272727;--surface:#303030;--text:#ececec;--muted:#b6b8c0;--border:#46464b;--accent:#75d5b7;--accent-bg:#173b32;--hw:#86baff;--hwbg:#21364d;--sw:#c9a6ff;--swbg:#3a2c50;--fw:#f5c66d;--fwbg:#49391f;--data:#80d5a5;--databg:#203e30;--warning:#f4a19b;--warnbg:#4a2927;--shadow:none}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.73 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}button,input{font:inherit}button{color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px 13px;cursor:pointer;font-size:14px;font-weight:550;min-height:38px}button:hover:not(:disabled){background:var(--surface)}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:10px;z-index:20;background:var(--bg);padding:10px}.topbar{height:var(--header);position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:650;line-height:1.25}.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}.brandmark{height:40px;width:40px;border-radius:11px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent);font-weight:750;font-size:16px}.tools{display:flex;gap:8px;align-items:center}#nav-toggle{display:none}#reading-progress{height:3px;background:var(--accent);width:0;position:fixed;top:calc(var(--header) - 1px);z-index:8;pointer-events:none}.layout{display:grid;grid-template-columns:278px minmax(0,1fr);max-width:1600px;margin:auto}aside{border-right:1px solid var(--border);background:var(--panel);height:calc(100vh - var(--header));position:sticky;top:var(--header);overflow:auto;padding:24px 13px 30px}nav a{display:block;text-decoration:none;color:var(--muted);font-size:12px;line-height:1.4;padding:6px 9px;border-radius:6px;margin:1px 0}nav a.major{font-weight:650;color:var(--text);font-size:13px;margin-top:8px}nav a.sub{padding-left:19px}nav a:hover,nav a.active{background:var(--accent-bg);color:var(--accent)}.navtitle{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:0 9px 5px}main{max-width:900px;width:100%;margin:0 auto;padding:44px 42px 80px;min-width:0}h1,h2,h3,h4,h5{line-height:1.3;letter-spacing:-.02em;font-weight:680;color:var(--text)}h1{font-size:clamp(29px,4vw,42px);margin:0 0 25px}h2{font-size:clamp(23px,3vw,29px);margin:34px 0 16px}h3{font-size:21px;margin:29px 0 12px}h4{font-size:18px;margin:23px 0 10px}h5{font-size:17px}p{margin:11px 0 16px}ul{padding-left:24px;margin:10px 0 20px}li{margin:4px 0}hr{border:0;border-top:1px solid var(--border);margin:35px 0 28px}strong{font-weight:650}code{font:0.88em ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--surface);border-radius:4px;padding:2px 5px}pre{background:var(--surface);border:1px solid var(--border);padding:15px 17px;border-radius:10px;overflow:auto;margin:15px 0 20px}pre code{padding:0;background:transparent;font-size:14px;white-space:pre}.table-scroll{overflow:auto;max-width:100%;margin:17px 0 24px;border:1px solid var(--border);border-radius:9px;background:var(--bg);box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;text-align:left}th,td{padding:12px 13px;vertical-align:top;border-bottom:1px solid var(--border);min-width:75px}th{font-weight:650;background:var(--surface)}td:first-child{font-weight:540}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:var(--panel)}.visual{margin:20px 0 26px;border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--bg);box-shadow:var(--shadow)}figure{margin:0}figcaption{font-size:13px;color:var(--muted);margin-top:13px;line-height:1.5;text-align:center}.diagram svg{width:100%;max-width:640px;display:block;margin:auto;height:auto;overflow:visible}.diagram text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.diagram text.chiptext{fill:#f8fafc}.sbox{stroke:var(--border);stroke-width:1.3;fill:var(--surface)}.hardware{--type:var(--hw);--typebg:var(--hwbg)}.software{--type:var(--sw);--typebg:var(--swbg)}.firmware{--type:var(--fw);--typebg:var(--fwbg)}.data{--type:var(--data);--typebg:var(--databg)}.warning{--type:var(--warning);--typebg:var(--warnbg)}.sbox.hardware,.sbox.software,.sbox.firmware,.sbox.data,.sbox.warning{fill:var(--typebg);stroke:var(--type)}.connector{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.arrowhead{fill:var(--muted)}.pin{fill:#94a3b8}.icon{display:block;width:34px;height:34px;flex:none;color:inherit}.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:17px 15px;border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:var(--panel);min-width:0}.tile strong{font-size:16px}.tile span{font-size:14px;color:var(--muted);line-height:1.5}.tile .icon{color:var(--type,var(--muted));width:44px;height:44px;margin-bottom:6px}.tile.hardware,.tile.software,.tile.firmware,.tile.data{background:var(--typebg);border-color:color-mix(in srgb,var(--type),transparent 67%)}.lineitems{padding:3px 16px}.lineitem{display:flex;align-items:center;gap:15px;padding:15px 0;line-height:1.55;font-size:14px}.lineitem+.lineitem{border-top:1px solid var(--border)}.lineitem strong{display:block;font-size:16px;margin-bottom:4px}.lineitem small{color:var(--muted);font-size:13px}.iconwell{background:var(--typebg,var(--surface));color:var(--type,var(--muted));border-radius:10px;width:74px;height:62px;display:grid;place-items:center;flex:none}.iconwell .icon{width:43px;height:43px}.flow>.tile{max-width:490px;width:100%;margin:0 auto}.flow .tilegrid{max-width:100%;margin:0 auto}.down{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:25px;color:var(--muted);line-height:1.2;margin:6px 0}.down span{font-size:12px;margin:4px 0 3px}.items{display:flex;gap:9px;margin:7px 0}.items span{background:var(--surface);padding:9px;border:1px solid var(--border);border-radius:7px}.equation{font:600 28px/1.5 ui-monospace,Consolas,monospace;text-align:center;margin:18px 0}.interactive h4,.interactive h3{margin:0 0 12px}.segmented{display:flex;gap:3px;background:var(--surface);padding:4px;border:1px solid var(--border);border-radius:10px}.segmented button{flex:1;min-width:0;background:transparent;border-color:transparent;padding:8px 5px}.segmented button[aria-pressed=true]{background:var(--bg);border-color:var(--border);box-shadow:var(--shadow);color:var(--accent)}.sim-result{text-align:center;background:var(--panel);padding:20px 12px;margin-top:13px;border-radius:10px}.sim-result .icon{margin:0 auto 8px;width:49px;height:49px;color:var(--accent)}.sim-result h5{font-size:20px;margin:9px 0}.sim-result p{font-size:14px;margin:8px 0 0;color:var(--muted)}.quizhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.quizhead h4{margin:0}.quizhead span{color:var(--muted);font-size:13px;white-space:nowrap}progress{display:block;width:100%;height:7px;accent-color:var(--accent);margin:14px 0 5px;border:0;background:var(--surface);border-radius:9px;overflow:hidden}progress::-webkit-progress-bar{background:var(--surface)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.question{border:0;border-bottom:1px solid var(--border);padding:13px 0 17px;margin:0;min-inline-size:0}.question legend{font-weight:600;padding:12px 0 0;font-size:14px;line-height:1.5;max-width:100%}.options{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.options label{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;min-height:37px}.options label:has(input:checked){background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}input[type=radio]{accent-color:var(--accent);margin:0;width:16px;height:16px}.feedback{font-size:13px;margin:10px 0 0;padding:9px 11px;border-radius:7px}.feedback.correct{background:var(--accent-bg);color:var(--accent)}.feedback.wrong{background:var(--warnbg);color:var(--warning)}.quiz-result{margin:15px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 15px}.quiz-result strong{font-size:22px}.quiz-result p{font-size:13px;margin:4px 0}.actions{display:flex;gap:10px;margin-top:16px}.primary{flex:1;background:var(--text);color:var(--bg);border-color:var(--text)}.primary:hover:not(:disabled){background:var(--accent);color:var(--bg);border-color:var(--accent)}.step{display:flex;gap:13px;align-items:center;padding:10px 0;font-size:14px;position:relative}.step:not(:last-child){margin-bottom:13px}.step:not(:last-child)::after{content:'↓';position:absolute;left:11px;bottom:-15px;color:var(--muted)}.stepno{border-radius:50%;background:var(--surface);width:32px;height:32px;display:grid;place-items:center;flex:none;font-weight:650}.summary-sub{font-weight:600}.notice{padding:12px;border:1px solid var(--border);border-radius:8px}.brand,.tools{min-width:0}[hidden]{display:none!important}@media(max-width:1000px){.layout{grid-template-columns:240px minmax(0,1fr)}main{padding:34px 25px 60px}}@media(max-width:760px){:root{--header:60px}#nav-toggle{display:inline-block}.layout{display:block}aside{display:none;position:fixed;top:var(--header);left:0;bottom:0;width:min(90vw,320px);z-index:7;box-shadow:0 8px 24px #0003}aside.open{display:block}main{padding:26px 19px 55px}.topbar{padding:0 11px}.brandmark{width:34px;height:34px}.brand{font-size:13px}.brand small{font-size:10px}.tools{gap:5px}.tools button{font-size:12px;padding:5px 8px}.visual{padding:12px}.lineitems{padding:2px 12px}th,td{padding:9px 10px}table{min-width:430px;font-size:13px}.diagram{padding:8px}.tile{padding:12px 8px}.tile span{font-size:13px}.tile strong{font-size:15px}}@media(max-width:400px){.brandmark{display:none}.tools button{padding:5px 6px}.brand small{display:none}.tilegrid{gap:8px}.lineitem{gap:10px}.iconwell{width:54px;height:52px}.iconwell .icon{width:32px;height:32px}.options{gap:5px}.options label{padding:6px 8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{:root,html[data-theme=dark]{color-scheme:light;--bg:#fff;--panel:#f8f8f8;--surface:#f1f1f1;--text:#111;--muted:#555;--border:#ccc;--accent:#087f69;--accent-bg:#edf7f3;--hw:#2563a7;--hwbg:#eaf2fc;--sw:#7541af;--swbg:#f2ebfb;--fw:#925900;--fwbg:#fff3db;--data:#20794b;--databg:#e7f5ed;--warning:#b33a36;--warnbg:#fff0ee}body{font-size:11pt}.topbar,aside,#reading-progress,.skip,.actions,.segmented{display:none!important}.layout{display:block}main{max-width:none;padding:0}h2,h3,h4{break-after:avoid}figure,.tile,.lineitem,fieldset,tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table{min-width:0;font-size:10pt}thead{display:table-header-group}.visual{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.interactive{break-inside:auto}.diagram svg{max-width:480px}hr{margin:20px 0}.question{padding:6px 0}pre{white-space:pre-wrap}}
+.diagram-scroll{overflow-x:auto;max-width:100%;border-radius:6px}.diagram-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.diagram-scroll svg{min-width:465px}.diagram-scroll::after{content:'Scroll horizontally to view the full diagram';display:block;font-size:11px;color:var(--muted);text-align:left;margin:5px 0 0;position:sticky;left:0}}@media print{.diagram-scroll{overflow:visible}.diagram-scroll svg{min-width:0}.diagram-scroll::after{content:none}}
+</style></head><body><a class="skip" href="#top">Skip to lesson</a><header class="topbar"><div class="brand"><span class="brandmark">03</span><span>Computer Fundamentals<small>Interactive learning note</small></span></div><div class="tools"><button id="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button><button id="theme" type="button" aria-label="Toggle light or dark theme">Theme: Auto</button><button id="print" type="button">Print</button></div></header><div id="reading-progress" aria-hidden="true"></div><div class="layout"><aside id="sidebar"><nav aria-label="Lesson contents"><div class="navtitle">IN THIS LESSON</div><a class="major" href="#top">Lesson overview</a><a class="major" href="#section-1-introduction-and-learning-contract">1. Introduction and learning contract</a><a class="sub" href="#section-1-1-prerequisites">1.1 Prerequisites</a><a class="sub" href="#section-1-2-observable-learning-objectives">1.2 Observable learning objectives</a><a class="major" href="#section-2-four-functional-categories">2. Four functional categories</a><a class="sub" href="#section-2-1-the-essential-comparison">2.1 The essential comparison</a><a class="sub" href="#section-2-2-one-task-four-categories">2.2 One task, four categories</a><a class="major" href="#section-3-hardware-the-physical-resources">3. Hardware — the physical resources</a><a class="sub" href="#section-3-1-common-components-and-responsibilities">3.1 Common components and responsibilities</a><a class="sub" href="#section-3-2-how-hardware-participates-in-a-computation">3.2 How hardware participates in a computation</a><a class="sub" href="#section-3-3-common-hardware-reasoning-errors">3.3 Common hardware reasoning errors</a><a class="major" href="#section-4-software-instructions-and-behavior">4. Software — instructions and behavior</a><a class="sub" href="#section-4-1-software-categories-at-this-learning-level">4.1 Software categories at this learning level</a><a class="sub" href="#section-4-2-from-stored-instructions-to-useful-behavior">4.2 From stored instructions to useful behavior</a><a class="sub" href="#section-4-3-software-does-not-exist-independently-of-representation">4.3 Software does not exist independently of representation</a><a class="major" href="#section-5-firmware-specialized-software-for-devices">5. Firmware — specialized software for devices</a><a class="sub" href="#section-5-1-why-firmware-exists">5.1 Why firmware exists</a><a class="sub" href="#section-5-2-nonvolatile-memory-and-updateability">5.2 Nonvolatile memory and updateability</a><a class="sub" href="#section-5-3-platform-firmware-and-startup-awareness-only">5.3 Platform firmware and startup (awareness only)</a><a class="sub" href="#section-5-4-driver-versus-firmware">5.4 Driver versus firmware</a><a class="sub" href="#section-5-5-why-changing-firmware-is-outside-this-lesson">5.5 Why changing firmware is outside this lesson</a><a class="major" href="#section-6-data-represented-information">6. Data — represented information</a><a class="sub" href="#section-6-1-data-and-its-physical-medium">6.1 Data and its physical medium</a><a class="sub" href="#section-6-2-configuration-files-influence-behavior-without-necessarily-being-programs">6.2 Configuration files influence behavior without necessarily being programs</a><a class="sub" href="#section-6-3-executables-representation-versus-role">6.3 Executables: representation versus role</a><a class="major" href="#section-7-how-the-categories-cooperate-in-an-everyday-task">7. How the categories cooperate in an everyday task</a><a class="sub" href="#section-7-1-opening-an-editor">7.1 Opening an editor</a><a class="sub" href="#section-7-2-opening-editing-and-saving-a-document">7.2 Opening, editing and saving a document</a><a class="sub" href="#section-7-3-what-can-actually-be-observed">7.3 What can actually be observed?</a><a class="major" href="#section-8-guided-learning-and-safe-practical-work">8. Guided learning and safe practical work</a><a class="sub" href="#section-8-1-environment-and-safety-check">8.1 Environment and safety check</a><a class="sub" href="#section-8-2-guided-classification-worksheet-original-twelve-items">8.2 Guided classification worksheet — original twelve items</a><a class="sub" href="#section-8-3-guided-observation-one-safe-note">8.3 Guided observation — one safe note</a><a class="sub" href="#section-8-4-resolve-one-uncertainty-using-documentation">8.4 Resolve one uncertainty using documentation</a><a class="major" href="#section-9-engineering-applications-trade-offs-and-safe-fault-reasoning">9. Engineering applications, trade-offs and safe fault reasoning</a><a class="sub" href="#section-9-1-why-classification-matters-in-engineering">9.1 Why classification matters in engineering</a><a class="sub" href="#section-9-2-different-changes-have-different-risks">9.2 Different changes have different risks</a><a class="sub" href="#section-9-3-downstream-relevance">9.3 Downstream relevance</a><a class="sub" href="#section-9-4-engineering-habit-to-develop-now">9.4 Engineering habit to develop now</a><a class="major" href="#section-10-independent-practice-and-fresh-assessment">10. Independent practice and fresh assessment</a><a class="sub" href="#section-10-1-fresh-12-item-classification-exercise">10.1 Fresh 12-item classification exercise</a><a class="sub" href="#section-10-2-independent-troubleshooting-explanation">10.2 Independent troubleshooting explanation</a><a class="sub" href="#section-10-3-independent-transfer-to-a-new-task">10.3 Independent transfer to a new task</a><a class="sub" href="#section-10-4-answer-guidance">10.4 Answer guidance</a><a class="major" href="#section-11-knowledge-assessment-and-misconception-correction">11. Knowledge assessment and misconception correction</a><a class="sub" href="#section-11-1-answer-guidance">11.1 Answer guidance</a><a class="sub" href="#section-11-2-correct-common-misconceptions">11.2 Correct common misconceptions</a><a class="major" href="#section-complete-lesson-summary">Complete lesson summary</a></nav></aside><main id="lesson"><h1 id="top">03 — Hardware, Software, Firmware and Data</h1>
+<p><strong>Source file:</strong> <code>03-hardware-software-firmware-and-data.md</code><br/>
+<strong>Discipline:</strong> Computer Fundamentals<br/>
+<strong>Stage:</strong> Computer &amp; Digital Foundation<br/>
+<strong>Module:</strong> 01 — Computer Systems and Digital Literacy<br/>
+<strong>Difficulty:</strong> Beginner</p>
+<p>This lesson explains the four fundamental categories of a computer system, how they work together, and why understanding their differences is important for engineers.</p>
+<p>The following explanation follows the original file's Sections 1–11, including their headings, concepts, diagrams, tables and practical exercises, in simplified language. The final section covering mastery verification, learning notes, remediation records and the next learning action has been excluded as requested.</p>
+<hr/>
+<h2 id="section-1-introduction-and-learning-contract">1. Introduction and learning contract</h2>
+<p>Imagine that you open Notepad on your laptop, type a sentence and save it.</p>
+<div class="visual tilegrid"><div class="tile hardware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="19" rx="2" width="20" x="6" y="3"></rect><path d="M6 22 2 28h28l-4-6M12 25h8"></path></svg><strong>Hardware</strong><span>Physical equipment that makes the task possible.</span></div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="26" x="3" y="4"></rect><path d="M3 11h26M7 8h1m3 0h1m3 0h1M8 16h16M8 21h11"></path></svg><strong>Software</strong><span>Programs that provide functionality and instructions.</span></div><div class="tile firmware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg><strong>Firmware</strong><span>Specialized software that helps control devices.</span></div><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg><strong>Data</strong><span>Information that is processed, displayed or stored.</span></div></div>
+<p>When you perform this simple activity, all four categories participate.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Category</th>
+<th scope="col">Role in the activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>Keyboard, CPU, RAM, screen and storage device</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Notepad and the operating system</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Specialized instructions supporting platform or device operation</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>The sentence you type and save</td>
+</tr>
+</tbody>
+</table></div>
+<p>Understanding these categories helps engineers identify where a problem might exist instead of randomly replacing hardware or changing software.</p>
+<h3 id="section-1-1-prerequisites">1.1 Prerequisites</h3>
+<p>This lesson builds upon the previous two lessons about computation and the IPOS model.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Readiness question</th>
+<th scope="col">Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is a program?</td>
+<td>A set of instructions expressed for computer execution.</td>
+</tr>
+<tr>
+<td>What is computation?</td>
+<td>Performing operations on represented information according to rules.</td>
+</tr>
+<tr>
+<td>Is displayed text necessarily saved?</td>
+<td>No. Displaying and saving are different operations.</td>
+</tr>
+<tr>
+<td>Is an expected result an actual observation?</td>
+<td>No. You must perform the activity to verify the result.</td>
+</tr>
+<tr>
+<td>Where should you practise?</td>
+<td>In an authorized local workspace using disposable practice data and ordinary permissions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>You do not need programming knowledge, electronics knowledge or administrator access for this lesson.</p>
+<h3 id="section-1-2-observable-learning-objectives">1.2 Observable learning objectives</h3>
+<p>After understanding this lesson, you should be able to:</p>
+<ul>
+<li>Define hardware, software, firmware and data.</li>
+<li>Classify different computer components correctly.</li>
+<li>Understand why firmware is a type of software.</li>
+<li>Understand the relationship between hardware, applications, operating systems, drivers and data.</li>
+<li>Understand how a stored program becomes a running program.</li>
+<li>Identify possible problem layers when troubleshooting a computer.</li>
+<li>Understand the difference between actual observations and assumptions.</li>
+</ul>
+<p>Detailed CPU execution, firmware development, device drivers, boot mechanisms and electronic circuits are outside this lesson's scope.</p>
+<hr/>
+<h2 id="section-2-four-functional-categories">2. Four functional categories</h2>
+<h3 id="section-2-1-the-essential-comparison">2.1 The essential comparison</h3>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">What it means</th>
+<th scope="col">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>Physical components of a computer</td>
+<td>CPU, RAM, keyboard</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Programs and instructions that provide computing functionality</td>
+<td>Windows, Chrome, Notepad</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Specialized software associated with device or platform control</td>
+<td>Startup firmware, SSD controller firmware</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Information represented for processing or storage</td>
+<td>Text, images, settings</td>
+</tr>
+</tbody>
+</table></div>
+<h4>How these categories are related</h4>
+<figure class="visual diagram"><div aria-label="Computer system: hardware, software including firmware, and data" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Computer system: hardware, software including firmware, and data" role="img" viewbox="0 0 620 390"><title>Computer system: hardware, software including firmware, and data</title><defs><marker id="ar1" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox neutral" height="370" rx="9" stroke-dasharray="6 4" width="600" x="10" y="10"></rect><text class="" font-size="19" font-weight="650" text-anchor="middle" x="310" y="39">Computer system</text><rect class="sbox hardware" height="70" rx="9" width="570" x="25" y="57"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="88.0">Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="109.0">CPU · RAM · physical devices</text><rect class="sbox software" height="220" rx="9" width="355" x="25" y="143"></rect><text class="" font-size="19" font-weight="650" text-anchor="middle" x="202" y="173">Software</text><rect class="sbox software" height="60" rx="9" width="323" x="41" y="188"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="202.5" y="223.0">OS · Apps · Drivers</text><rect class="sbox firmware" height="82" rx="9" width="323" x="41" y="264"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="202.5" y="301.0">Firmware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="202.5" y="322.0">Specialized software</text><rect class="sbox data" height="220" rx="9" width="201" x="394" y="143"></rect><text class="" font-size="19" font-weight="650" text-anchor="middle" x="494" y="183">Data</text><text class="" font-size="16" font-weight="400" text-anchor="middle" x="494" y="223">Text</text><text class="" font-size="16" font-weight="400" text-anchor="middle" x="494" y="257">Images</text><text class="" font-size="16" font-weight="400" text-anchor="middle" x="494" y="291">Settings</text></svg></div><figcaption>Conceptual classification by functional role. Software can also be represented and handled as data.</figcaption></figure>
+<p>There are two extremely important points:</p>
+<p><strong>Firmware is a specialized type of software.</strong> It is not a separate category of physical equipment.</p>
+<p><strong>Software can also be treated as data.</strong> For example, when you copy a program file from one storage device to another, the computer treats its contents as information being transferred.</p>
+<p>Consider an SSD containing Windows, photographs and configuration files.</p>
+<div class="visual lineitems"><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="26" rx="3" width="22" x="5" y="3"></rect><rect height="11" rx="2" width="14" x="9" y="8"></rect><path d="M9 24h14m-9 0v3m4-3v3"></path></svg></div><div><strong>SSD — Hardware</strong><div>Physical storage device containing represented information.</div></div></div><div class="lineitem software"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="26" x="3" y="4"></rect><path d="M3 11h26M7 8h1m3 0h1m3 0h1M8 16h16M8 21h11"></path></svg></div><div><strong>Windows installation</strong><div>Software stored as information</div></div></div><div class="lineitem data"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="22" rx="3" width="26" x="3" y="5"></rect><circle cx="10" cy="12" r="2"></circle><path d="m5 24 8-8 5 5 4-4 6 7"></path></svg></div><div><strong>Photograph</strong><div>Data</div></div></div><div class="lineitem data"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="24" x="4" y="4"></rect><path d="M9 10h14M9 16h14M9 22h14"></path><circle cx="14" cy="10" fill="currentColor" r="2"></circle><circle cx="20" cy="16" fill="currentColor" r="2"></circle><circle cx="12" cy="22" fill="currentColor" r="2"></circle></svg></div><div><strong>Configuration file</strong><div>Data containing settings</div></div></div></div>
+<p>The physical SSD is hardware, but the information stored inside it is not itself a hardware component.</p>
+<h3 id="section-2-2-one-task-four-categories">2.2 One task, four categories</h3>
+<p>Suppose you open a document containing the sentence <code>Learning computing</code>.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Object</th>
+<th scope="col">Classification</th>
+<th scope="col">Why?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display panel</td>
+<td>Hardware</td>
+<td>It is physical output equipment.</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>Hardware</td>
+<td>Physical circuits perform operations.</td>
+</tr>
+<tr>
+<td>Text editor</td>
+<td>Software</td>
+<td>It provides editing functionality.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Software</td>
+<td>It manages computing resources.</td>
+</tr>
+<tr>
+<td>Platform startup firmware</td>
+<td>Firmware</td>
+<td>It supports initialization and platform control.</td>
+</tr>
+<tr>
+<td>Document text</td>
+<td>Data</td>
+<td>It is information processed by the application.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Difference between functional categories and IPOS</h4>
+<p>The IPOS model explains <strong>what role something plays in a task</strong>. Hardware, software, firmware and data explain <strong>what kind of thing it is</strong>.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Object</th>
+<th scope="col">Functional category</th>
+<th scope="col">IPOS role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard</td>
+<td>Hardware</td>
+<td>Input</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Hardware</td>
+<td>Processing</td>
+</tr>
+<tr>
+<td>Monitor</td>
+<td>Hardware</td>
+<td>Output</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>Hardware</td>
+<td>Storage</td>
+</tr>
+<tr>
+<td>Text document</td>
+<td>Data</td>
+<td>Input, output or stored information, depending on the task</td>
+</tr>
+</tbody>
+</table></div>
+<p>These two models complement each other.</p>
+<hr/>
+<h2 id="section-3-hardware-the-physical-resources">3. Hardware — the physical resources</h2>
+<p>Hardware refers to the physical equipment and electronic components of a computing system.</p>
+<p>These components provide the resources necessary to execute software, hold information and communicate with other devices.</p>
+<h3 id="section-3-1-common-components-and-responsibilities">3.1 Common components and responsibilities</h3>
+<div class="visual lineitems"><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg></div><div><strong>CPU — Central Processing Unit</strong><div>Executes general-purpose instructions and performs computational operations.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="14" rx="2" width="28" x="2" y="8"></rect><path d="M5 22v4m5-4v4m5-4v4m5-4v4m5-4v4"></path><rect height="7" width="5" x="6" y="11"></rect><rect height="7" width="5" x="14" y="11"></rect><rect height="7" width="5" x="22" y="11"></rect></svg></div><div><strong>RAM — Random Access Memory</strong><div>Holds active information and instructions while programs operate.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="26" rx="3" width="22" x="5" y="3"></rect><rect height="11" rx="2" width="14" x="9" y="8"></rect><path d="M9 24h14m-9 0v3m4-3v3"></path></svg></div><div><strong>SSD and HDD</strong><div>Provide persistent storage for programs, operating systems and files.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="18" rx="3" width="28" x="2" y="7"></rect><path d="M6 12h2m4 0h2m4 0h2m4 0h2M6 16h2m4 0h2m4 0h2m4 0h2M9 21h14"></path></svg></div><div><strong>Keyboard</strong><div>Supplies input events that software can interpret.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="26" x="3" y="3"></rect><path d="M16 23v6m-7 0h14"></path></svg></div><div><strong>Display</strong><div>Presents visual output to the user.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M6 5v9a5 5 0 0 0 5 5h10a5 5 0 0 1 5 5v3"></path><rect height="5" rx="1" width="6" x="3" y="2"></rect><rect height="5" rx="1" width="6" x="23" y="25"></rect></svg></div><div><strong>USB cable</strong><div>Provides a physical connection for supported communication and power.</div></div></div><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="22" rx="2" width="24" x="3" y="5"></rect><rect height="11" rx="1" width="13" x="9" y="9"></rect><path d="M11 20v4m4-4v4m4-4v4M27 10h3v12h-3"></path></svg></div><div><strong>Network adapter</strong><div>Enables a computer to send and receive network information.</div></div></div></div>
+<h4>Important distinctions</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Hardware</th>
+<th scope="col">Do not confuse it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>The entire computer or the software it executes</td>
+</tr>
+<tr>
+<td>RAM module</td>
+<td>The information held inside RAM</td>
+</tr>
+<tr>
+<td>SSD/HDD</td>
+<td>The files stored inside the device</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td>The characters you type</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>The image or text appearing on it</td>
+</tr>
+<tr>
+<td>USB cable</td>
+<td>The information travelling through it</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>The network request or response</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-3-2-how-hardware-participates-in-a-computation">3.2 How hardware participates in a computation</h3>
+<p>Consider a calculator application performing:</p>
+<div aria-label="Twelve plus eight equals twenty" class="equation">12 + 8 = 20</div>
+<p>The keyboard or touchscreen supplies the input. The CPU executes appropriate instructions. RAM supports active working information, and the screen displays the result.</p>
+<figure class="visual diagram"><div aria-label="Calculator conceptual hardware relationships" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Calculator conceptual hardware relationships" role="img" viewbox="0 0 620 360"><title>Calculator conceptual hardware relationships</title><defs><marker id="ar2" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox hardware" height="62" rx="9" width="244" x="188" y="10"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="37.0">Input hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="58.0">Keyboard: 12 + 8</text><rect class="sbox hardware" height="72" rx="9" width="244" x="188" y="120"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="152.0">CPU</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="173.0">Execute instructions</text><rect class="sbox hardware" height="62" rx="9" width="244" x="188" y="242"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="269.0">Output hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="290.0">Display: 20</text><rect class="sbox data" height="72" rx="9" width="142" x="6" y="120"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="77.0" y="152.0">Storage</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="77.0" y="173.0">Saved files</text><rect class="sbox software" height="72" rx="9" width="142" x="472" y="120"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="543.0" y="152.0">RAM</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="543.0" y="173.0">Working data</text><path class="connector" d="M310 72V116" marker-end="url(#ar2)"></path><path class="connector" d="M310 192V238" marker-end="url(#ar2)"></path><path class="connector" d="M151 156H184" marker-end="url(#ar2)" marker-start="url(#ar2)"></path><path class="connector" d="M436 156H468" marker-end="url(#ar2)" marker-start="url(#ar2)"></path><text class="" font-size="14" font-weight="400" text-anchor="middle" x="310" y="335">Software coordinates the task using these resources.</text></svg></div><figcaption>Conceptual resource relationships, not actual hardware wiring.</figcaption></figure>
+<p>Hardware provides the physical capability, while software determines the operations that should be performed.</p>
+<h3 id="section-3-3-common-hardware-reasoning-errors">3.3 Common hardware reasoning errors</h3>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Incorrect assumption</th>
+<th scope="col">Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>More RAM always makes a computer faster.</td>
+<td>Performance depends on the workload and its actual resource limitations.</td>
+</tr>
+<tr>
+<td>A document error means the SSD is damaged.</td>
+<td>The problem could involve the document, application, permissions or storage.</td>
+</tr>
+<tr>
+<td>Replacing hardware fixes software errors.</td>
+<td>Incorrect program logic may remain incorrect on new hardware.</td>
+</tr>
+<tr>
+<td>A CPU understands the meaning of a document.</td>
+<td>A CPU executes instructions operating on represented information.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An engineer should collect evidence before concluding that a physical component is faulty.</p>
+<hr/>
+<h2 id="section-4-software-instructions-and-behavior">4. Software — instructions and behavior</h2>
+<p>Software refers to programs and associated instructions that direct the behavior of a computing system.</p>
+<p>Hardware provides the ability to perform operations, while software specifies which operations need to be performed.</p>
+<p>For example, the same laptop can perform calculations, play videos, edit documents and browse the internet without replacing its hardware. Different software provides these different capabilities.</p>
+<h3 id="section-4-1-software-categories-at-this-learning-level">4.1 Software categories at this learning level</h3>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Software category</th>
+<th scope="col">Responsibility</th>
+<th scope="col">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application software</td>
+<td>Performs user or business tasks</td>
+<td>Notepad, Chrome, Calculator</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Manages resources and provides execution facilities</td>
+<td>Windows, Linux, macOS</td>
+</tr>
+<tr>
+<td>Device driver</td>
+<td>Supports interaction between software and hardware devices</td>
+<td>Printer driver, graphics driver</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Provides reusable software functionality</td>
+<td>A library used by a text editor</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Provides facilities required for program execution</td>
+<td>An application's execution environment</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Supports platform or device-specific control</td>
+<td>Startup firmware, printer firmware</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Application software</h4>
+<p>Application software helps users perform particular tasks.</p>
+<p>For example, a browser retrieves and presents web content, while a calculator performs arithmetic operations.</p>
+<h4>Operating system</h4>
+<p>An operating system is system software that manages computing resources and provides facilities that applications use.</p>
+<p>For example, when Notepad saves a document, it uses file-access facilities provided by the operating system.</p>
+<h4>Device driver</h4>
+<p>A device driver is software that helps the operating system interact with a supported device.</p>
+<p>For example, printing software and a printer driver may cooperate to communicate a print request to a printer.</p>
+<h4>Library and runtime</h4>
+<p>A library provides reusable functionality so that developers do not need to implement every operation themselves.</p>
+<p>A runtime provides facilities that support the execution of a program. The exact requirements depend on how the software is implemented.</p>
+<h3 id="section-4-2-from-stored-instructions-to-useful-behavior">4.2 From stored instructions to useful behavior</h3>
+<p>Suppose Notepad is installed on your computer but is not currently open.</p>
+<p>Its program instructions exist as encoded information on persistent storage.</p>
+<p>When you open Notepad, the operating system helps prepare the program for execution.</p>
+<figure class="visual flow"><div class="tile hardware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="26" rx="3" width="22" x="5" y="3"></rect><rect height="11" rx="2" width="14" x="9" y="8"></rect><path d="M9 24h14m-9 0v3m4-3v3"></path></svg><strong>Stored program</strong><span>Program instructions retained on storage</span></div><div aria-hidden="true" class="down">↓<span>User opens application</span></div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="26" x="3" y="4"></rect><path d="M3 11h26M7 8h1m3 0h1m3 0h1M8 16h16M8 21h11"></path></svg><strong>Operating system</strong><span>Prepares execution and makes resources available</span></div><div aria-hidden="true" class="down">↓</div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><circle cx="16" cy="16" r="13"></circle><path d="m13 10 9 6-9 6z"></path></svg><strong>Running program — Process</strong><span>Instructions execute using CPU, RAM and other resources</span></div><div aria-hidden="true" class="down">↓</div><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg><strong>Result</strong><span>Notepad displays and edits your document</span></div></figure>
+<p>The actual system may load portions of the program when needed rather than loading everything at once.</p>
+<h4>Program versus process</h4>
+<p>A <strong>program</strong> is a set of instructions expressed for execution.</p>
+<p>A <strong>process</strong> is an executing instance of a program with associated resources and execution state.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Program</th>
+<th scope="col">Process</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored instructions</td>
+<td>Executing instance</td>
+</tr>
+<tr>
+<td>Can exist without running</td>
+<td>Has an execution context</td>
+</tr>
+<tr>
+<td>Stored on persistent storage</td>
+<td>Uses runtime resources such as RAM and CPU time</td>
+</tr>
+<tr>
+<td>Example: installed Notepad program</td>
+<td>Example: currently running Notepad instance</td>
+</tr>
+</tbody>
+</table></div>
+<p>This distinction is fundamental to operating systems, backend engineering, DevOps and AI infrastructure.</p>
+<h3 id="section-4-3-software-does-not-exist-independently-of-representation">4.3 Software does not exist independently of representation</h3>
+<p>Imagine that you have a calculator executable named <code>calculator.exe</code>.</p>
+<p>There are two possible activities.</p>
+<div class="visual tilegrid"><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="19" rx="2" width="17" x="11" y="10"></rect><path d="M21 10V3H4v19h7"></path></svg><strong>Copying the file</strong><span>The computer transfers its encoded contents from one storage location to another. Treated as data.</span></div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><circle cx="16" cy="16" r="13"></circle><path d="m13 10 9 6-9 6z"></path></svg><strong>Running the file</strong><span>A compatible system executes the instructions represented by the file. Functions as software.</span></div></div>
+<p>The same file can be described differently depending on how the computer uses it.</p>
+<p>Copying an executable does not mean executing its instructions. Also, a filename or extension alone does not prove that a file is safe or executable.</p>
+<hr/>
+<h2 id="section-5-firmware-specialized-software-for-devices">5. Firmware — specialized software for devices</h2>
+<p>Firmware is specialized software closely associated with controlling, initializing or operating a hardware device or computing platform.</p>
+<p>It is often stored in nonvolatile memory, allowing the instructions to remain available when the device is switched off.</p>
+<figure class="visual diagram"><div aria-label="Physical chip containing firmware instructions" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Physical chip containing firmware instructions" role="img" viewbox="0 0 620 320"><title>Physical chip containing firmware instructions</title><defs><marker id="ar3" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="pin" height="39" rx="3" width="18" x="90" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="90" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="129" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="129" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="168" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="168" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="207" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="207" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="246" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="246" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="285" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="285" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="324" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="324" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="363" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="363" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="402" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="402" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="441" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="441" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="480" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="480" y="272"></rect><rect class="pin" height="39" rx="3" width="18" x="519" y="8"></rect><rect class="pin" height="39" rx="3" width="18" x="519" y="272"></rect><rect class="pin" height="18" rx="3" width="43" x="13" y="60"></rect><rect class="pin" height="18" rx="3" width="43" x="564" y="60"></rect><rect class="pin" height="18" rx="3" width="43" x="13" y="105"></rect><rect class="pin" height="18" rx="3" width="43" x="564" y="105"></rect><rect class="pin" height="18" rx="3" width="43" x="13" y="150"></rect><rect class="pin" height="18" rx="3" width="43" x="564" y="150"></rect><rect class="pin" height="18" rx="3" width="43" x="13" y="195"></rect><rect class="pin" height="18" rx="3" width="43" x="564" y="195"></rect><rect class="pin" height="18" rx="3" width="43" x="13" y="240"></rect><rect class="pin" height="18" rx="3" width="43" x="564" y="240"></rect><rect fill="#334155" height="240" rx="14" width="524" x="48" y="40"></rect><circle cx="69" cy="61" fill="#cbd5e1" r="5"></circle><text class="chiptext" font-size="20" font-weight="650" text-anchor="middle" x="310" y="78">Physical memory chip</text><text class="chiptext" font-size="16" font-weight="400" text-anchor="middle" x="310" y="104">Hardware</text><rect fill="#664a20" height="120" rx="10" stroke="#fbbf24" width="448" x="86" y="126"></rect><text class="chiptext" font-size="20" font-weight="650" text-anchor="middle" x="310" y="158">Firmware instructions</text><text class="chiptext" font-size="19" font-weight="400" text-anchor="middle" x="310" y="193">10110010 01001001</text><text class="chiptext" font-size="16" font-weight="400" text-anchor="middle" x="310" y="222">Specialized software</text></svg></div><figcaption>Conceptual illustration of firmware represented inside nonvolatile hardware memory.</figcaption></figure>
+<p>Remember the distinction: <strong>the physical chip is hardware; the control instructions stored within it are firmware.</strong></p>
+<h3 id="section-5-1-why-firmware-exists">5.1 Why firmware exists</h3>
+<p>Many devices require specialized instructions to control their operations.</p>
+<p>For example, when a computer is switched on, the operating system may not yet be running. Platform firmware helps initialize the system and make the startup process possible.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Device</th>
+<th scope="col">Example firmware responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer platform</td>
+<td>Assist hardware initialization and system startup</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>Control aspects of internal storage operations</td>
+</tr>
+<tr>
+<td>Printer</td>
+<td>Control supported printing operations</td>
+</tr>
+<tr>
+<td>Network device</td>
+<td>Control device-specific networking functionality</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some devices have their own controllers that execute firmware independently of the computer's main CPU.</p>
+<p>Not every device has separately updateable firmware.</p>
+<h3 id="section-5-2-nonvolatile-memory-and-updateability">5.2 Nonvolatile memory and updateability</h3>
+<p>Nonvolatile memory retains represented information without ordinary continuous power.</p>
+<p>Firmware is commonly stored in this kind of memory so that a device can access its control instructions when it starts.</p>
+<h4>Volatile versus nonvolatile memory</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Volatile memory</th>
+<th scope="col">Nonvolatile memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usually loses information when power is removed</td>
+<td>Retains information without continuous power</td>
+</tr>
+<tr>
+<td>Used for active working information</td>
+<td>Can retain persistent information</td>
+</tr>
+<tr>
+<td>Example: conventional main RAM</td>
+<td>Examples: ROM and flash memory</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Understanding firmware claims</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Claim</th>
+<th scope="col">Correct interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware is stored on a chip.</td>
+<td>The chip is hardware, and the stored instructions are firmware.</td>
+</tr>
+<tr>
+<td>Firmware can be updated.</td>
+<td>Many devices support updates, but some firmware is fixed or restricted.</td>
+</tr>
+<tr>
+<td>Firmware starts a computer.</td>
+<td>Platform firmware assists initialization and startup; other firmware serves different purposes.</td>
+</tr>
+<tr>
+<td>A device has firmware.</td>
+<td>This does not establish its version or whether an update is necessary.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Firmware remains software even if it is difficult or impossible to update.</p>
+<h3 id="section-5-3-platform-firmware-and-startup-awareness-only">5.3 Platform firmware and startup (awareness only)</h3>
+<p><strong>Booting</strong> is the process of starting a computer into its operating environment.</p>
+<p>In a typical PC, the startup process involves platform firmware before ordinary operating-system and application execution.</p>
+<figure class="visual flow"><div class="tile neutral"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M16 2v14M8 6a12 12 0 1 0 16 0"></path></svg><strong>Power ON</strong><span>User switches on the computer.</span></div><div aria-hidden="true" class="down">↓</div><div class="tile firmware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg><strong>Platform firmware</strong><span>Assists hardware initialization.</span></div><div aria-hidden="true" class="down">↓</div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg><strong>OS startup mechanism / loader</strong><span>Prepares the operating system.</span></div><div aria-hidden="true" class="down">↓</div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="26" x="3" y="3"></rect><path d="M16 23v6m-7 0h14"></path></svg><strong>Operating system</strong><span>Provides normal execution facilities.</span></div><div aria-hidden="true" class="down">↓</div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="26" x="3" y="4"></rect><path d="M3 11h26M7 8h1m3 0h1m3 0h1M8 16h16M8 21h11"></path></svg><strong>Applications and services</strong><span>Programs become available for normal use.</span></div><figcaption>This is a simplified PC startup model. Actual responsibilities and sequences vary by architecture.</figcaption></figure>
+<h4>BIOS and UEFI</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Full form</th>
+<th scope="col">Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIOS</td>
+<td>Basic Input/Output System</td>
+<td>Traditional PC firmware associated with hardware initialization and startup</td>
+</tr>
+<tr>
+<td>UEFI</td>
+<td>Unified Extensible Firmware Interface</td>
+<td>A specification defining interfaces used by platform firmware and operating systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>UEFI is not the name of every firmware component inside a computer.</p>
+<p>You only need to understand the introductory startup relationship here.</p>
+<h3 id="section-5-4-driver-versus-firmware">5.4 Driver versus firmware</h3>
+<p>A device driver and firmware are both software, but they perform different functions.</p>
+<p>Consider a printer connected to a laptop.</p>
+<figure class="visual diagram"><div aria-label="Host driver and printer firmware relationship" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Host driver and printer firmware relationship" role="img" viewbox="0 0 620 480"><title>Host driver and printer firmware relationship</title><defs><marker id="ar4" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox hardware" height="240" rx="9" stroke-dasharray="6 4" width="600" x="10" y="10"></rect><text class="" font-size="18" font-weight="650" text-anchor="middle" x="310" y="37">Host computer</text><rect class="sbox software" height="46" rx="9" width="410" x="105" y="50"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="78.0">Application — print request</text><rect class="sbox software" height="46" rx="9" width="410" x="105" y="121"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="149.0">Operating system</text><rect class="sbox software" height="46" rx="9" width="410" x="105" y="192"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="220.0">Printer driver / printing support</text><path class="connector" d="M310 96V117" marker-end="url(#ar4)"></path><path class="connector" d="M310 167V188" marker-end="url(#ar4)"></path><text class="" font-size="13" font-weight="400" text-anchor="start" x="326" y="277">Device connection</text><rect class="sbox firmware" height="175" rx="9" stroke-dasharray="6 4" width="600" x="10" y="295"></rect><text class="" font-size="17" font-weight="650" text-anchor="start" x="30" y="321">Printer</text><rect class="sbox firmware" height="48" rx="9" width="410" x="105" y="330"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="359.0">Device controller / firmware</text><path class="connector" d="M310 238V326" marker-end="url(#ar4)"></path><rect class="sbox hardware" height="42" rx="9" width="410" x="105" y="414"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="440.0">Physical printing mechanism</text><path class="connector" d="M310 378V410" marker-end="url(#ar4)"></path></svg></div><figcaption>Simplified host-driver and device-firmware relationship.</figcaption></figure>
+<p>The driver supports the communication of printing requests. Firmware within the printer may control its internal printing operations.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Comparison</th>
+<th scope="col">Device driver</th>
+<th scope="col">Firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td>Software</td>
+<td>Specialized software</td>
+</tr>
+<tr>
+<td>Main purpose</td>
+<td>Support device interaction</td>
+<td>Support device-specific control</td>
+</tr>
+<tr>
+<td>Typical location</td>
+<td>Host operating environment</td>
+<td>Device or platform</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Printer driver on Windows</td>
+<td>Control instructions inside a printer</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>Helps communicate with a device</td>
+<td>Helps implement device behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>Actual device architectures may include additional software and control layers.</p>
+<h3 id="section-5-5-why-changing-firmware-is-outside-this-lesson">5.5 Why changing firmware is outside this lesson</h3>
+<p>Firmware updates may improve compatibility, security or reliability, but an incorrect or interrupted update can disrupt device operation.</p>
+<p>For example, installing incompatible startup firmware could prevent a computer from starting normally.</p>
+<p>At this learning stage, you should understand what firmware is without attempting to update it, modify BIOS/UEFI settings or install and remove device drivers.</p>
+<hr/>
+<h2 id="section-6-data-represented-information">6. Data — represented information</h2>
+<p>Data is information represented in a form that a computer can store, process or communicate.</p>
+<p>Examples include numbers, documents, photographs, videos, measurements and configuration settings.</p>
+<h3 id="section-6-1-data-and-its-physical-medium">6.1 Data and its physical medium</h3>
+<p>The physical device holding information and the information itself are two different things.</p>
+<p>For example, a photograph stored on an SSD can be copied to another storage device. The photograph remains data, while both storage devices are hardware.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Data example</th>
+<th scope="col">Functional use</th>
+<th scope="col">Common misunderstanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text document</td>
+<td>Read, edit and save information</td>
+<td>Confusing the display with the text</td>
+</tr>
+<tr>
+<td>Photograph</td>
+<td>View or process image information</td>
+<td>Confusing the camera with the photograph</td>
+</tr>
+<tr>
+<td>Temperature measurement</td>
+<td>Analyze or compare values</td>
+<td>Ignoring the measurement unit</td>
+</tr>
+<tr>
+<td>Configuration value</td>
+<td>Select supported software behavior</td>
+<td>Assuming it must be executable code</td>
+</tr>
+<tr>
+<td>Log entry</td>
+<td>Record events for investigation</td>
+<td>Assuming a log message automatically proves the cause</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data can exist as input, intermediate information or output during computation.</p>
+<h3 id="section-6-2-configuration-files-influence-behavior-without-necessarily-being-programs">6.2 Configuration files influence behavior without necessarily being programs</h3>
+<p>A configuration file contains settings that software reads to determine supported behavior.</p>
+<p>Consider the following fictional configuration:</p>
+<pre><code class="language-text">language = English
+show_line_numbers = yes
+maximum_items = 3
+</code></pre>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Configuration setting</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language = English</code></td>
+<td>Select English language behavior</td>
+</tr>
+<tr>
+<td><code>show_line_numbers = yes</code></td>
+<td>Enable the display of line numbers</td>
+</tr>
+<tr>
+<td><code>maximum_items = 3</code></td>
+<td>Set a supported maximum item count</td>
+</tr>
+</tbody>
+</table></div>
+<p>These settings do not directly execute CPU instructions.</p>
+<p>Instead, the application reads the settings, interprets their meaning and performs the corresponding operations using its own program instructions.</p>
+<figure class="visual flow"><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="24" x="4" y="4"></rect><path d="M9 10h14M9 16h14M9 22h14"></path><circle cx="14" cy="10" fill="currentColor" r="2"></circle><circle cx="20" cy="16" fill="currentColor" r="2"></circle><circle cx="12" cy="22" fill="currentColor" r="2"></circle></svg><strong>Configuration file</strong><span>Data: maximum_items = 3</span></div><div class="down">↓<span>Application reads setting</span></div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="24" rx="3" width="26" x="3" y="4"></rect><path d="M3 11h26M7 8h1m3 0h1m3 0h1M8 16h16M8 21h11"></path></svg><strong>Application software</strong><span>Program interprets the value using its instructions</span></div><div class="down">↓</div><div class="tile"><strong>Supported application behavior</strong><div class="items"><span>Item 1</span><span>Item 2</span><span>Item 3</span></div><span>Three items, assuming that is the program’s defined behavior.</span></div></figure>
+<p>Some configuration systems can contain executable scripts or expressions. Therefore, the exact classification depends on what the configuration contains and how it is used.</p>
+<h3 id="section-6-3-executables-representation-versus-role">6.3 Executables: representation versus role</h3>
+<p>An executable file has three relevant viewpoints.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Viewpoint</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Representation viewpoint</td>
+<td>Its encoded contents can be stored, copied and processed as data.</td>
+</tr>
+<tr>
+<td>Functional viewpoint</td>
+<td>Its instructions are intended to be executed as software.</td>
+</tr>
+<tr>
+<td>Physical viewpoint</td>
+<td>The SSD or memory holding the executable is hardware.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consider a calculator program.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Activity</th>
+<th scope="col">What the computer is doing</th>
+<th scope="col">Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calculator program stored on SSD</td>
+<td>Retaining encoded instructions</td>
+<td>Software represented as data</td>
+</tr>
+<tr>
+<td>Calculator program copied to another drive</td>
+<td>Transferring its encoded contents</td>
+<td>Treated as data</td>
+</tr>
+<tr>
+<td>Calculator program running</td>
+<td>Executing program instructions</td>
+<td>Functioning as software</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no contradiction in describing an executable as both software and represented data. The classification depends on the viewpoint.</p>
+<section aria-labelledby="sim-title" class="visual interactive"><h4 id="sim-title">Interactive classification example</h4><div aria-label="Executable state" class="segmented" role="group"><button aria-pressed="true" data-state="stored" type="button">Stored</button><button aria-pressed="false" data-state="copied" type="button">Copied</button><button aria-pressed="false" data-state="executed" type="button">Executed</button></div><div aria-live="polite" class="sim-result"><div id="sim-icon"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="26" rx="3" width="22" x="5" y="3"></rect><rect height="11" rx="2" width="14" x="9" y="8"></rect><path d="M9 24h14m-9 0v3m4-3v3"></path></svg></div><strong>calculator.exe</strong><h5 id="sim-role">Software represented as data</h5><p id="sim-description">The file contains encoded program instructions on storage. It is not necessarily running.</p></div></section>
+<hr/>
+<h2 id="section-7-how-the-categories-cooperate-in-an-everyday-task">7. How the categories cooperate in an everyday task</h2>
+<p>Hardware, software, firmware and data cooperate to perform everyday computing activities.</p>
+<p>Let us understand this using a simple example: opening Notepad, typing a sentence and saving the document.</p>
+<h3 id="section-7-1-opening-an-editor">7.1 Opening an editor</h3>
+<p>When you click the Notepad icon, the following conceptual activities occur:</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">Step</th>
+<th scope="col">Activity</th>
+<th scope="col">Component involved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>You select the application</td>
+<td>Mouse or touchscreen</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>The launch request is handled</td>
+<td>Operating system</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Program instructions become available for execution</td>
+<td>Storage and execution facilities</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Instructions are executed</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Active information is maintained</td>
+<td>RAM</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Application interface appears</td>
+<td>Software and display hardware</td>
+</tr>
+</tbody>
+</table></div>
+<p>Device firmware may support some of the hardware participating in these activities. Platform startup firmware has already participated in startup on systems that use it.</p>
+<h3 id="section-7-2-opening-editing-and-saving-a-document">7.2 Opening, editing and saving a document</h3>
+<p>Suppose you type:</p>
+<pre><code class="language-text">I am learning computer fundamentals.
+</code></pre>
+<p>The application interprets your input and updates its working document. When you save the document, the application requests file operations from the operating system.</p>
+<figure class="visual diagram"><div aria-label="Conceptual document save operation" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Conceptual document save operation" role="img" viewbox="0 0 620 565"><title>Conceptual document save operation</title><defs><marker id="ar5" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox hardware" height="60" rx="9" width="410" x="105" y="8"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="34.0">Keyboard — Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="55.0">User input</text><path class="connector" d="M310 68V99" marker-end="url(#ar5)"></path><rect class="sbox software" height="86" rx="9" width="410" x="105" y="103"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310" y="127">Notepad — Software</text><rect class="sbox data" height="32" rx="9" width="368" x="126" y="143"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="164.0">Working document — Data</text><path class="connector" d="M310 189V222" marker-end="url(#ar5)"></path><text class="" font-size="13" font-weight="400" text-anchor="start" x="325" y="211">Save request</text><rect class="sbox software" height="60" rx="9" width="410" x="105" y="226"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="252.0">Operating system</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="273.0">File access and resource facilities</text><path class="connector" d="M310 286V319" marker-end="url(#ar5)"></path><rect class="sbox software" height="60" rx="9" width="410" x="105" y="323"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="349.0">Device-control mechanisms</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="370.0">Support storage interaction</text><path class="connector" d="M310 383V416" marker-end="url(#ar5)"></path><rect class="sbox hardware" height="89" rx="9" width="410" x="105" y="420"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310" y="445">Persistent storage — Hardware</text><rect class="sbox data" height="32" rx="9" width="368" x="126" y="461"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="482.0">Saved document — Data</text><text class="" font-size="14" font-weight="400" text-anchor="middle" x="310" y="534">CPU and RAM support operations throughout.</text><text class="" font-size="14" font-weight="400" text-anchor="middle" x="310" y="553">Firmware may participate at device-specific points.</text></svg></div><figcaption>Conceptual save-operation dependency path, not a measured execution trace.</figcaption></figure>
+<p>The diagram does not mean that firmware participates in every operation or that the computer always follows exactly this sequence.</p>
+<p>The exact implementation varies across operating systems, applications and hardware devices.</p>
+<h3 id="section-7-3-what-can-actually-be-observed">7.3 What can actually be observed?</h3>
+<p>Engineers must distinguish what they actually observe from what they assume happens internally.</p>
+<p>The original file introduces five evidence classifications.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Evidence type</th>
+<th scope="col">Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Observed</td>
+<td>Something you directly saw or measured</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documented</td>
+<td>Something supported by relevant documentation</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inferred</td>
+<td>A reasonable explanation based on available evidence</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Supplied or simulated</td>
+<td>A hypothetical or provided teaching example</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Unknown</td>
+<td>Something you have not established</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Practical examples</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Observation or claim</th>
+<th scope="col">Evidence class</th>
+<th scope="col">What it establishes</th>
+<th scope="col">What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notepad window appears</td>
+<td>O</td>
+<td>The application interface appeared</td>
+<td>Exact CPU instructions</td>
+</tr>
+<tr>
+<td>Saved document reopens correctly</td>
+<td>O</td>
+<td>The content was successfully retrieved</td>
+<td>Crash durability</td>
+</tr>
+<tr>
+<td>Official manual explains a controller</td>
+<td>D</td>
+<td>The documented controller function</td>
+<td>That it performed a specific operation during your test</td>
+</tr>
+<tr>
+<td>RAM supports document editing</td>
+<td>I</td>
+<td>A conceptual explanation</td>
+<td>Exact physical memory addresses</td>
+</tr>
+<tr>
+<td>Example printer architecture</td>
+<td>S</td>
+<td>A teaching model</td>
+<td>Your actual printer's architecture</td>
+</tr>
+<tr>
+<td>Firmware version unavailable</td>
+<td>U</td>
+<td>Information is unknown</td>
+<td>That firmware does not exist</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important engineering principle:</strong> Seeing a successful result does not mean you have directly observed every internal operation responsible for that result.</p>
+<hr/>
+<h2 id="section-8-guided-learning-and-safe-practical-work">8. Guided learning and safe practical work</h2>
+<p>This section helps you apply the concepts to an ordinary computer without modifying system components.</p>
+<h3 id="section-8-1-environment-and-safety-check">8.1 Environment and safety check</h3>
+<p>The practical activity requires an authorized computer, an existing text editor and a private practice folder.</p>
+<p>Use normal permissions. Avoid opening the computer enclosure, changing system configurations, updating firmware, installing drivers or executing unknown programs.</p>
+<h3 id="section-8-2-guided-classification-worksheet-original-twelve-items">8.2 Guided classification worksheet — original twelve items</h3>
+<p>Use the following classifications:</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Abbreviation</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>Hardware</td>
+</tr>
+<tr>
+<td>SW</td>
+<td>Software</td>
+</tr>
+<tr>
+<td>FW</td>
+<td>Firmware</td>
+</tr>
+<tr>
+<td>DT</td>
+<td>Data</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original file provides twelve items for classification. Try selecting the appropriate category before revealing the answer.</p>
+<section aria-labelledby="quiz-title" class="visual interactive"><div class="quizhead"><h4 id="quiz-title">Hardware, software, firmware or data?</h4><span aria-live="polite" id="quiz-count">0/12 answered</span></div><progress aria-label="Questions answered" id="quiz-progress" max="12" value="0"></progress><form id="quiz-form"><fieldset class="question"><legend>1. Physical screen/display</legend><div class="options"><label><input name="q0" type="radio" value="H"/><span>H</span></label><label><input name="q0" type="radio" value="SW"/><span>SW</span></label><label><input name="q0" type="radio" value="FW"/><span>FW</span></label><label><input name="q0" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback0"></p></fieldset><fieldset class="question"><legend>2. CPU</legend><div class="options"><label><input name="q1" type="radio" value="H"/><span>H</span></label><label><input name="q1" type="radio" value="SW"/><span>SW</span></label><label><input name="q1" type="radio" value="FW"/><span>FW</span></label><label><input name="q1" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback1"></p></fieldset><fieldset class="question"><legend>3. Physical RAM</legend><div class="options"><label><input name="q2" type="radio" value="H"/><span>H</span></label><label><input name="q2" type="radio" value="SW"/><span>SW</span></label><label><input name="q2" type="radio" value="FW"/><span>FW</span></label><label><input name="q2" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback2"></p></fieldset><fieldset class="question"><legend>4. USB cable</legend><div class="options"><label><input name="q3" type="radio" value="H"/><span>H</span></label><label><input name="q3" type="radio" value="SW"/><span>SW</span></label><label><input name="q3" type="radio" value="FW"/><span>FW</span></label><label><input name="q3" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback3"></p></fieldset><fieldset class="question"><legend>5. Operating system</legend><div class="options"><label><input name="q4" type="radio" value="H"/><span>H</span></label><label><input name="q4" type="radio" value="SW"/><span>SW</span></label><label><input name="q4" type="radio" value="FW"/><span>FW</span></label><label><input name="q4" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback4"></p></fieldset><fieldset class="question"><legend>6. Editor application</legend><div class="options"><label><input name="q5" type="radio" value="H"/><span>H</span></label><label><input name="q5" type="radio" value="SW"/><span>SW</span></label><label><input name="q5" type="radio" value="FW"/><span>FW</span></label><label><input name="q5" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback5"></p></fieldset><fieldset class="question"><legend>7. Device driver</legend><div class="options"><label><input name="q6" type="radio" value="H"/><span>H</span></label><label><input name="q6" type="radio" value="SW"/><span>SW</span></label><label><input name="q6" type="radio" value="FW"/><span>FW</span></label><label><input name="q6" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback6"></p></fieldset><fieldset class="question"><legend>8. Boot firmware</legend><div class="options"><label><input name="q7" type="radio" value="H"/><span>H</span></label><label><input name="q7" type="radio" value="SW"/><span>SW</span></label><label><input name="q7" type="radio" value="FW"/><span>FW</span></label><label><input name="q7" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback7"></p></fieldset><fieldset class="question"><legend>9. Controller firmware</legend><div class="options"><label><input name="q8" type="radio" value="H"/><span>H</span></label><label><input name="q8" type="radio" value="SW"/><span>SW</span></label><label><input name="q8" type="radio" value="FW"/><span>FW</span></label><label><input name="q8" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback8"></p></fieldset><fieldset class="question"><legend>10. Digital photo</legend><div class="options"><label><input name="q9" type="radio" value="H"/><span>H</span></label><label><input name="q9" type="radio" value="SW"/><span>SW</span></label><label><input name="q9" type="radio" value="FW"/><span>FW</span></label><label><input name="q9" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback9"></p></fieldset><fieldset class="question"><legend>11. Plain configuration file</legend><div class="options"><label><input name="q10" type="radio" value="H"/><span>H</span></label><label><input name="q10" type="radio" value="SW"/><span>SW</span></label><label><input name="q10" type="radio" value="FW"/><span>FW</span></label><label><input name="q10" type="radio" value="DT"/><span>DT</span></label></div><p class="feedback" hidden="" id="feedback10"></p></fieldset><fieldset class="question"><legend>12. Program executable stored on disk</legend><div class="options"><label><input name="q11" type="radio" value="H"/><span>H</span></label><label><input name="q11" type="radio" value="SW"/><span>SW</span></label><label><input name="q11" type="radio" value="FW"/><span>FW</span></label><label><input name="q11" type="radio" value="DT"/><span>DT</span></label><label><input name="q11" type="radio" value="BOTH"/><span>SW + DT</span></label></div><p class="feedback" hidden="" id="feedback11"></p></fieldset><div aria-live="polite" class="quiz-result" hidden="" id="quiz-result"><strong id="quiz-score"></strong><p>Firmware is classified specifically as FW here, while remaining a subtype of software.</p></div><div class="actions"><button class="primary" disabled="" id="check-answers" type="submit">Check answers</button><button id="reset-quiz" type="reset">Reset</button></div></form></section>
+<h4>Worked answer</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Item</th>
+<th scope="col">Classification</th>
+<th scope="col">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Display</td>
+<td>H</td>
+<td>Physical output equipment</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>CPU</td>
+<td>H</td>
+<td>Physical processor</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>RAM module</td>
+<td>H</td>
+<td>Physical memory component</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>USB cable</td>
+<td>H</td>
+<td>Physical connection</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>OS</td>
+<td>SW</td>
+<td>System software</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Editor</td>
+<td>SW</td>
+<td>Application software</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Device driver</td>
+<td>SW</td>
+<td>Device interaction software</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Boot firmware</td>
+<td>FW (SW)</td>
+<td>Startup-control instructions</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Controller firmware</td>
+<td>FW (SW)</td>
+<td>Device-control instructions</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Photo</td>
+<td>DT</td>
+<td>Image information</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Configuration file</td>
+<td>DT</td>
+<td>Represented settings</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Executable</td>
+<td>SW + DT</td>
+<td>Software by role and data by representation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-8-3-guided-observation-one-safe-note">8.3 Guided observation — one safe note</h3>
+<p>Open your existing text editor and create a new disposable document containing:</p>
+<pre><code class="language-text">Hardware is equipment.
+Software provides instructions.
+Firmware is specialized device-control software.
+Data is represented information.
+</code></pre>
+<p>Save the document, close it normally and reopen the saved file.</p>
+<h4>Expected outcome</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Activity or component</th>
+<th scope="col">Expected result or classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace</td>
+<td>Authorized local practice folder</td>
+</tr>
+<tr>
+<td>Filename</td>
+<td>Fresh disposable text file</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Application software</td>
+</tr>
+<tr>
+<td>Saved content</td>
+<td>Four expected lines</td>
+</tr>
+<tr>
+<td>Keyboard/display</td>
+<td>Hardware</td>
+</tr>
+<tr>
+<td>Typed information</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>Internal mechanisms</td>
+<td>OS facilities, resources and possible firmware involvement</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>Internal device activity and crash durability are not measured</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are expected outcomes, not observations of your actual computer. Compare the reopened content with the original after performing the exercise.</p>
+<h3 id="section-8-4-resolve-one-uncertainty-using-documentation">8.4 Resolve one uncertainty using documentation</h3>
+<p>Suppose you are unsure whether a printer controller is hardware or firmware.</p>
+<p>You can consult official documentation for the relevant device and identify whether the description refers to physical circuitry or control instructions.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Investigation field</th>
+<th scope="col">Illustrative example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Is a printer controller hardware or firmware?</td>
+</tr>
+<tr>
+<td>Initial uncertainty</td>
+<td>Both terms appear related to device control.</td>
+</tr>
+<tr>
+<td>Documentation needed</td>
+<td>Official documentation describing the controller</td>
+</tr>
+<tr>
+<td>Relevant distinction</td>
+<td>Physical controller circuitry is hardware; embedded control instructions are firmware.</td>
+</tr>
+<tr>
+<td>Remaining uncertainty</td>
+<td>Exact implementation and firmware version may be unknown.</td>
+</tr>
+<tr>
+<td>Evidence classification</td>
+<td>D for verified documented claims, I for interpretation, U for unresolved facts</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is an illustrative investigation. No exact printer model or manufacturer document has been assumed.</p>
+<hr/>
+<h2 id="section-9-engineering-applications-trade-offs-and-safe-fault-reasoning">9. Engineering applications, trade-offs and safe fault reasoning</h2>
+<p>Understanding these categories is especially important when diagnosing problems in computer systems.</p>
+<h3 id="section-9-1-why-classification-matters-in-engineering">9.1 Why classification matters in engineering</h3>
+<p>A <strong>symptom</strong> is something that has gone wrong or appears unexpected.</p>
+<p>A <strong>fault layer</strong> is a part of the system where the cause of the problem might exist.</p>
+<p>For example, if a printer does not print a document, that does not automatically mean the printer hardware is damaged.</p>
+<figure class="visual diagram"><div aria-label="Four potential fault layers for a printer symptom" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Four potential fault layers for a printer symptom" role="img" viewbox="0 0 620 345"><title>Four potential fault layers for a printer symptom</title><defs><marker id="ar6" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox warning" height="65" rx="9" width="266" x="177" y="8"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="36.5">Observed symptom</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="57.5">Printer does not print</text><path class="connector" d="M310 73V91H155V114"></path><path class="connector" d="M310 91H465V114"></path><path class="connector" d="M310 91V197H155V219"></path><path class="connector" d="M310 197H465V219"></path><rect class="sbox hardware" height="70" rx="9" width="286" x="12" y="114"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="155.0" y="145.0">Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="155.0" y="166.0">Paper or mechanism</text><rect class="sbox software" height="70" rx="9" width="286" x="322" y="114"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="465.0" y="145.0">Software</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="465.0" y="166.0">Application or driver</text><rect class="sbox firmware" height="70" rx="9" width="286" x="12" y="219"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="155.0" y="250.0">Firmware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="155.0" y="271.0">Device-control issue</text><rect class="sbox data" height="70" rx="9" width="286" x="322" y="219"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="465.0" y="250.0">Data</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="465.0" y="271.0">Document or format</text><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310" y="315">Collect evidence before diagnosing the cause.</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310" y="335">All four are possible explanations, not confirmed faults.</text></svg></div></figure>
+<h4>Examples of fault-layer reasoning</h4>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">Possible problem layers</th>
+<th scope="col">Safe investigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document displays unexpected characters</td>
+<td>Data, application, display path</td>
+<td>Compare with a known practice document.</td>
+</tr>
+<tr>
+<td>Printer does not respond</td>
+<td>Hardware, driver, firmware, connectivity</td>
+<td>Check the exact error and relevant documentation.</td>
+</tr>
+<tr>
+<td>Application does not open</td>
+<td>Software dependencies, compatibility, permissions</td>
+<td>Read the error and software requirements.</td>
+</tr>
+<tr>
+<td>Saved document cannot be opened</td>
+<td>Data, path, permissions, application, storage</td>
+<td>Verify the authorized file path and error message.</td>
+</tr>
+<tr>
+<td>Device feature is unavailable</td>
+<td>Hardware model, software or firmware compatibility</td>
+<td>Check official model specifications.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A possible explanation is called a <strong>hypothesis</strong>. A hypothesis should not be presented as a confirmed diagnosis.</p>
+<h3 id="section-9-2-different-changes-have-different-risks">9.2 Different changes have different risks</h3>
+<p>Different types of problems require different types of interventions.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Engineering change</th>
+<th scope="col">Why it might be necessary</th>
+<th scope="col">Risk or trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware replacement</td>
+<td>A damaged or insufficient component</td>
+<td>Cost, downtime, compatibility and power requirements</td>
+</tr>
+<tr>
+<td>Application upgrade</td>
+<td>Fix a verified software defect</td>
+<td>Dependency and behavior changes</td>
+</tr>
+<tr>
+<td>Driver change</td>
+<td>Resolve a verified device-support problem</td>
+<td>Compatibility problems</td>
+</tr>
+<tr>
+<td>Firmware update</td>
+<td>Resolve documented device or platform issues</td>
+<td>Device malfunction or startup failure if unsuccessful</td>
+</tr>
+<tr>
+<td>Data/configuration correction</td>
+<td>Correct invalid or incompatible information</td>
+<td>Information loss or unintended behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, if an application produces an incorrect calculation because its algorithm is wrong, replacing the CPU will not necessarily correct the algorithm.</p>
+<p>Similarly, reinstalling an application will not repair a physically damaged cable.</p>
+<h3 id="section-9-3-downstream-relevance">9.3 Downstream relevance</h3>
+<p>These concepts are foundational across several engineering disciplines.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Engineering discipline</th>
+<th scope="col">Why this knowledge matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Distinguish application logic, dependencies and input-data problems.</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Understand datasets, processing programs and storage resources.</td>
+</tr>
+<tr>
+<td>DevOps, SRE and Platform Engineering</td>
+<td>Understand infrastructure inventories, software versions and system dependencies.</td>
+</tr>
+<tr>
+<td>Backend and Distributed Systems</td>
+<td>Distinguish service software, stored information and network resources.</td>
+</tr>
+<tr>
+<td>Machine Learning and AI Engineering</td>
+<td>Understand models, datasets, training programs and computing resources.</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Understand accelerator hardware, firmware, drivers and execution compatibility.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Example: Machine learning system</h4>
+<p>Imagine that an ML engineer is training a model using a dataset.</p>
+<figure class="visual flow"><div class="tilegrid"><div class="tile hardware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg><strong>Hardware</strong><span>CPU, GPU, RAM, SSD</span></div><div class="tile software"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg><strong>Software</strong><span>Training program, OS, ML libraries, drivers</span></div><div class="tile firmware"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg><strong>Firmware</strong><span>Platform and accelerator control instructions</span></div><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><ellipse cx="16" cy="6" rx="12" ry="4"></ellipse><path d="M4 6v20c0 5 24 5 24 0V6M4 16c0 5 24 5 24 0"></path></svg><strong>Data</strong><span>Training dataset, configuration values, model weights</span></div></div><div class="down">↓</div><div class="tile"><strong>Machine learning training computation</strong><span>Software processes data using supported computing resources.</span></div><div class="down">↓</div><div class="tile data"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg><strong>Trained model artifact</strong><span>Represented model information retained for later use.</span></div></figure>
+<p>If the training program cannot access the GPU, the cause could involve software compatibility, driver support, hardware availability or another resource boundary.</p>
+<p>An AI engineer should investigate the relevant layer instead of automatically concluding that the GPU is damaged.</p>
+<h3 id="section-9-4-engineering-habit-to-develop-now">9.4 Engineering habit to develop now</h3>
+<p>Engineers follow a structured reasoning process when investigating problems.</p>
+<figure class="visual steps"><div class="step"><span class="stepno">1</span><div><strong>Describe the symptom</strong><div>Identify what actually happened.</div></div></div><div class="step"><span class="stepno">2</span><div><strong>Identify the affected object</strong><div>Determine which component or information is involved.</div></div></div><div class="step"><span class="stepno">3</span><div><strong>Classify possible fault layers</strong><div>Consider hardware, software, firmware and data.</div></div></div><div class="step"><span class="stepno">4</span><div><strong>Identify required evidence</strong><div>Determine what information can distinguish the possibilities.</div></div></div><div class="step"><span class="stepno">5</span><div><strong>Investigate safely</strong><div>Observe relevant information or mark it unknown.</div></div></div><div class="step"><span class="stepno">6</span><div><strong>Explain the conclusion</strong><div>State what the evidence supports and its limitations.</div></div></div></figure>
+<p>The purpose is to find evidence supporting a conclusion, not to guess the cause and immediately make changes.</p>
+<hr/>
+<h2 id="section-10-independent-practice-and-fresh-assessment">10. Independent practice and fresh assessment</h2>
+<p>This section contains new examples to test whether you understand the concepts instead of simply memorizing the earlier classifications.</p>
+<h3 id="section-10-1-fresh-12-item-classification-exercise">10.1 Fresh 12-item classification exercise</h3>
+<p>Try classifying each item independently before checking the answer guidance in Section 10.4.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Item</th>
+<th scope="col">Your classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Physical mouse</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Physical SSD</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Physical network adapter</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Physical HDMI cable</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Web browser application</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Calculator application</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Host-side printer driver</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Startup instructions stored in nonvolatile memory</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Embedded control software inside a printer</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Saved audio recording</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Plain settings file containing numeric and language preferences</td>
+<td>?</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Calculator executable stored as a file before execution</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10-2-independent-troubleshooting-explanation">10.2 Independent troubleshooting explanation</h3>
+<p>Consider the following three situations.</p>
+<h4>Scenario A — Printer problem</h4>
+<p>A printer responds to some applications but does not respond to a particular application.</p>
+<p>Possible explanations include an application-level problem or a device-support compatibility issue.</p>
+<p>The appropriate first investigation is to examine the actual error message and supported printing behavior. The symptom alone does not establish that the printer is damaged.</p>
+<h4>Scenario B — Unexpected document characters</h4>
+<p>A text editor opens one document correctly, but another document displays unexpected characters.</p>
+<p>Possible explanations include incompatible data representation or incorrect application interpretation of the document.</p>
+<p>Replacing the computer's hardware is not justified without supporting evidence.</p>
+<h4>Scenario C — Unverified device feature</h4>
+<p>A product specification mentions a feature, but you cannot confirm whether your exact device supports it.</p>
+<p>The appropriate response is to distinguish the available documentation from your actual configuration and keep unsupported details unknown.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Scenario</th>
+<th scope="col">Possible fault layer</th>
+<th scope="col">Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Printer problem</td>
+<td>Application or device support</td>
+<td>Error message and compatibility documentation</td>
+</tr>
+<tr>
+<td>Unexpected characters</td>
+<td>Data or application</td>
+<td>Known-good document and actual displayed content</td>
+</tr>
+<tr>
+<td>Missing device feature</td>
+<td>Hardware, software or firmware</td>
+<td>Exact model and relevant specifications</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10-3-independent-transfer-to-a-new-task">10.3 Independent transfer to a new task</h3>
+<p>Consider an audio-recording application.</p>
+<figure class="visual diagram"><div aria-label="Audio-recording conceptual architecture" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Audio-recording conceptual architecture" role="img" viewbox="0 0 620 355"><title>Audio-recording conceptual architecture</title><defs><marker id="ar7" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox hardware" height="57" rx="9" width="480" x="70" y="8"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="32.5">Microphone — Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="53.5">Receives sound</text><rect class="sbox software" height="57" rx="9" width="480" x="70" y="93"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="117.5">OS and device support — Software</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="138.5">Makes supported audio input available</text><rect class="sbox software" height="57" rx="9" width="480" x="70" y="178"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="202.5">Recording application — Software</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="223.5">Processes represented audio</text><rect class="sbox hardware" height="57" rx="9" width="480" x="70" y="277"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="301.5">Persistent storage — Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="322.5">Saved recording — Data</text><path class="connector" d="M310 65V89" marker-end="url(#ar7)"></path><path class="connector" d="M310 150V174" marker-end="url(#ar7)"></path><path class="connector" d="M310 235V273" marker-end="url(#ar7)"></path><text class="" font-size="13" font-weight="400" text-anchor="start" x="324" y="259">Save operation</text></svg></div><figcaption>Conceptual audio-recording architecture. Device firmware may support the audio hardware depending on its design.</figcaption></figure>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Category</th>
+<th scope="col">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microphone</td>
+<td>Hardware</td>
+<td>Supplies audio input</td>
+</tr>
+<tr>
+<td>CPU and RAM</td>
+<td>Hardware</td>
+<td>Support computation and active working information</td>
+</tr>
+<tr>
+<td>Recording application</td>
+<td>Software</td>
+<td>Processes and manages the recording</td>
+</tr>
+<tr>
+<td>Operating system and driver</td>
+<td>Software</td>
+<td>Provide supported device and file interaction</td>
+</tr>
+<tr>
+<td>Audio-device control instructions, if present</td>
+<td>Firmware</td>
+<td>Support device-specific operation</td>
+</tr>
+<tr>
+<td>Recorded audio</td>
+<td>Data</td>
+<td>Represents captured sound information</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same four-category model can explain a camera application, calculator, video player or AI application.</p>
+<h3 id="section-10-4-answer-guidance">10.4 Answer guidance</h3>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Correct classification</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>H</td>
+<td>Physical input equipment</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>H</td>
+<td>Physical storage device</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>H</td>
+<td>Physical communication equipment</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>H</td>
+<td>Physical connection</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>SW</td>
+<td>Browsing application</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>SW</td>
+<td>Arithmetic application</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>SW</td>
+<td>Host-side device interaction software</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>FW (SW)</td>
+<td>Platform startup-control instructions</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>FW (SW)</td>
+<td>Specialized device-control instructions</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>DT</td>
+<td>Represented audio information</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>DT</td>
+<td>Settings interpreted by a program</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>SW + DT</td>
+<td>Software by intended function and data by representation</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="section-11-knowledge-assessment-and-misconception-correction">11. Knowledge assessment and misconception correction</h2>
+<p>This section consolidates the important theoretical concepts of the lesson.</p>
+<h3 id="section-11-1-answer-guidance">11.1 Answer guidance</h3>
+<p>The following table includes all fifteen original knowledge questions with simplified answers.</p>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Question</th>
+<th scope="col">Simple answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>What distinguishes hardware from information held by hardware?</td>
+<td>Hardware is physical equipment. Information is represented within or communicated through that equipment.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Why is a device driver not a physical device?</td>
+<td>A driver consists of software instructions supporting device interaction.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Why is firmware software even if stored in a chip?</td>
+<td>The instructions are software; the physical chip containing them is hardware.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Must all firmware be permanently unchangeable?</td>
+<td>No. Some firmware is updateable, while other firmware is fixed or restricted.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>What is the role of platform firmware during PC startup?</td>
+<td>It assists platform initialization and startup.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Why is firmware not necessarily executed by the host CPU?</td>
+<td>Some devices have their own controllers that execute specialized instructions.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>What is the difference between a stored program and a running program?</td>
+<td>A stored program contains instructions; a running program involves execution and allocated resources.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Why can an executable be both software and data?</td>
+<td>It is software by intended function and data by representation.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Why can a configuration file affect behavior without being a program?</td>
+<td>Application instructions read and interpret its settings.</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>How do the four categories relate to IPOS?</td>
+<td>The categories identify entities, while IPOS identifies their roles during a task.</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>What does reopening a saved file prove?</td>
+<td>Successful retrieval during that attempt, not exact internal writes or crash durability.</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Why is changing firmware or drivers without diagnosis risky?</td>
+<td>The change may introduce new compatibility or operational problems without solving the original issue.</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>What is the difference between documented specifications and observed configuration?</td>
+<td>Documentation describes a model or supported configuration; observation describes what was actually reported or seen in a specific environment.</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>What should you do if a system-information tool requests elevation?</td>
+<td>Cancel the request and use a permitted alternative or record the information as unknown.</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>Give examples of all four categories in machine learning.</td>
+<td>GPU is hardware, training code is software, accelerator control instructions may be firmware, and the dataset is data.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-11-2-correct-common-misconceptions">11.2 Correct common misconceptions</h3>
+<div aria-label="Lesson table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Incorrect understanding</th>
+<th scope="col">Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A computer is only hardware.</td>
+<td>A computing task usually involves hardware, software and represented information.</td>
+</tr>
+<tr>
+<td>Firmware is a type of physical chip.</td>
+<td>The chip is hardware; the control instructions are firmware.</td>
+</tr>
+<tr>
+<td>Every low-level program is firmware.</td>
+<td>Drivers and OS components are also software but have different functions.</td>
+</tr>
+<tr>
+<td>Firmware can never be updated.</td>
+<td>Updateability depends on the device's design.</td>
+</tr>
+<tr>
+<td>Programs and documents are identical because both contain data.</td>
+<td>They can share a represented form but have different functional purposes.</td>
+</tr>
+<tr>
+<td>Configuration files are always executable programs.</td>
+<td>Plain settings are data interpreted by software.</td>
+</tr>
+<tr>
+<td>Successfully saving a document proves all hardware works perfectly.</td>
+<td>It establishes only the observed task outcome under those conditions.</td>
+</tr>
+<tr>
+<td>One version number identifies every component.</td>
+<td>Different components can have separate versions and configurations.</td>
+</tr>
+<tr>
+<td>A symptom automatically establishes its cause.</td>
+<td>A symptom requires further investigation.</td>
+</tr>
+<tr>
+<td>The latest driver or firmware is always the best solution.</td>
+<td>Appropriate changes depend on compatibility, evidence, authorization and risk.</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="section-complete-lesson-summary">Complete lesson summary</h2>
+<p>The following table provides the central mental model of the entire lesson.</p>
+<div class="visual lineitems"><div class="lineitem hardware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg></div><div><strong>Hardware</strong><div class="summary-sub">Physical resources</div><div>What physical equipment performs or supports the work?</div><small>Examples: CPU, RAM, SSD, keyboard</small></div></div><div class="lineitem software"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><path d="M7 3h12l7 7v19H7zM19 3v8h7M11 17h11m-11 5h11"></path></svg></div><div><strong>Software</strong><div class="summary-sub">Programs and instructions</div><div>What instructions provide the required functionality?</div><small>Examples: Windows, Notepad, browser</small></div></div><div class="lineitem firmware"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><rect height="20" rx="3" width="20" x="6" y="6"></rect><rect height="10" rx="1" width="10" x="11" y="11"></rect><path d="M10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"></path></svg></div><div><strong>Firmware</strong><div class="summary-sub">Specialized control software</div><div>What instructions support platform or device-specific operation?</div><small>Examples: Startup firmware, controller firmware</small></div></div><div class="lineitem data"><div class="iconwell"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 32 32"><ellipse cx="16" cy="6" rx="12" ry="4"></ellipse><path d="M4 6v20c0 5 24 5 24 0V6M4 16c0 5 24 5 24 0"></path></svg></div><div><strong>Data</strong><div class="summary-sub">Represented information</div><div>What information is being processed, transferred or retained?</div><small>Examples: Text, images, datasets, settings</small></div></div></div>
+<h4>Final relationship between all four categories</h4>
+<figure class="visual diagram"><div aria-label="Functional relationships between hardware, software, firmware and data" class="diagram-scroll" role="region" tabindex="0"><svg aria-label="Functional relationships between hardware, software, firmware and data" role="img" viewbox="0 0 620 346"><title>Functional relationships between hardware, software, firmware and data</title><defs><marker id="ar8" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="arrowhead" d="M0 0L10 5L0 10Z"></path></marker></defs><rect class="sbox software" height="64" rx="9" width="256" x="182" y="8"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="36.0">Software</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="57.0">Provides instructions</text><rect class="sbox hardware" height="64" rx="9" width="256" x="182" y="127"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="310.0" y="155.0">Hardware</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="310.0" y="176.0">Provides physical resources</text><path class="connector" d="M310 72V123" marker-end="url(#ar8)"></path><text class="" font-size="13" font-weight="400" text-anchor="start" x="325" y="102">Executes using</text><rect class="sbox firmware" height="83" rx="9" width="270" x="8" y="246"></rect><text class="" font-size="17" font-weight="650" text-anchor="middle" x="143" y="269">Firmware</text><text class="" font-size="14" font-weight="400" text-anchor="middle" x="143" y="289">Device-specific control</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="143" y="308">Subtype of software</text><rect class="sbox data" height="83" rx="9" width="270" x="342" y="246"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="477.0" y="283.5">Data</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="477.0" y="304.5">Processed or retained information</text><path class="connector" d="M143 246V159H178" marker-end="url(#ar8)"></path><path class="connector" d="M477 246V159H442" marker-end="url(#ar8)" marker-start="url(#ar8)"></path></svg></div><figcaption>Functional relationships within a computing system, not a universal execution sequence.</figcaption></figure>
+<p><strong>The most important concept to remember:</strong> Hardware provides physical computing resources, software provides instructions, firmware provides specialized platform or device-control instructions, and data is the represented information that computing systems operate upon.</p>
+<p>These distinctions form the foundation for understanding operating systems, computer architecture, software execution, ML systems and AI infrastructure.</p>
+<hr/>
+<p><em>Source and scope: The explanation is based on Sections 1–11 of <code>03-hardware-software-firmware-and-data.md</code>. The language, diagrams and exercises have been simplified for beginner-level understanding. Section 12, including mastery verification, remediation records, learning notes and next learning actions, has been deliberately omitted. No original source file has been modified.</em></p>
+<noscript><p class="notice">JavaScript is disabled. The lesson and answer tables remain available, but the executable simulator and guided quiz require JavaScript.</p></noscript></main></div><script>'use strict';
+const questions=[["Physical screen/display", "H", "It is a physical output component."], ["CPU", "H", "It is physical processing circuitry."], ["Physical RAM", "H", "It provides physical working-memory resources."], ["USB cable", "H", "It provides a physical connection."], ["Operating system", "SW", "It provides system and resource-management functionality."], ["Editor application", "SW", "It contains instructions implementing editing behavior."], ["Device driver", "SW", "It supports software interaction with a device."], ["Boot firmware", "FW", "It is specialized startup-control software."], ["Controller firmware", "FW", "It is specialized device-control software."], ["Digital photo", "DT", "It is represented image information."], ["Plain configuration file", "DT", "It contains settings interpreted by software."], ["Program executable stored on disk", "BOTH", "Software by functional role and data by representation."]];
+const states={"stored": ["Software represented as data", "The file contains encoded program instructions on storage. It is not necessarily running.", "<svg class=\"icon\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3\" width=\"22\" height=\"26\" rx=\"3\"/><rect x=\"9\" y=\"8\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M9 24h14m-9 0v3m4-3v3\"/><\/svg>"], "copied": ["Treated as data", "The computer transfers the file’s information without needing to execute the calculator.", "<svg class=\"icon\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"11\" y=\"10\" width=\"17\" height=\"19\" rx=\"2\"/><path d=\"M21 10V3H4v19h7\"/><\/svg>"], "executed": ["Software being executed", "A compatible execution environment carries out the instructions using computing resources.", "<svg class=\"icon\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"16\" r=\"13\"/><path d=\"m13 10 9 6-9 6z\"/><\/svg>"]};
+const simButtons=[...document.querySelectorAll('[data-state]')];
+simButtons.forEach(button=>button.addEventListener('click',()=>{const state=button.dataset.state;const entry=states[state];if(!entry)return;simButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('sim-role').textContent=entry[0];document.getElementById('sim-description').textContent=entry[1];document.getElementById('sim-icon').innerHTML=entry[2];}));
+const form=document.getElementById('quiz-form');const count=document.getElementById('quiz-count');const progress=document.getElementById('quiz-progress');const check=document.getElementById('check-answers');const result=document.getElementById('quiz-result');
+const getAnswers=()=>questions.map((_,i)=>form.querySelector('input[name="q'+i+'"]:checked')?.value||'');
+function clearFeedback(){result.hidden=true;questions.forEach((_,i)=>{const f=document.getElementById('feedback'+i);f.hidden=true;f.textContent='';f.className='feedback';});}
+function updateQuiz(){const n=getAnswers().filter(Boolean).length;count.textContent=n+'/12 answered';progress.value=n;check.disabled=n!==questions.length;clearFeedback();}
+form.addEventListener('change',updateQuiz);form.addEventListener('submit',e=>{e.preventDefault();const answers=getAnswers();if(answers.some(a=>!a))return;let score=0;questions.forEach((q,i)=>{const right=answers[i]===q[1];score+=Number(right);const f=document.getElementById('feedback'+i);f.className='feedback '+(right?'correct':'wrong');f.textContent=(right?'Correct. ':'Incorrect. Correct answer: '+(q[1]==='BOTH'?'SW + DT':q[1])+'. ')+q[2];f.hidden=false;});document.getElementById('quiz-score').textContent=score+'/12 correct';result.hidden=false;});form.addEventListener('reset',()=>{requestAnimationFrame(updateQuiz);});updateQuiz();
+const root=document.documentElement;const themeBtn=document.getElementById('theme');const media=window.matchMedia('(prefers-color-scheme: dark)');let theme='auto';try{const t=localStorage.getItem('cf03-theme');if(['auto','light','dark'].includes(t))theme=t;}catch(e){}function applyTheme(){root.dataset.theme=theme==='auto'?(media.matches?'dark':'light'):theme;themeBtn.textContent='Theme: '+theme.charAt(0).toUpperCase()+theme.slice(1);}themeBtn.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';applyTheme();try{localStorage.setItem('cf03-theme',theme);}catch(e){}});if(media.addEventListener)media.addEventListener('change',applyTheme);else if(media.addListener)media.addListener(applyTheme);applyTheme();
+document.getElementById('print').addEventListener('click',()=>window.print());const sidebar=document.getElementById('sidebar');const navBtn=document.getElementById('nav-toggle');function closeNav(){sidebar.classList.remove('open');navBtn.setAttribute('aria-expanded','false');}navBtn.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');navBtn.setAttribute('aria-expanded',String(open));});sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
+const bar=document.getElementById('reading-progress');const navLinks=[...sidebar.querySelectorAll('a')];let ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%';let active=navLinks[0];for(const a of navLinks){const h=document.getElementById(a.hash.slice(1));if(h&&h.getBoundingClientRect().top<=110)active=a;}navLinks.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});ticking=false;});}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script></body></html>

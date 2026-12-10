@@ -1,0 +1,1590 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Offline interactive Computer Fundamentals learning note — Lesson 04"><title>Lesson 04 — Computing Systems | Learning Note</title><style>
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#202123;--muted:#666c75;--border:#e1e4e8;--soft:#f6f7f8;--accent:#147d64;--accent-soft:#e8f5ef;--blue:#3264a7;--blue-soft:#eaf2ff;--amber:#9a6315;--amber-soft:#fff5e2;--green:#16805d;--green-soft:#e8f5ee;--shadow:0 2px 8px #15231c08}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#212121;--paper:#252525;--ink:#ececec;--muted:#b6b6b6;--border:#414141;--soft:#2c2c2c;--accent:#70c8ab;--accent-soft:#203c34;--blue:#91baf8;--blue-soft:#25344d;--amber:#e8ba75;--amber-soft:#3c3022;--green:#83d5b0;--green-soft:#243d31;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#212121;--paper:#252525;--ink:#ececec;--muted:#b6b6b6;--border:#414141;--soft:#2c2c2c;--accent:#70c8ab;--accent-soft:#203c34;--blue:#91baf8;--blue-soft:#25344d;--amber:#e8ba75;--amber-soft:#3c3022;--green:#83d5b0;--green-soft:#243d31;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font-weight:650;border-radius:8px;padding:8px 15px}button.secondary{background:var(--paper);color:var(--ink);border-color:var(--border)}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible, a:focus-visible, summary:focus-visible,input:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;gap:12px;align-items:center;justify-content:space-between}header strong{font-size:15px}header .toolbar{display:flex;gap:8px}header button{font-size:13px;padding:6px 11px}.layout{max-width:1320px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:45px;margin:auto;padding:30px 28px 80px}nav{position:sticky;top:85px;max-height:calc(100vh - 110px);overflow:auto;align-self:start;border-right:1px solid var(--border);padding-right:15px}nav .eyebrow{margin:0 0 14px}nav a{color:var(--muted);display:block;font-size:13px;line-height:1.45;padding:7px 10px;border-radius:7px}nav a:hover{background:var(--soft);color:var(--ink);text-decoration:none}main{min-width:0;max-width:880px}h1,h2,h3,h4{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(29px,4vw,43px);margin:8px 0 24px;max-width:800px}h2{font-size:clamp(23px,3vw,29px);margin:52px 0 18px;padding-top:23px;border-top:1px solid var(--border)}h3{font-size:22px;margin:32px 0 14px}h4{font-size:18px;margin:24px 0 10px}p{margin:12px 0 16px}ul,ol{padding-left:25px}li{padding-left:3px;margin:5px 0}hr{border:0;border-top:1px solid var(--border);margin:38px 0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:.89em}pre{padding:20px;background:var(--soft);border:1px solid var(--border);border-radius:10px;overflow-x:auto;line-height:1.6}pre code{font-size:13px}.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--muted)}.muted,figcaption{color:var(--muted)}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:20px 0 26px;background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;text-align:left}th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--border);min-width:100px}th{background:var(--soft);font-weight:650}td:first-child{font-weight:550}tr:last-child td{border-bottom:0}figure{margin:0}figcaption{font-size:13px;line-height:1.5;margin-top:10px}figcaption span{display:block;font-size:12px;margin-top:3px}.diagram,.interactive,.gallery,.imgrows,.flowgroup,.steps{border:1px solid var(--border);border-radius:12px;background:var(--paper);margin:20px 0 26px;padding:18px;box-shadow:var(--shadow)}svg{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}svg text{fill:currentColor;font-family:inherit}svg .muted{fill:var(--muted)}svg .shape{stroke:var(--border);stroke-width:1.5;fill:var(--soft)}svg .blue{stroke:var(--blue);fill:var(--blue-soft)}svg .green{stroke:var(--green);fill:var(--green-soft)}svg .amber{stroke:var(--amber);fill:var(--amber-soft)}svg .frame{stroke:var(--border);fill:var(--paper)}svg .screen{fill:var(--paper);stroke:var(--blue)}svg .arrow{stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linejoin:round}svg .arrow.blue{stroke:var(--blue);fill:none}svg .arrow.green{stroke:var(--green);fill:none}svg .arrow.amber{stroke:var(--amber);fill:none}svg .blue-text{fill:var(--blue)}svg .green-text{fill:var(--green)}svg .detail{stroke:var(--muted);stroke-width:1.5;fill:none}svg .cable{stroke:var(--blue);stroke-width:1.5;fill:none}.fan-on{fill:var(--green)}.fan-off{fill:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.gallery figure{min-width:0}.gallery figure svg{border-radius:8px}.imgrow{display:flex;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}.imgrow:first-child{padding-top:0}.imgrow:last-child{border-bottom:0;padding-bottom:0}.imgrow svg{width:132px;flex-shrink:0}.imgrow p{margin:3px 0;color:var(--muted);font-size:14px}.flowgroup .diagram{box-shadow:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 12px;margin:0 0 18px}.flowgroup .diagram:last-child{border:0;margin-bottom:0}.flowgroup h4{margin:8px 0}.inference{display:flex;gap:12px;align-items:center;justify-content:space-between}.inference svg{width:80px;flex-shrink:0}.inference div{flex:1}.inference span:not(.flow-symbol){display:block;color:var(--muted);font-size:13px}.flow-symbol{color:var(--muted);font-size:23px}.steps{list-style:none;counter-reset:step;padding:18px 20px}.steps li{counter-increment:step;position:relative;padding:0 0 18px 47px;margin:0}.steps li:last-child{padding-bottom:0}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--border);text-align:center;font-weight:650}.steps span{display:block;font-size:14px;color:var(--muted)}.interactive h4{margin:6px 0 12px}.slider-label{display:flex;justify-content:space-between;align-items:center;gap:12px}.slider-label output{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--accent);margin:12px 0 4px}.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.result{background:var(--soft);border-radius:8px;padding:12px 14px;margin:16px 0 0}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.options label{display:flex;align-items:center;gap:5px;padding:9px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:14px}.options input{accent-color:var(--accent)}fieldset{border:0;border-bottom:1px solid var(--border);padding:16px 0 22px;margin:15px 0;min-width:0}legend{font-weight:650;padding:0}fieldset p{margin:0 0 12px}.feedback{padding:12px;margin-top:12px;border-radius:8px;background:var(--soft);border-left:3px solid var(--muted)}.feedback.correct{border-color:var(--green);background:var(--green-soft)}.feedback p{margin:5px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}#score{font-weight:700;font-size:22px}#score p{font-size:13px;font-weight:400;color:var(--muted)}details{border-bottom:1px solid var(--border);padding:13px 0}details:last-child{border-bottom:0}summary{cursor:pointer;font-weight:550;line-height:1.55}details p{margin:10px 0 0 20px;font-size:14px;color:var(--muted)}.mobile-nav{display:none}.toplink{position:fixed;bottom:18px;right:20px;border:1px solid var(--border);border-radius:9px;background:var(--paper);padding:7px 12px;font-size:13px;box-shadow:var(--shadow)}footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding-top:16px;margin-top:30px}
+@media(max-width:900px){.layout{display:block;padding:22px 18px 65px}nav{position:static;border:1px solid var(--border);border-radius:10px;max-height:none;padding:12px;margin-bottom:24px}nav a{display:none}nav.open a{display:block}.mobile-nav{display:inline-block;float:right;font-size:12px;margin-top:-7px}nav .eyebrow{margin:0}nav.open .eyebrow{margin-bottom:14px}main{margin:auto}header{padding:10px 16px}header strong{font-size:13px}}
+@media(max-width:480px){body{font-size:15px}header .toolbar{gap:5px}header button{padding:6px 8px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}.diagram,.interactive{padding:12px}.imgrow{gap:12px}.imgrow svg{width:88px}.inference{flex-wrap:wrap}.inference svg{width:62px}.inference div{min-width:70px}.options{grid-template-columns:repeat(2,1fr)}.table-wrap table{min-width:390px}.toplink{bottom:10px;right:10px}}
+@media print{header,nav,.toplink,.actions,#reveal-all,.mobile-nav{display:none!important}.layout{display:block;max-width:none;padding:0}main{max-width:none}body{font-size:11pt;background:white;color:#111}.diagram,.gallery,.imgrows,table,fieldset{break-inside:avoid}.table-wrap{overflow:visible}h2,h3,h4{break-after:avoid}details:not([open])>p{display:block}*{box-shadow:none!important}}
+</style></head><body id="top"><header><strong>Computer Fundamentals · Lesson 04</strong><div class="toolbar"><button id="theme-toggle" class="secondary" type="button">Theme</button><button id="print" class="secondary" type="button">Print</button></div></header><div class="layout"><nav id="toc" aria-label="Table of contents"><button id="nav-toggle" class="mobile-nav secondary" type="button" aria-expanded="false">Contents</button><div class="eyebrow">Learning note · Contents</div><a href="#section-1-introduction-prerequisites-and-learning-objectives">1. Introduction, prerequisites and learning objectives</a><a href="#section-2-a-framework-for-understanding-computing-systems">2. A framework for understanding computing systems</a><a href="#section-3-the-five-system-categories-at-a-glance">3. The five system categories — at a glance</a><a href="#section-4-desktop-computers">4. Desktop computers</a><a href="#section-5-laptop-computers">5. Laptop computers</a><a href="#section-6-server-computers-and-service-roles">6. Server computers and service roles</a><a href="#section-7-mobile-computing-systems">7. Mobile computing systems</a><a href="#section-8-embedded-computing-systems">8. Embedded computing systems</a><a href="#section-9-compare-systems-by-workload-not-by-appearance">9. Compare systems by workload, not by appearance</a><a href="#section-10-guided-practice-observe-classify-compare">10. Guided practice — Observe, classify, compare</a><a href="#section-11-independent-practice-and-knowledge-assessment">11. Independent practice and knowledge assessment</a><a href="#section-12-real-world-engineering-relevance-and-depth-boundaries">12. Real-world engineering relevance and depth boundaries</a><a href="#section-final-conceptual-summary">Final conceptual summary</a></nav><main><div class="eyebrow">Offline learning note · Beginner</div><h1>Lesson 04 — Desktop, Laptop, Server, Mobile and Embedded Systems</h1>
+<p><strong>Discipline:</strong> Computer Fundamentals<br/>
+<strong>Stage:</strong> Computer &amp; Digital Foundation<br/>
+<strong>Category:</strong> C01-Computing and Digital Foundations<br/>
+<strong>Module:</strong> 01-Computer-Systems-and-Digital-Literacy<br/>
+<strong>Difficulty:</strong> Beginner</p>
+<p>This explanation follows the original file's headings, technical concepts, tables, examples and practical exercises in simplified language. Section 13 — Mastery Verification, Learning Notes and Next Action — has been excluded as requested.</p>
+<h2 id="section-1-introduction-prerequisites-and-learning-objectives">1. Introduction, prerequisites and learning objectives</h2>
+<p>Computers come in different shapes, sizes and configurations because they are designed to perform different types of work.</p>
+<div class="gallery"><figure><svg aria-label="desktop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar1" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><rect class="shape neutral" height="100" rx="5" width="56" x="165" y="20"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="30"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="44"></rect><circle cx="193" cy="105" fill="#16a34a" r="4"></circle><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><figcaption><strong>Desktop</strong><span>Fixed-location computing</span></figcaption></figure><figure><svg aria-label="laptop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar2" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="92" rx="7" width="152" x="44" y="13"></rect><rect class="shape screen" height="78" rx="3" width="138" x="51" y="20"></rect><path class="shape blue" d="M44 105H196L222 124Q222 130 213 130H27Q18 130 18 124Z"></path><rect class="shape neutral" height="11" rx="2" width="52" x="94" y="111"></rect><text class="" font-size="15" font-weight="650" text-anchor="middle" x="120" y="62">Application</text></svg><figcaption><strong>Laptop</strong><span>Portable computing</span></figcaption></figure><figure><svg aria-label="server schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar3" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path></svg><figcaption><strong>Server</strong><span>Providing services</span></figcaption></figure><figure><svg aria-label="tablet schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar4" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="126" rx="12" width="76" x="82" y="7"></rect><rect class="shape screen" height="109" rx="8" width="64" x="88" y="15"></rect><circle cx="120" cy="12" fill="currentColor" r="2"></circle><rect class="shape blue" height="18" rx="4" width="18" x="97" y="28"></rect><rect class="shape green" height="18" rx="4" width="18" x="122" y="28"></rect><rect class="shape amber" height="18" rx="4" width="18" x="97" y="53"></rect><rect class="shape blue" height="18" rx="4" width="18" x="122" y="53"></rect><rect class="shape neutral" height="17" rx="4" width="43" x="97" y="91"></rect><rect class="shape blue" height="94" rx="5" width="60" x="13" y="30"></rect><rect class="shape screen" height="82" rx="3" width="48" x="19" y="36"></rect></svg><figcaption><strong>Mobile</strong><span>Handheld computing</span></figcaption></figure><figure><svg aria-label="embedded schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar5" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect></svg><figcaption><strong>Embedded</strong><span>Focused device functions</span></figcaption></figure></div>
+<p>Although these systems look different, they all follow the same fundamental computing principles.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Computing system</th>
+<th scope="col">Example activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>A software engineer writes code.</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>A student prepares an assignment.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>A company hosts a website.</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>A smartphone processes a photograph.</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>A temperature sensor records measurements.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All these systems receive information, process it, produce an output and retain information when necessary.</p>
+<p>The fundamental difference is their <strong>purpose, workload, physical design and operating constraints</strong>.</p>
+<h3 id="section-1-1-entry-readiness">1.1 Entry readiness</h3>
+<p>Before understanding different computing systems, you should understand the following concepts from previous lessons.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Prerequisite</th>
+<th scope="col">What you should understand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lesson 01 — Computation</td>
+<td>Problem, input, algorithm, program and output</td>
+</tr>
+<tr>
+<td>Lesson 02 — Information flow</td>
+<td>Input, processing, output, RAM and storage</td>
+</tr>
+<tr>
+<td>Lesson 03 — Classifications</td>
+<td>Hardware, software, firmware and data</td>
+</tr>
+<tr>
+<td>Stage overview</td>
+<td>Safe system inspection and evidence classification</td>
+</tr>
+</tbody>
+</table></div>
+<p>You do not need programming knowledge, a GPU, server access or additional equipment to understand this lesson.</p>
+<h3 id="section-1-2-observable-learning-objectives">1.2 Observable learning objectives</h3>
+<p>After studying this lesson, you should be able to:</p>
+<ul>
+<li>Identify the five major categories of computing systems.</li>
+<li>Understand how each system works internally at a conceptual level.</li>
+<li>Compare their advantages, limitations and design priorities.</li>
+<li>Understand workloads, form factors, roles and constraints.</li>
+<li>Explain physical servers, server software and virtual servers.</li>
+<li>Select a suitable computing-system category for a particular workload.</li>
+<li>Understand where AI training and inference may take place.</li>
+</ul>
+<p>Detailed hardware architecture, server deployment and performance benchmarking are outside the scope of this introductory lesson.</p>
+<h2 id="section-2-a-framework-for-understanding-computing-systems">2. A framework for understanding computing systems</h2>
+<h3 id="section-2-1-one-computing-principle-different-implementations">2.1 One computing principle, different implementations</h3>
+<p>Every computing system follows the fundamental <strong>IPOS model — Input, Processing, Output and Storage</strong>.</p>
+<figure class="diagram"><svg aria-label="Conceptual information flow shared by different computing systems." role="img" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar28" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="49.5">Input</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="69.5">Information</text><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="49.5">Processing</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="69.5">Computation</text><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="49.5">Output</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="575.0" y="69.5">Result</text><path class="arrow" d="M195 52H245" marker-end="url(#ar28)"></path><path class="arrow" d="M430 52H480" marker-end="url(#ar28)"></path><path class="arrow" d="M340 87V123" marker-end="url(#ar28)" marker-start="url(#ar28)"></path><rect class="shape blue" height="58" rx="9" width="180" x="250" y="128"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Working memory</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="174.0">Active information</text><path class="arrow" d="M340 188V221" marker-end="url(#ar28)" marker-start="url(#ar28)"></path><rect class="shape green" height="58" rx="9" width="180" x="250" y="226"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="252.0">Persistent storage</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="272.0">Retained information</text></svg><figcaption>Conceptual information flow shared by different computing systems.</figcaption></figure>
+<p>For example, compare a desktop computer with an embedded temperature logger.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Desktop</th>
+<th scope="col">Embedded logger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Keyboard input</td>
+<td>Temperature reading</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Editing a document</td>
+<td>Processing sensor data</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Displayed document</td>
+<td>Recorded temperature</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Saved document</td>
+<td>Saved temperature measurements</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both systems perform computation, even though their purposes and physical components differ.</p>
+<h4>Fundamental computing resources</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Resource</th>
+<th scope="col">Meaning in simple terms</th>
+<th scope="col">Why it differs between systems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Executes program instructions</td>
+<td>Different workloads require different processing capabilities.</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Performs graphics and suitable parallel calculations</td>
+<td>Some systems require GPUs; others do not.</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Temporarily holds active information</td>
+<td>Larger or simultaneous workloads may need more memory.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Retains saved information</td>
+<td>A server may store much more information than a small sensor.</td>
+</tr>
+<tr>
+<td>Network interface</td>
+<td>Enables communication between systems</td>
+<td>Some systems work offline, while others depend on connectivity.</td>
+</tr>
+<tr>
+<td>Power and cooling</td>
+<td>Provides electricity and manages heat</td>
+<td>Portable systems have different energy and cooling constraints from fixed systems.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every computing system contains all these resources as separate physical components.</p>
+<h3 id="section-2-2-three-different-questions-form-workload-and-role">2.2 Three different questions: form, workload and role</h3>
+<p>These three concepts are essential for understanding computer architecture.</p>
+<div class="imgrows"><div class="imgrow"><svg aria-label="laptop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar20" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="92" rx="7" width="152" x="44" y="13"></rect><rect class="shape screen" height="78" rx="3" width="138" x="51" y="20"></rect><path class="shape blue" d="M44 105H196L222 124Q222 130 213 130H27Q18 130 18 124Z"></path><rect class="shape neutral" height="11" rx="2" width="52" x="94" y="111"></rect><text class="" font-size="15" font-weight="650" text-anchor="middle" x="120" y="62">Application</text></svg><div><strong>Form factor</strong><p>The physical shape, size and design of a computer. Example: laptop, desktop tower or rack-mounted machine.</p></div></div><div class="imgrow"><svg aria-label="desktop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar21" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><rect class="shape neutral" height="100" rx="5" width="56" x="165" y="20"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="30"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="44"></rect><circle cx="193" cy="105" fill="#16a34a" r="4"></circle><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><div><strong>Workload</strong><p>The work or collection of tasks a computer must perform. Example: training a model, editing documents or processing requests.</p></div></div><div class="imgrow"><svg aria-label="server schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar22" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path></svg><div><strong>Role</strong><p>The responsibility a computing system performs in a particular interaction. Example: requesting a service or providing a service.</p></div></div></div>
+<h4>Example: A software engineer's laptop</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form factor</td>
+<td>Portable laptop</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>Writing code, running applications and testing software</td>
+</tr>
+<tr>
+<td>Role during editing</td>
+<td>Personal computing system</td>
+</tr>
+<tr>
+<td>Role during a website demonstration</td>
+<td>Server, if it provides a website to a client</td>
+</tr>
+<tr>
+<td>Physical resources</td>
+<td>Depend on the actual laptop configuration</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> A laptop can act as a server without physically becoming a different type of computer.</p>
+<h3 id="section-2-3-constraints-and-engineering-criteria">2.3 Constraints and engineering criteria</h3>
+<p>A <strong>constraint</strong> is a limitation or condition that a system must respect.</p>
+<p>A <strong>requirement</strong> describes what the system needs to provide.</p>
+<p>A <strong>trade-off</strong> occurs when improving one characteristic may negatively affect another characteristic or require additional resources.</p>
+<p>For example, increasing a laptop's computing capabilities may increase its energy consumption and cooling requirements.</p>
+<h4>Engineering comparison criteria</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Simple meaning</th>
+<th scope="col">Engineering question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workload and compatibility</td>
+<td>Ability to perform the required task</td>
+<td>Can the software run on this system?</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Ease of carrying the device</td>
+<td>Does it need to be used in different locations?</td>
+</tr>
+<tr>
+<td>Compute and memory</td>
+<td>Processing power and active working capacity</td>
+<td>Can it handle the required computations?</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Capacity to retain information</td>
+<td>How much information must be saved?</td>
+</tr>
+<tr>
+<td>Power and energy</td>
+<td>Electricity consumption</td>
+<td>Does the system depend on a battery?</td>
+</tr>
+<tr>
+<td>Thermal constraints</td>
+<td>Heat and cooling limitations</td>
+<td>Can it operate safely during long workloads?</td>
+</tr>
+<tr>
+<td>Connectivity</td>
+<td>Communication with other systems</td>
+<td>Does it require internet or network access?</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Progress on multiple ongoing tasks</td>
+<td>Must it handle multiple simultaneous users or requests?</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Accessibility when required</td>
+<td>Must it remain accessible 24 hours a day?</td>
+</tr>
+<tr>
+<td>Serviceability and expansion</td>
+<td>Maintenance and upgrade capabilities</td>
+<td>Can supported components be replaced or upgraded?</td>
+</tr>
+<tr>
+<td>Cost and isolation</td>
+<td>Expenses and separation between workloads</td>
+<td>Is it affordable, and are workloads appropriately separated?</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Power versus energy</h4>
+<p>Power represents the rate at which energy is consumed. Energy represents the amount consumed over a period of time.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th scope="col">Common unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power</td>
+<td>Watt (W)</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>Watt-hour (Wh)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, if a device continuously consumes 10 watts for 2 hours, it consumes 20 watt-hours of energy.</p>
+<p>Battery duration therefore depends on both the usable battery energy and the actual workload's power consumption.</p>
+<h2 id="section-3-the-five-system-categories-at-a-glance">3. The five system categories — at a glance</h2>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">System</th>
+<th scope="col">Design priorities</th>
+<th scope="col">Example workload</th>
+<th scope="col">Main trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>Cooling, fixed-location use, possible expansion</td>
+<td>Software development</td>
+<td>Limited portability</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>Portability, battery, integrated components</td>
+<td>Development while travelling</td>
+<td>Power and cooling constraints</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Service delivery, availability, concurrency</td>
+<td>Hosting APIs and databases</td>
+<td>Operating cost and management</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Compact size, battery and sensors</td>
+<td>Mobile applications</td>
+<td>Energy and memory limitations</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>Focused functionality within another device</td>
+<td>Sensor monitoring</td>
+<td>Specialized interfaces and limited resources</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are typical characteristics, not universal guarantees. A desktop is not always faster than a laptop, and a server is not automatically more powerful than a desktop.</p>
+<h2 id="section-4-desktop-computers">4. Desktop computers</h2>
+<div class="gallery"><figure><svg aria-label="desktop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar6" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><rect class="shape neutral" height="100" rx="5" width="56" x="165" y="20"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="30"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="44"></rect><circle cx="193" cy="105" fill="#16a34a" r="4"></circle><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><figcaption><strong>Tower computer</strong></figcaption></figure><figure><svg aria-label="allinone schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar7" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><text class="" font-size="11" font-weight="400" text-anchor="middle" x="186" y="64">All-in-one</text><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><figcaption><strong>All-in-one</strong></figcaption></figure><figure><svg aria-label="mini schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar8" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><rect class="shape neutral" height="30" rx="5" width="56" x="168" y="90"></rect><rect class="shape blue" height="4" rx="1" width="30" x="176" y="105"></rect><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><figcaption><strong>Compact desktop</strong></figcaption></figure></div>
+<h3 id="section-4-1-definition-and-purpose">4.1 Definition and purpose</h3>
+<p>A <strong>desktop computer</strong> is a computing system designed primarily to operate at a fixed location, such as a home or office desk.</p>
+<p>Common desktop designs include tower computers, all-in-one computers and compact desktop computers.</p>
+<p>A <strong>workstation</strong> is a personal computing system intended for professional or technical workloads. It can be a desktop or laptop.</p>
+<h3 id="section-4-2-how-a-desktop-performs-a-workload">4.2 How a desktop performs a workload</h3>
+<p>Consider a software engineer writing code on a desktop.</p>
+<figure class="diagram"><svg aria-label="A conceptual task-flow diagram, not actual motherboard wiring." role="img" viewBox="0 0 680 283" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar29" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape frame" height="265" rx="9" width="230" x="225" y="8"></rect><text class="" font-size="13" font-weight="400" text-anchor="middle" x="340" y="27">Computing system</text><rect class="shape neutral" height="50" rx="9" width="180" x="250" y="42"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="72.0">Application + OS</text><rect class="shape blue" height="50" rx="9" width="180" x="250" y="119"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="149.0">CPU / RAM</text><rect class="shape green" height="50" rx="9" width="180" x="250" y="196"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="226.0">SSD / HDD</text><rect class="shape blue" height="50" rx="9" width="160" x="15" y="42"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="95.0" y="64.0">Keyboard</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="95.0" y="84.0">Input</text><rect class="shape green" height="50" rx="9" width="160" x="505" y="42"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="585.0" y="64.0">Monitor</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="585.0" y="84.0">Output</text><path class="arrow" d="M175 67H245" marker-end="url(#ar29)"></path><path class="arrow" d="M430 67H500" marker-end="url(#ar29)"></path><path class="arrow" d="M340 94V114" marker-end="url(#ar29)" marker-start="url(#ar29)"></path><path class="arrow" d="M340 171V191" marker-end="url(#ar29)" marker-start="url(#ar29)"></path></svg><figcaption>A conceptual task-flow diagram, not actual motherboard wiring.</figcaption></figure>
+<p>The keyboard provides input. The application, OS and CPU perform processing. RAM holds the active program information. The monitor displays the result. The SSD or HDD retains the saved files.</p>
+<h3 id="section-4-3-design-priorities-and-constraints">4.3 Design priorities and constraints</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Design consideration</th>
+<th scope="col">Benefit</th>
+<th scope="col">Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed desk</td>
+<td>Comfortable use with a separate monitor and keyboard</td>
+<td>Requires a suitable workspace and power source</td>
+</tr>
+<tr>
+<td>Cooling space</td>
+<td>May support prolonged computational workloads</td>
+<td>Actual cooling depends on system design</td>
+</tr>
+<tr>
+<td>Expansion</td>
+<td>Some models support additional RAM, storage and GPUs</td>
+<td>Compatibility and upgrade support must be verified</td>
+</tr>
+<tr>
+<td>Local execution</td>
+<td>Some workloads can operate offline</td>
+<td>Other workloads require external services</td>
+</tr>
+</tbody>
+</table></div>
+<p>A desktop generally relies on an external electricity supply. Its larger enclosure may provide better cooling or expansion opportunities, but this is model-dependent.</p>
+<h3 id="section-4-4-engineering-applications">4.4 Engineering applications</h3>
+<p>Desktops can be used for software development, data analysis, test automation, graphics work and small machine learning experiments.</p>
+<p>A desktop does not automatically require a dedicated GPU. Ordinary programming and document editing can generally use CPU-based computing resources.</p>
+<p><strong>Check your understanding:</strong> Why might a software engineer working from a fixed desk prefer a desktop? Under what condition would a laptop be more suitable?</p>
+<h2 id="section-5-laptop-computers">5. Laptop computers</h2>
+<div class="gallery"><figure><svg aria-label="laptop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar9" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="92" rx="7" width="152" x="44" y="13"></rect><rect class="shape screen" height="78" rx="3" width="138" x="51" y="20"></rect><path class="shape blue" d="M44 105H196L222 124Q222 130 213 130H27Q18 130 18 124Z"></path><rect class="shape neutral" height="11" rx="2" width="52" x="94" y="111"></rect><text class="" font-size="15" font-weight="650" text-anchor="middle" x="120" y="62">Application</text></svg><figcaption><strong>Integrated display and keyboard</strong></figcaption></figure><figure><svg aria-label="laptopinside schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar10" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="92" rx="7" width="152" x="44" y="13"></rect><rect class="shape screen" height="78" rx="3" width="138" x="51" y="20"></rect><path class="shape blue" d="M44 105H196L222 124Q222 130 213 130H27Q18 130 18 124Z"></path><rect class="shape green" height="27" rx="3" width="50" x="58" y="29"></rect><rect class="shape amber" height="27" rx="3" width="65" x="115" y="29"></rect><rect class="shape neutral" height="27" rx="3" width="122" x="58" y="63"></rect><text class="" font-size="10" font-weight="400" text-anchor="middle" x="83" y="46">Board</text><text class="" font-size="10" font-weight="400" text-anchor="middle" x="148" y="46">Fan</text><text class="" font-size="11" font-weight="400" text-anchor="middle" x="119" y="81">Battery</text></svg><figcaption><strong>Internal components (conceptual)</strong></figcaption></figure></div>
+<h3 id="section-5-1-definition-and-purpose">5.1 Definition and purpose</h3>
+<p>A <strong>laptop</strong> is a portable computing system that integrates most essential components into a single transportable device.</p>
+<p>It typically includes a display, keyboard, touchpad, CPU, RAM, storage, rechargeable battery and cooling system.</p>
+<p>A laptop performs fundamentally the same computing operations as a desktop. Its design, however, prioritizes mobility and energy efficiency.</p>
+<h3 id="section-5-2-how-a-laptop-performs-a-workload">5.2 How a laptop performs a workload</h3>
+<figure class="diagram"><svg aria-label="The battery supplies electrical energy, not application input data." role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar30" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="49.5">Keyboard</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="69.5">Input</text><path class="arrow" d="M195 52H245" marker-end="url(#ar30)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="49.5">CPU + OS</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="69.5">Processing</text><path class="arrow" d="M430 52H480" marker-end="url(#ar30)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="49.5">Display</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="575.0" y="69.5">Output</text><path class="arrow" d="M340 87V121" marker-end="url(#ar30)" marker-start="url(#ar30)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="146.0">RAM / Storage</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="166.0">Active and saved data</text><rect class="shape amber" height="48" rx="9" width="180" x="15" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="146.0">Battery</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="166.0">Electrical energy</text><path class="arrow amber" d="M195 149H245" marker-end="url(#ar30)" stroke-dasharray="6 5"></path></svg><figcaption>The battery supplies electrical energy, not application input data.</figcaption></figure>
+<p>When you edit an assignment, the keyboard provides input, the CPU executes instructions, RAM holds active information, the display presents output and storage retains the saved document. The battery supplies energy to the system.</p>
+<h3 id="section-5-3-portability-energy-and-sustained-work">5.3 Portability, energy and sustained work</h3>
+<p>Laptop engineers must balance several competing requirements.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Requirement</th>
+<th scope="col">Engineering consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery life</td>
+<td>Components must operate within available energy.</td>
+</tr>
+<tr>
+<td>Physical size</td>
+<td>Components must fit within a compact enclosure.</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>The device must remain reasonably portable.</td>
+</tr>
+<tr>
+<td>Heat</td>
+<td>Cooling must manage heat generated during computation.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Resources must support the intended workload.</td>
+</tr>
+<tr>
+<td>Repairability</td>
+<td>Some integrated components may be difficult to replace.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A laptop may handle short periods of intensive computation differently from prolonged workloads because power consumption and heat can change over time.</p>
+<p>However, a particular high-performance laptop may outperform a particular desktop. The device category alone cannot establish performance.</p>
+<h3 id="section-5-4-engineering-applications-and-trade-offs">5.4 Engineering applications and trade-offs</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Why a laptop is suitable</th>
+<th scope="col">What must be verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mobility</td>
+<td>Allows work in different locations</td>
+<td>Weight, battery and accessories</td>
+</tr>
+<tr>
+<td>Offline work</td>
+<td>Can execute locally available software</td>
+<td>Required programs and files must be available</td>
+</tr>
+<tr>
+<td>Sustained computation</td>
+<td>Some laptops support demanding workloads</td>
+<td>Actual resource and cooling capabilities</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Compact integration simplifies portability</td>
+<td>Repair and upgrade options vary</td>
+</tr>
+</tbody>
+</table></div>
+<p>For AI engineering, a laptop can be used to develop Python applications, prepare datasets, conduct supported local ML experiments and access remote computing environments.</p>
+<p>When model computation occurs remotely, the laptop still performs local tasks such as preparing requests and displaying results.</p>
+<h2 id="section-6-server-computers-and-service-roles">6. Server computers and service roles</h2>
+<div class="gallery"><figure><svg aria-label="server schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar11" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path></svg><figcaption><strong>Rack-mounted server</strong></figcaption></figure><figure><svg aria-label="tower schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar12" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path><text class="" font-size="11" font-weight="400" text-anchor="middle" x="194" y="63">Tower</text></svg><figcaption><strong>Tower server</strong></figcaption></figure><figure><svg aria-label="rear schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar13" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path><path class="cable" d="M90 26V111 Q90 132 196 130"></path><path class="cable" d="M105 26V111 Q105 132 196 130"></path><path class="cable" d="M120 26V111 Q120 132 196 130"></path><path class="cable" d="M135 26V111 Q135 132 196 130"></path><path class="cable" d="M150 26V111 Q150 132 196 130"></path></svg><figcaption><strong>Rear connections (conceptual)</strong></figcaption></figure></div>
+<h3 id="section-6-1-start-with-the-service-not-the-enclosure">6.1 Start with the service, not the enclosure</h3>
+<p>A <strong>server</strong> is a computing system or software program that provides a service to another program or computing system called a client.</p>
+<p>A <strong>client</strong> requests a service.</p>
+<p>A <strong>server</strong> processes the request and provides a response.</p>
+<p>For example, when you open a website, your browser requests information and the web server provides the requested content.</p>
+<h4>Three meanings of server</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Server type</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server software</td>
+<td>A program that provides a service</td>
+<td>Web server application</td>
+</tr>
+<tr>
+<td>Server hardware</td>
+<td>A physical computer designed to host service workloads</td>
+<td>Rack-mounted server</td>
+</tr>
+<tr>
+<td>Virtual server</td>
+<td>A software-defined computing environment running server software</td>
+<td>Virtual machine hosting an API</td>
+</tr>
+</tbody>
+</table></div>
+<p>The term server does not always refer to a large physical computer.</p>
+<h3 id="section-6-2-how-a-service-request-is-processed">6.2 How a service request is processed</h3>
+<figure class="diagram"><svg aria-label="Communication between computing systems." role="img" viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar31" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="228" rx="9" width="210" x="10" y="10"></rect><rect class="shape green" height="228" rx="9" width="210" x="460" y="10"></rect><text class="" font-size="17" font-weight="650" text-anchor="middle" x="115" y="33">Client</text><text class="" font-size="17" font-weight="650" text-anchor="middle" x="565" y="33">Server</text><rect class="shape neutral" height="42" rx="9" width="170" x="30" y="45"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="115.0" y="71.0">User</text><path class="arrow" d="M115 87V102" marker-end="url(#ar31)"></path><rect class="shape neutral" height="42" rx="9" width="170" x="30" y="107"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="115.0" y="133.0">Browser</text><path class="arrow" d="M115 149V164" marker-end="url(#ar31)"></path><rect class="shape neutral" height="42" rx="9" width="170" x="30" y="169"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="115.0" y="195.0">Display result</text><rect class="shape neutral" height="42" rx="9" width="170" x="480" y="45"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="565.0" y="71.0">Web service</text><path class="arrow" d="M565 87V102" marker-end="url(#ar31)"></path><rect class="shape neutral" height="42" rx="9" width="170" x="480" y="107"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="565.0" y="133.0">Process request</text><path class="arrow" d="M565 149V164" marker-end="url(#ar31)"></path><rect class="shape neutral" height="42" rx="9" width="170" x="480" y="169"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="565.0" y="195.0">Storage / data</text><path class="arrow blue" d="M200 128H310V66H475" marker-end="url(#ar31)"></path><text class="blue-text" font-size="13" font-weight="400" text-anchor="middle" x="335" y="56">Request</text><path class="arrow green" d="M480 139H205" marker-end="url(#ar31)"></path><text class="green-text" font-size="13" font-weight="400" text-anchor="middle" x="340" y="158">Response</text></svg><figcaption>Communication between computing systems.</figcaption></figure>
+<p>Suppose you open a shopping website.</p>
+<ol>
+<li>Your browser prepares a request.</li>
+<li>The request travels to the web service.</li>
+<li>The server application processes the request.</li>
+<li>The server may retrieve information from storage or a database.</li>
+<li>The server sends a response.</li>
+<li>Your browser processes and displays the returned information.</li>
+</ol>
+<p>Both the client and server perform computation using their respective resources.</p>
+<h3 id="section-6-3-the-same-computer-can-be-client-and-server">6.3 The same computer can be client and server</h3>
+<p>Suppose a software engineer runs a website application on a laptop and opens that website using a browser on the same laptop.</p>
+<figure class="diagram"><svg aria-label="Client and server roles can coexist on one physical computer." role="img" viewBox="0 0 680 225" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar32" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape frame" height="204" rx="9" width="664" x="8" y="8"></rect><text class="" font-size="17" font-weight="650" text-anchor="middle" x="340" y="30">One physical laptop</text><rect class="shape blue" height="76" rx="9" width="210" x="26" y="51"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="131.0" y="86.0">Browser</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="131.0" y="106.0">Client</text><rect class="shape green" height="76" rx="9" width="210" x="444" y="51"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="549.0" y="86.0">Website app</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="549.0" y="106.0">Server</text><path class="arrow blue" d="M236 77H439" marker-end="url(#ar32)"></path><path class="arrow green" d="M444 110H241" marker-end="url(#ar32)"></path><text class="" font-size="13" font-weight="400" text-anchor="middle" x="340" y="66">Request</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="340" y="132">Response</text><rect class="shape neutral" height="40" rx="9" width="628" x="26" y="158"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="183.0">Shared CPU, RAM, OS and storage</text></svg><figcaption>Client and server roles can coexist on one physical computer.</figcaption></figure>
+<p>In this case:</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>Client</td>
+</tr>
+<tr>
+<td>Website application</td>
+<td>Server</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>Physical computing system hosting both</td>
+</tr>
+</tbody>
+</table></div>
+<p>No additional physical server is required.</p>
+<p><strong>The client and server are functional roles, not necessarily two separate computers.</strong></p>
+<h3 id="section-6-4-physical-and-virtual-server-examples">6.4 Physical and virtual server examples</h3>
+<h4>Physical server</h4>
+<p>A physical server is an actual computer containing hardware resources such as CPU, RAM, storage and networking interfaces.</p>
+<h4>Virtual server</h4>
+<p>A virtual server is a software-defined computing environment that uses resources provided by an underlying physical computer.</p>
+<figure class="diagram"><svg aria-label="One physical computer can host multiple virtual computing environments." role="img" viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar33" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape frame" height="268" rx="9" width="660" x="10" y="10"></rect><text class="" font-size="17" font-weight="650" text-anchor="middle" x="340" y="32">Physical host machine</text><rect class="shape blue" height="116" rx="9" width="295" x="30" y="46"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="177" y="66">Virtual machine A</text><rect class="shape green" height="42" rx="9" width="265" x="45" y="78"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="177.5" y="104.0">Web server</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="177" y="143">Allocated resources</text><rect class="shape blue" height="116" rx="9" width="295" x="355" y="46"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="502" y="66">Virtual machine B</text><rect class="shape green" height="42" rx="9" width="265" x="370" y="78"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="502.5" y="104.0">Database server</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="502" y="143">Allocated resources</text><rect class="shape amber" height="40" rx="9" width="620" x="30" y="175"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="200.0">Virtualization layer (conceptual)</text><rect class="shape neutral" height="37" rx="9" width="620" x="30" y="227"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="250.5">Physical CPU · RAM · Storage · Network</text></svg><figcaption>One physical computer can host multiple virtual computing environments.</figcaption></figure>
+<p>Consider an illustrative physical server with 32 GB RAM and two virtual machines, each allocated 8 GB RAM.</p>
+<p>Each virtual machine has its own assigned memory capacity. Neither virtual machine automatically has access to the entire 32 GB.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical host</td>
+<td>Actual underlying computer</td>
+</tr>
+<tr>
+<td>Virtual machine (VM)</td>
+<td>Software-defined computing environment</td>
+</tr>
+<tr>
+<td>Guest</td>
+<td>Environment running inside a VM</td>
+</tr>
+<tr>
+<td>Allocated resources</td>
+<td>Resources assigned to that environment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detailed virtualization mechanisms belong to a later module.</p>
+<h3 id="section-6-5-why-continuous-services-have-different-design-priorities">6.5 Why continuous services have different design priorities</h3>
+<p>Consider a banking application or company website that should remain accessible throughout the day and night.</p>
+<p>Such a system must satisfy requirements beyond simply executing its software.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Design priority</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concurrency</td>
+<td>Handling multiple ongoing requests or tasks</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Remaining accessible when required</td>
+</tr>
+<tr>
+<td>Manageability</td>
+<td>Enabling authorized monitoring and maintenance</td>
+</tr>
+<tr>
+<td>Resource isolation</td>
+<td>Separating workloads appropriately</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Hardware, electricity, networking, cooling and operational expenses</td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>Additional resources intended to help tolerate certain failures</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> A laptop may successfully host a website for one user during development. However, the same laptop may not satisfy the availability and operational requirements of a service used by many customers.</p>
+<p>A server's hardware category does not guarantee uninterrupted service.</p>
+<h3 id="section-6-6-server-misconceptions-and-engineering-relevance">6.6 Server misconceptions and engineering relevance</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Misconception</th>
+<th scope="col">Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every server is a large rack-mounted computer.</td>
+<td>A server can be a program, physical machine or virtual environment.</td>
+</tr>
+<tr>
+<td>Every server has a GPU.</td>
+<td>GPUs are required only for suitable workloads.</td>
+</tr>
+<tr>
+<td>Servers are always faster than desktops.</td>
+<td>Performance depends on the actual workload and configuration.</td>
+</tr>
+<tr>
+<td>Server hardware guarantees 24-hour availability.</td>
+<td>Availability depends on the complete system and operating arrangement.</td>
+</tr>
+<tr>
+<td>A virtual server receives all host resources.</td>
+<td>It receives resources according to the virtualization configuration.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Servers form the foundation for backend engineering, databases, data pipelines, cloud computing, ML model serving and AI infrastructure.</p>
+<h2 id="section-7-mobile-computing-systems">7. Mobile computing systems</h2>
+<div class="gallery"><figure><svg aria-label="tablet schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar14" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="126" rx="12" width="76" x="82" y="7"></rect><rect class="shape screen" height="109" rx="8" width="64" x="88" y="15"></rect><circle cx="120" cy="12" fill="currentColor" r="2"></circle><rect class="shape blue" height="18" rx="4" width="18" x="97" y="28"></rect><rect class="shape green" height="18" rx="4" width="18" x="122" y="28"></rect><rect class="shape amber" height="18" rx="4" width="18" x="97" y="53"></rect><rect class="shape blue" height="18" rx="4" width="18" x="122" y="53"></rect><rect class="shape neutral" height="17" rx="4" width="43" x="97" y="91"></rect><rect class="shape blue" height="94" rx="5" width="60" x="13" y="30"></rect><rect class="shape screen" height="82" rx="3" width="48" x="19" y="36"></rect></svg><figcaption><strong>Phone and tablet</strong></figcaption></figure><figure><svg aria-label="mobileinside schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar15" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="126" rx="12" width="76" x="82" y="7"></rect><rect class="shape screen" height="109" rx="8" width="64" x="88" y="15"></rect><circle cx="120" cy="12" fill="currentColor" r="2"></circle><rect class="shape green" height="30" rx="3" width="50" x="95" y="23"></rect><rect class="shape amber" height="54" rx="4" width="50" x="95" y="60"></rect><text class="" font-size="11" font-weight="400" text-anchor="middle" x="120" y="41">SoC</text><text class="" font-size="11" font-weight="400" text-anchor="middle" x="120" y="89">Battery</text></svg><figcaption><strong>Internal components (conceptual)</strong></figcaption></figure></div>
+<h3 id="section-7-1-definition-and-purpose">7.1 Definition and purpose</h3>
+<p>A <strong>mobile computing system</strong> is a compact, programmable computing device designed for portable, typically handheld operation.</p>
+<p>Examples include smartphones and tablets.</p>
+<p>These devices generally integrate computing hardware, rechargeable batteries, touchscreens, wireless communication and sensors.</p>
+<h4>What is a sensor?</h4>
+<p>A sensor detects a physical condition and supplies information about it.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Sensor</th>
+<th scope="col">Information collected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera sensor</td>
+<td>Visual information from light</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>Sound information</td>
+</tr>
+<tr>
+<td>Motion sensor</td>
+<td>Movement-related information</td>
+</tr>
+<tr>
+<td>Temperature sensor</td>
+<td>Temperature measurements</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact sensors and features depend on the device.</p>
+<h3 id="section-7-2-worked-mechanism-mobile-camera-application">7.2 Worked mechanism: mobile camera application</h3>
+<figure class="diagram"><svg aria-label="Camera data is processed, previewed and optionally saved." role="img" viewBox="0 0 680 275" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar34" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape frame" height="255" rx="9" width="230" x="225" y="8"></rect><rect class="shape blue" height="55" rx="9" width="160" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="95.0" y="44.5">Scene / Light</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="95.0" y="64.5">Camera input</text><rect class="shape blue" height="55" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="52.5">Camera sensor</text><rect class="shape blue" height="55" rx="9" width="180" x="250" y="92"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="124.5">Image processing</text><rect class="shape neutral" height="42" rx="9" width="180" x="250" y="164"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="190.0">Working memory</text><rect class="shape green" height="32" rx="9" width="180" x="250" y="219"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="240.0">Saved photograph</text><rect class="shape green" height="55" rx="9" width="160" x="505" y="92"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="585.0" y="116.5">Display</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="585.0" y="136.5">Preview</text><path class="arrow" d="M175 47H245" marker-end="url(#ar34)"></path><path class="arrow" d="M340 75V87" marker-end="url(#ar34)"></path><path class="arrow" d="M340 147V159" marker-end="url(#ar34)"></path><path class="arrow" d="M340 206V214" marker-end="url(#ar34)"></path><path class="arrow" d="M430 119H500" marker-end="url(#ar34)"></path></svg><figcaption>Camera data is processed, previewed and optionally saved.</figcaption></figure>
+<p>When you capture a photograph, the camera sensor receives light and represents information about the scene. The computing system processes that information to create an image. The screen displays the result, and storage retains the photograph if it is saved.</p>
+<p>Some camera systems may use specialized image-processing hardware. The exact implementation depends on the phone.</p>
+<h3 id="section-7-3-design-priorities-and-trade-offs">7.3 Design priorities and trade-offs</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Advantage</th>
+<th scope="col">Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handheld interaction</td>
+<td>Convenient touchscreen operation</td>
+<td>Smaller display and input area</td>
+</tr>
+<tr>
+<td>Battery operation</td>
+<td>Portable use without constant external power</td>
+<td>Limited energy</td>
+</tr>
+<tr>
+<td>Integrated sensors</td>
+<td>Camera and motion-related capabilities</td>
+<td>Permissions and sensor limitations</td>
+</tr>
+<tr>
+<td>Connectivity</td>
+<td>Access to remote services</td>
+<td>Network dependency and delays</td>
+</tr>
+<tr>
+<td>Local processing</td>
+<td>Computation near the source of information</td>
+<td>Memory, energy and processing constraints</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mobile systems are not necessarily slower than every desktop or laptop. Performance depends on the specific operation and hardware.</p>
+<h3 id="section-7-4-ai-applications-at-introductory-depth">7.4 AI applications at introductory depth</h3>
+<p>Two important AI concepts introduced in this lesson are training and inference.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td>Adjusting a model using data and a learning procedure</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Using an available trained model to produce an output</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, a smartphone may use a trained image-classification model to identify an object in a camera frame.</p>
+<figure class="diagram"><div class="inference"><svg aria-label="apple schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar35" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><path d="M120 55C89 32 56 62 74 102C90 136 111 125 120 122C129 125 150 136 166 102C184 62 151 32 120 55Z" fill="#c74b50"></path><path d="M120 55Q114 30 129 22" fill="none" stroke="#81543a" stroke-width="5"></path><path d="M121 43Q146 16 163 29Q147 47 121 43" fill="#3f9369"></path></svg><div><strong>Input</strong><span>Camera captures an image.</span></div><span class="flow-symbol">→</span><div><strong>AI model</strong><span>Local inference</span></div><span class="flow-symbol">→</span><div><strong>Output</strong><span>Predicted category: Apple</span></div></div><figcaption>Illustrative example of on-device AI inference.</figcaption></figure>
+<p>Running AI inference on the same device is called <strong>on-device inference</strong>.</p>
+<p>It may reduce the need to send input information to remote servers. However, local processing does not automatically guarantee complete privacy, faster performance or lower cost.</p>
+<h2 id="section-8-embedded-computing-systems">8. Embedded computing systems</h2>
+<div class="gallery"><figure><svg aria-label="embedded schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar16" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect></svg><figcaption><strong>Microcontroller and sensor board</strong></figcaption></figure><figure><svg aria-label="washer schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar17" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect><text class="" font-size="11" font-weight="400" text-anchor="middle" x="120" y="135">Appliance controller</text></svg><figcaption><strong>Appliance controller</strong></figcaption></figure><figure><svg aria-label="industrial schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar18" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect><text class="" font-size="11" font-weight="400" text-anchor="middle" x="120" y="135">Industrial sensor board</text></svg><figcaption><strong>Industrial controller</strong></figcaption></figure></div>
+<h3 id="section-8-1-definition-and-purpose">8.1 Definition and purpose</h3>
+<p>An <strong>embedded computing system</strong> is a computing system integrated into a larger device or product to perform a focused function.</p>
+<p>Examples include washing machine controllers, temperature loggers, appliance controllers and industrial monitoring devices.</p>
+<p>Unlike a general-purpose laptop, an embedded system is normally designed around the requirements of a particular product.</p>
+<h4>What is a microcontroller?</h4>
+<div class="gallery"><figure><svg aria-label="embedded schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar19" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect></svg><figcaption><strong>Microcontroller integrated circuit on a board</strong></figcaption></figure></div>
+<p>A <strong>microcontroller</strong> is an integrated circuit that typically combines a processing unit, memory and device interfaces for control-oriented workloads.</p>
+<p>An embedded system may use a microcontroller, a more powerful processor or even a general-purpose operating system, depending on its design.</p>
+<h3 id="section-8-2-worked-mechanism-battery-powered-temperature-logger">8.2 Worked mechanism: battery-powered temperature logger</h3>
+<p>Consider a device designed to record the temperature of a room periodically.</p>
+<figure class="diagram"><svg aria-label="Illustrative temperature-logging system. The temperature value is supplied, not measured." role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar36" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="49.5">Sensor</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="69.5">Measurement</text><path class="arrow" d="M195 52H245" marker-end="url(#ar36)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="49.5">Controller</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="69.5">Processing</text><path class="arrow" d="M430 52H480" marker-end="url(#ar36)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="49.5">Persistent memory</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="575.0" y="69.5">Saved reading: 28°C</text><path class="arrow" d="M340 87V121" marker-end="url(#ar36)" marker-start="url(#ar36)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="146.0">Working state</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="166.0">If needed</text><rect class="shape amber" height="48" rx="9" width="180" x="15" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="146.0">Battery</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="166.0">Electrical energy</text><path class="arrow amber" d="M195 149H245" marker-end="url(#ar36)" stroke-dasharray="6 5"></path></svg><figcaption>Illustrative temperature-logging system. The temperature value is supplied, not measured.</figcaption></figure>
+<p>The sensor detects temperature. The controller processes the measurement. The system stores the result, possibly with a timestamp. The battery provides energy for operation.</p>
+<p>The logger might not need a display, keyboard, internet connection or general-purpose operating system.</p>
+<h3 id="section-8-3-logging-versus-controlling">8.3 Logging versus controlling</h3>
+<p>A <strong>logger</strong> observes and records information.</p>
+<p>A <strong>controller</strong> may also make decisions and cause a physical action.</p>
+<p>An <strong>actuator</strong> is a component that performs a physical action, such as operating a motor or opening a valve.</p>
+<section aria-labelledby="sim-title" class="interactive"><div class="eyebrow">Interactive simulation</div><h4 id="sim-title">Interactive temperature controller</h4><p class="muted">Illustrative control rule: turn a cooling fan on when temperature reaches 30°C.</p><svg aria-label="Simulated sensor, threshold controller, fan and feedback" role="img" viewBox="0 0 680 255" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar44" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="166" rx="9" width="202" x="12" y="18"></rect><rect class="shape neutral" height="166" rx="9" width="202" x="239" y="18"></rect><rect class="shape green" height="166" id="fan-box" rx="9" width="202" x="466" y="18"></rect><text class="" font-size="17" font-weight="650" text-anchor="middle" x="113" y="43">Sensor</text><text class="" font-size="17" font-weight="650" text-anchor="middle" x="340" y="43">Controller</text><text class="" font-size="17" font-weight="650" text-anchor="middle" x="567" y="43">Actuator</text><rect class="shape neutral" height="75" rx="10" width="20" x="50" y="64"></rect><rect fill="#d14c4c" height="47" id="mercury" rx="5" width="10" x="55" y="87"></rect><circle cx="60" cy="141" fill="#d14c4c" id="bulb" r="15"></circle><text font-size="28" font-weight="650" id="svg-temp" text-anchor="middle" x="134" y="112">32°C</text><rect class="shape neutral" height="56" rx="9" width="166" x="257" y="68"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="101.0">Temp ≥ 30°C?</text><text class="green-text" font-size="18" font-weight="650" id="decision" text-anchor="middle" x="340" y="153">YES</text><circle class="shape neutral" cx="567" cy="105" r="43"></circle><g class="fan-on" id="fan-blades"><path d="M567 105C545 75 570 60 581 78C589 92 574 102 567 105Z" transform="rotate(0 567 105)"></path><path d="M567 105C545 75 570 60 581 78C589 92 574 102 567 105Z" transform="rotate(90 567 105)"></path><path d="M567 105C545 75 570 60 581 78C589 92 574 102 567 105Z" transform="rotate(180 567 105)"></path><path d="M567 105C545 75 570 60 581 78C589 92 574 102 567 105Z" transform="rotate(270 567 105)"></path></g><circle cx="567" cy="105" fill="currentColor" r="6"></circle><text class="green-text" font-size="17" font-weight="650" id="fan-state" text-anchor="middle" x="567" y="165">FAN ON</text><path class="arrow" d="M214 101H234" marker-end="url(#ar44)"></path><path class="arrow" d="M441 101H461" marker-end="url(#ar44)"></path><path class="arrow" d="M567 184V221H113V189" marker-end="url(#ar44)" stroke-dasharray="6 5"></path><text class="" font-size="14" font-weight="400" text-anchor="middle" x="340" y="245">Physical environment and feedback</text></svg><div class="slider-label"><label for="temperature">Simulated temperature</label><output for="temperature" id="temp-output">32°C</output></div><input id="temperature" max="40" min="15" step="1" type="range" value="32"/><div class="scale"><span>15°C</span><span>30°C threshold</span><span>40°C</span></div><p aria-live="polite" class="result" id="sim-result">The temperature meets the threshold. The controller commands the cooling fan to turn on.</p></section>
+<p>This is a simplified teaching simulation of the sensor–controller–actuator relationship.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor</td>
+<td>Measures the physical condition</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Processes information and makes decisions</td>
+</tr>
+<tr>
+<td>Actuator</td>
+<td>Performs a physical action</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>The changed environment affects future sensor measurements</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-8-4-constraints-and-engineering-decisions">8.4 Constraints and engineering decisions</h3>
+<p>Embedded systems often operate under strict physical and operational constraints.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Why it matters</th>
+<th scope="col">Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Energy</td>
+<td>The device may depend on a battery</td>
+<td>Power consumption and operating duration</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Sensor measurements may need to be retained</td>
+<td>Data size and retention period</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Sensors must communicate with the controller</td>
+<td>Hardware and communication compatibility</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Some operations must occur within specific deadlines</td>
+<td>Verified timing behavior</td>
+</tr>
+<tr>
+<td>Serviceability</td>
+<td>Installed devices may be difficult to access</td>
+<td>Maintenance and recovery procedures</td>
+</tr>
+</tbody>
+</table></div>
+<h4>What is a real-time system?</h4>
+<p>A real-time system is one in which certain operations must complete within required timing constraints.</p>
+<p>For example, a controller may need to process a sensor reading within a defined deadline.</p>
+<p>Real-time does not simply mean fast. It means meeting the required timing conditions.</p>
+<p>Not every embedded system is a real-time system.</p>
+<h3 id="section-8-5-engineering-applications">8.5 Engineering applications</h3>
+<p>Embedded systems are used in automation, monitoring, sensors, appliance control and some edge AI applications.</p>
+<h4>What is edge computing?</h4>
+<p><strong>Edge computing</strong> means performing computation near the source of information or action instead of requiring all processing to occur in a distant data center.</p>
+<figure class="diagram"><svg aria-label="Remote computation versus processing close to the source." role="img" viewBox="0 0 680 237" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar37" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape frame" height="104" rx="9" width="664" x="8" y="8"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340" y="29">Remote computing</text><rect class="shape neutral" height="53" rx="9" width="186" x="22" y="43"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="115.0" y="74.5">Sensor</text><path class="arrow" d="M208 69H242" marker-end="url(#ar37)"></path><rect class="shape neutral" height="53" rx="9" width="186" x="247" y="43"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="74.5">Network</text><path class="arrow" d="M433 69H467" marker-end="url(#ar37)"></path><rect class="shape blue" height="53" rx="9" width="186" x="472" y="43"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="565.0" y="74.5">Remote processing</text><rect class="shape frame" height="104" rx="9" width="664" x="8" y="122"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340" y="143">Edge computing</text><rect class="shape green" height="53" rx="9" width="186" x="22" y="157"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="115.0" y="188.5">Sensor</text><path class="arrow" d="M208 183H242" marker-end="url(#ar37)"></path><rect class="shape green" height="53" rx="9" width="186" x="247" y="157"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="188.5">Local processing</text><path class="arrow" d="M433 183H467" marker-end="url(#ar37)"></path><rect class="shape green" height="53" rx="9" width="186" x="472" y="157"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="565.0" y="188.5">Result</text></svg><figcaption>Remote computation versus processing close to the source.</figcaption></figure>
+<p>For example, an edge AI camera may process images locally instead of sending every image to a remote AI service.</p>
+<p>Embedded systems and edge computing are related but not identical concepts. An edge computing system can be an embedded device, smartphone or general-purpose computer.</p>
+<h2 id="section-9-compare-systems-by-workload-not-by-appearance">9. Compare systems by workload, not by appearance</h2>
+<p>One of the most important engineering principles in this lesson is:</p>
+<p><strong>Never select a computing system simply because it is larger, more expensive or appears more powerful. Select it according to the workload and requirements.</strong></p>
+<h3 id="section-9-1-a-repeatable-selection-method">9.1 A repeatable selection method</h3>
+<p>Engineers can use the following decision-making process.</p>
+<ol class="steps"><li><strong>Define the workload</strong><span>Understand the task and expected output.</span></li><li><strong>Identify the operating environment</strong><span>Fixed desk, portable location, data center or embedded device.</span></li><li><strong>Identify requirements and constraints</strong><span>Memory, computation, power, connectivity, availability and cost.</span></li><li><strong>Select a plausible system category</strong><span>Choose a system that appears suitable for the stated requirements.</span></li><li><strong>Evaluate an alternative</strong><span>Determine whether another system could perform the same work.</span></li><li><strong>Verify the decision</strong><span>Use specifications, documentation and appropriate evidence.</span></li></ol>
+<p>This method is the beginning of requirements-based engineering and solution architecture.</p>
+<h3 id="section-9-2-three-prescribed-worked-comparisons">9.2 Three prescribed worked comparisons</h3>
+<h4>Case A — Laptop for editing documents</h4>
+<p>A student travels between home, college and the library and needs to work even when internet connectivity is unavailable.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suitable system</td>
+<td>Laptop</td>
+</tr>
+<tr>
+<td>Reason 1</td>
+<td>Portable and easy to carry</td>
+</tr>
+<tr>
+<td>Reason 2</td>
+<td>Supports local editing using battery power</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td>Desktop, if the student works at one fixed location</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Supported software, battery condition and required resources</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Case B — Server for a 24-hour application service</h4>
+<p>A business needs an application that customers can access during the day and night.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suitable system</td>
+<td>Physical or virtual server</td>
+</tr>
+<tr>
+<td>Reason 1</td>
+<td>Can host software that provides services</td>
+</tr>
+<tr>
+<td>Reason 2</td>
+<td>Operating arrangements can be designed around availability and concurrent requests</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td>Managed application service</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Workload, availability requirements, security and recovery arrangements</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Case C — Low-power temperature logger</h4>
+<p>A small battery-powered device needs to periodically collect and retain temperature measurements.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suitable system</td>
+<td>Embedded system</td>
+</tr>
+<tr>
+<td>Reason 1</td>
+<td>Can be designed for a focused sensor workload</td>
+</tr>
+<tr>
+<td>Reason 2</td>
+<td>Can accommodate compact size and energy constraints</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td>General-purpose computer if space and external power are available</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Sensor support, energy consumption and storage requirements</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Comparison of the three workloads</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Laptop editor</th>
+<th scope="col">Application server</th>
+<th scope="col">Embedded logger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>User text</td>
+<td>Client requests</td>
+<td>Sensor measurements</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Documents</td>
+<td>Service responses</td>
+<td>Recorded measurements</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Portable or fixed desk</td>
+<td>Shared service environment</td>
+<td>Integrated device</td>
+</tr>
+<tr>
+<td>First constraint</td>
+<td>Portability</td>
+<td>Availability</td>
+<td>Energy</td>
+</tr>
+<tr>
+<td>Second constraint</td>
+<td>Software compatibility</td>
+<td>Concurrent requests</td>
+<td>Sensor interface</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td>Desktop or tablet</td>
+<td>Managed service</td>
+<td>General-purpose computer</td>
+</tr>
+<tr>
+<td>Missing evidence</td>
+<td>Battery and software support</td>
+<td>Actual workload and availability</td>
+<td>Energy and sensor compatibility</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-9-3-capability-suitability-and-verified-acceptance">9.3 Capability, suitability and verified acceptance</h3>
+<p>These three concepts describe different levels of engineering confidence.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capability</td>
+<td>A system can perform a particular operation under some conditions.</td>
+<td>A laptop can host a website.</td>
+</tr>
+<tr>
+<td>Suitability</td>
+<td>A system appears appropriate for the specified requirements.</td>
+<td>A server environment appears suitable for a continuously available website.</td>
+</tr>
+<tr>
+<td>Verified acceptance</td>
+<td>Evidence establishes that the system meets defined requirements.</td>
+<td>The service passes required workload, availability and recovery checks.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, the fact that a laptop can execute an AI model establishes a form of capability. It does not automatically establish that the laptop can satisfy the model's required accuracy, response time or operating conditions.</p>
+<p>This distinction becomes particularly important when designing production AI systems.</p>
+<h2 id="section-10-guided-practice-observe-classify-compare">10. Guided practice — Observe, classify, compare</h2>
+<p>The practical section develops your ability to apply the concepts rather than simply memorize definitions.</p>
+<h3 id="section-10-1-preparation-and-safety">10.1 Preparation and safety</h3>
+<p>Use your existing computer, a text editor or paper. You do not need to purchase or access all five computing-system categories.</p>
+<p>Do not disassemble equipment, connect unknown devices, modify firmware, install unnecessary software, change system settings or access unauthorized servers.</p>
+<h4>Evidence classification</h4>
+<p>The original curriculum uses five evidence classifications.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Label</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Observed</td>
+<td>You personally see your laptop's integrated keyboard.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documented</td>
+<td>Official documentation describes the device's supported capabilities.</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inferred</td>
+<td>You reason that RAM is involved during an editing operation.</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Supplied or simulated</td>
+<td>A fictional temperature logger described in this lesson.</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Unknown</td>
+<td>You cannot verify the actual internal hardware configuration.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These classifications help distinguish facts from assumptions.</p>
+<h3 id="section-10-2-activity-a-five-examples-and-their-information-paths">10.2 Activity A — Five examples and their information paths</h3>
+<p>Identify one example of each computing-system category. Understand its workload, input, processing, output and constraints.</p>
+<h4>Conceptual information-flow examples</h4>
+<div class="flowgroup"><h4>Desktop</h4><figure class="diagram"><svg aria-label="Conceptual information path" role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar38" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="57.5">Keyboard</text><path class="arrow" d="M195 52H245" marker-end="url(#ar38)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="57.5">Editor</text><path class="arrow" d="M430 52H480" marker-end="url(#ar38)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="57.5">Document</text><path class="arrow" d="M340 87V121" marker-end="url(#ar38)" marker-start="url(#ar38)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Saved file</text></svg><figcaption>Conceptual information path</figcaption></figure><h4>Laptop</h4><figure class="diagram"><svg aria-label="Conceptual information path" role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar39" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="57.5">Keyboard</text><path class="arrow" d="M195 52H245" marker-end="url(#ar39)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="57.5">Application</text><path class="arrow" d="M430 52H480" marker-end="url(#ar39)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="57.5">Display</text><path class="arrow" d="M340 87V121" marker-end="url(#ar39)" marker-start="url(#ar39)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Saved file</text></svg><figcaption>Conceptual information path</figcaption></figure><h4>Server</h4><figure class="diagram"><svg aria-label="Conceptual information path" role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar40" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="57.5">Request</text><path class="arrow" d="M195 52H245" marker-end="url(#ar40)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="57.5">Service</text><path class="arrow" d="M430 52H480" marker-end="url(#ar40)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="57.5">Response</text><path class="arrow" d="M340 87V121" marker-end="url(#ar40)" marker-start="url(#ar40)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Service data, if needed</text></svg><figcaption>Conceptual information path</figcaption></figure><h4>Mobile</h4><figure class="diagram"><svg aria-label="Conceptual information path" role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar41" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="57.5">Camera</text><path class="arrow" d="M195 52H245" marker-end="url(#ar41)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="57.5">Image processing</text><path class="arrow" d="M430 52H480" marker-end="url(#ar41)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="57.5">Preview</text><path class="arrow" d="M340 87V121" marker-end="url(#ar41)" marker-start="url(#ar41)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Photograph, if saved</text></svg><figcaption>Conceptual information path</figcaption></figure><h4>Embedded</h4><figure class="diagram"><svg aria-label="Conceptual information path" role="img" viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar42" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="65" rx="9" width="180" x="15" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="105.0" y="57.5">Sensor</text><path class="arrow" d="M195 52H245" marker-end="url(#ar42)"></path><rect class="shape neutral" height="65" rx="9" width="180" x="250" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="57.5">Controller</text><path class="arrow" d="M430 52H480" marker-end="url(#ar42)"></path><rect class="shape green" height="65" rx="9" width="180" x="485" y="20"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="575.0" y="57.5">Measurement</text><path class="arrow" d="M340 87V121" marker-end="url(#ar42)" marker-start="url(#ar42)"></path><rect class="shape blue" height="48" rx="9" width="180" x="250" y="125"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="154.0">Recorded reading</text></svg><figcaption>Conceptual information path</figcaption></figure></div>
+<h4>Example classification worksheet</h4>
+<p>The following is a supplied example, not an actual hardware inventory of your computer.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Category</th>
+<th scope="col">Example</th>
+<th scope="col">Workload</th>
+<th scope="col">Input and output</th>
+<th scope="col">Two constraints</th>
+<th scope="col">Evidence</th>
+<th scope="col">Unknown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>Office PC</td>
+<td>Editing</td>
+<td>Text → document</td>
+<td>Space, compatibility</td>
+<td>S</td>
+<td>Installed RAM</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>Notebook</td>
+<td>Portable development</td>
+<td>Code → application output</td>
+<td>Battery, heat</td>
+<td>S</td>
+<td>Battery duration</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Virtual server</td>
+<td>Web hosting</td>
+<td>Request → response</td>
+<td>Availability, concurrency</td>
+<td>S</td>
+<td>Request capacity</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Smartphone</td>
+<td>Photography</td>
+<td>Light → image</td>
+<td>Energy, memory</td>
+<td>S</td>
+<td>Image-processing hardware</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>Sensor logger</td>
+<td>Monitoring</td>
+<td>Temperature → record</td>
+<td>Power, size</td>
+<td>S</td>
+<td>Sensor accuracy</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you perform the exercise yourself, classify personally observed information as O and leave unverified details unknown.</p>
+<h3 id="section-10-3-activity-b-observe-a-familiar-local-task">10.3 Activity B — Observe a familiar local task</h3>
+<p>Open an existing text editor on your authorized computer and type:</p>
+<pre><code class="language-text">System categories — practice
+</code></pre>
+<p>Save the document normally, close it and reopen it. Verify that the content matches what you entered.</p>
+<h4>Understanding the task</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Expected explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td>Your authorized computer</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>The practice text appears and can be retrieved.</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>Record only what you personally observe.</td>
+</tr>
+<tr>
+<td>Form and workload</td>
+<td>Desktop or laptop performing document editing</td>
+</tr>
+<tr>
+<td>Possible additional role</td>
+<td>The same computer could also host a local service.</td>
+</tr>
+<tr>
+<td>Uncertainty</td>
+<td>Exact internal hardware activity remains unverified.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This activity demonstrates that a system accepts input, performs processing, produces output and retains information.</p>
+<p>Successfully reopening a document does not prove the exact internal storage-write mechanism or recovery after a sudden power failure.</p>
+<h3 id="section-10-4-activity-c-original-five-scenario-decision-matrix">10.4 Activity C — Original five-scenario decision matrix</h3>
+<p>For each workload, choose a suitable system category, explain two reasons and identify one alternative.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Scenario</th>
+<th scope="col">Suitable category</th>
+<th scope="col">Reason 1</th>
+<th scope="col">Reason 2</th>
+<th scope="col">Alternative</th>
+<th scope="col">What to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Travelling student</td>
+<td>Laptop</td>
+<td>Portable</td>
+<td>Battery-powered operation</td>
+<td>Desktop for fixed study</td>
+<td>Software and battery</td>
+</tr>
+<tr>
+<td>Shared web application</td>
+<td>Server</td>
+<td>Service delivery</td>
+<td>Can be operated for availability</td>
+<td>Managed service</td>
+<td>Requests and uptime</td>
+</tr>
+<tr>
+<td>Mobile camera application</td>
+<td>Mobile</td>
+<td>Integrated camera</td>
+<td>Handheld operation</td>
+<td>Laptop with supported camera</td>
+<td>Camera and app support</td>
+</tr>
+<tr>
+<td>Battery-powered sensor</td>
+<td>Embedded</td>
+<td>Focused workload</td>
+<td>Compact, energy-conscious design</td>
+<td>General-purpose computer</td>
+<td>Sensor and energy requirements</td>
+</tr>
+<tr>
+<td>Fixed office workspace</td>
+<td>Desktop</td>
+<td>Fixed setup</td>
+<td>External peripherals</td>
+<td>Docked laptop</td>
+<td>Software and resource support</td>
+</tr>
+</tbody>
+</table></div>
+<p>Different answers can be correct if the assumptions and workload requirements justify them.</p>
+<h2 id="section-11-independent-practice-and-knowledge-assessment">11. Independent practice and knowledge assessment</h2>
+<h3 id="section-11-1-fresh-five-scenario-transfer-exercise">11.1 Fresh five-scenario transfer exercise</h3>
+<p>Try selecting the computing-system category for each scenario before revealing the answer.</p>
+<section class="interactive" id="quiz"><div class="eyebrow">Interactive exercise</div><div class="slider-label"><h4>System selection exercise</h4><span aria-live="polite" id="quiz-progress">0/5 answered</span></div><form id="quiz-form"><fieldset><legend>Question 1</legend><p>A developer works at a fixed desk with a large external display and may require component expansion.</p><div class="options"><label><input name="q0" type="radio" value="Desktop"/> Desktop</label><label><input name="q0" type="radio" value="Laptop"/> Laptop</label><label><input name="q0" type="radio" value="Server"/> Server</label><label><input name="q0" type="radio" value="Mobile"/> Mobile</label><label><input name="q0" type="radio" value="Embedded"/> Embedded</label></div><div class="feedback" hidden="" id="feedback-0"><strong class="feedback-heading"></strong><p>Fixed working environment and potential expansion support.</p><p class="muted">Alternative: Docked laptop, if it meets the resource and expansion requirements.</p></div></fieldset><fieldset><legend>Question 2</legend><p>A field engineer writes reports at several locations with intermittent internet access.</p><div class="options"><label><input name="q1" type="radio" value="Desktop"/> Desktop</label><label><input name="q1" type="radio" value="Laptop"/> Laptop</label><label><input name="q1" type="radio" value="Server"/> Server</label><label><input name="q1" type="radio" value="Mobile"/> Mobile</label><label><input name="q1" type="radio" value="Embedded"/> Embedded</label></div><div class="feedback" hidden="" id="feedback-1"><strong class="feedback-heading"></strong><p>Portable computing and local offline work.</p><p class="muted">Alternative: A compatible tablet with suitable editing facilities.</p></div></fieldset><fieldset><legend>Question 3</legend><p>A team needs a shared document-retrieval application accessible outside office hours.</p><div class="options"><label><input name="q2" type="radio" value="Desktop"/> Desktop</label><label><input name="q2" type="radio" value="Laptop"/> Laptop</label><label><input name="q2" type="radio" value="Server"/> Server</label><label><input name="q2" type="radio" value="Mobile"/> Mobile</label><label><input name="q2" type="radio" value="Embedded"/> Embedded</label></div><div class="feedback" hidden="" id="feedback-2"><strong class="feedback-heading"></strong><p>Service delivery and an operating arrangement designed around availability.</p><p class="muted">Alternative: Managed application service.</p></div></fieldset><fieldset><legend>Question 4</legend><p>A visitor needs a handheld device to capture photographs and display previews.</p><div class="options"><label><input name="q3" type="radio" value="Desktop"/> Desktop</label><label><input name="q3" type="radio" value="Laptop"/> Laptop</label><label><input name="q3" type="radio" value="Server"/> Server</label><label><input name="q3" type="radio" value="Mobile"/> Mobile</label><label><input name="q3" type="radio" value="Embedded"/> Embedded</label></div><div class="feedback" hidden="" id="feedback-3"><strong class="feedback-heading"></strong><p>Integrated camera and portable interaction.</p><p class="muted">Alternative: Another portable camera-equipped computer.</p></div></fieldset><fieldset><legend>Question 5</legend><p>An appliance needs to record sensor measurements inside a small enclosure.</p><div class="options"><label><input name="q4" type="radio" value="Desktop"/> Desktop</label><label><input name="q4" type="radio" value="Laptop"/> Laptop</label><label><input name="q4" type="radio" value="Server"/> Server</label><label><input name="q4" type="radio" value="Mobile"/> Mobile</label><label><input name="q4" type="radio" value="Embedded"/> Embedded</label></div><div class="feedback" hidden="" id="feedback-4"><strong class="feedback-heading"></strong><p>Focused sensor workload and physical integration.</p><p class="muted">Alternative: General-purpose controller, if space and power allow.</p></div></fieldset><div aria-live="polite" hidden="" id="score"></div><div class="actions"><button disabled="" id="check-answers" type="submit">Check answers</button><button class="secondary" type="reset">Reset exercise</button></div></form></section>
+<h3 id="section-11-2-independent-role-and-architecture-challenge">11.2 Independent role and architecture challenge</h3>
+<p>The original file provides three architecture exercises.</p>
+<h4>Exercise 1 — Client and server on the same laptop</h4>
+<pre><code class="language-text">One physical laptop
+│
+├── Browser (Client)
+│       │
+│       ├── Request ──────────────┐
+│       │                         ▼
+│       │                  Service program
+│       │                     (Server)
+│       ◄──── Response ──────────┘
+│
+└── Shared CPU, RAM, OS and storage
+</code></pre>
+<p><strong>Key concept:</strong> Client and server roles do not require separate physical machines.</p>
+<h4>Exercise 2 — Phone accessing a remote virtual server</h4>
+<pre><code class="language-text">Smartphone
+    │
+    │ Request
+    ▼
+Network
+    │
+    ▼
+Physical server
+    │
+    └── Virtual machine
+            │
+            └── Server application
+                    │
+                    ▼
+                 Response
+                    │
+                    ▼
+               Smartphone
+</code></pre>
+<p><strong>Key concept:</strong> The virtual machine's visible resources do not necessarily reveal the physical server's complete hardware configuration.</p>
+<h4>Exercise 3 — Embedded sensor logger</h4>
+<pre><code class="language-text">Temperature sensor
+        │
+        ▼
+Microcontroller
+        │
+        ▼
+Stored measurements
+
+Battery ── Electrical power ──► System
+</code></pre>
+<p><strong>Key concept:</strong> A computing system can operate without a local display or network connection when the workload does not require them.</p>
+<h3 id="section-11-3-knowledge-check">11.3 Knowledge check</h3>
+<p>Try answering these questions independently before revealing the explanations.</p>
+<section class="interactive" id="knowledge"><div class="slider-label"><span class="muted">15 conceptual questions</span><button class="secondary" id="reveal-all" type="button">Reveal all</button></div><details><summary>1. What are the five system categories?</summary><p>Desktop, laptop, server, mobile and embedded.</p></details><details><summary>2. What is the difference between form, workload and role?</summary><p>Form describes physical design, workload describes the work, and role describes a responsibility in an interaction.</p></details><details><summary>3. Why might a desktop be preferred for fixed-location engineering?</summary><p>It can support comfortable external peripherals and may provide additional expansion or cooling options.</p></details><details><summary>4. Why does the laptop category not establish battery duration?</summary><p>Battery condition, available energy, resource management and workload vary.</p></details><details><summary>5. Why can a laptop act as a server?</summary><p>It can execute software that provides a service to client applications.</p></details><details><summary>6. Does a server require a dedicated physical computer and monitor?</summary><p>No. A server can be software running in a physical or virtual environment without a local display.</p></details><details><summary>7. What constraints matter for a 24-hour service?</summary><p>Availability, concurrency, power, connectivity, maintenance and isolation are relevant constraints.</p></details><details><summary>8. Does server hardware guarantee reliability or GPU availability?</summary><p>No. These depend on the actual hardware, software configuration and operating arrangements.</p></details><details><summary>9. What is the difference between a virtual machine and physical host?</summary><p>The host is the actual computer. The virtual machine is a software-defined environment using assigned underlying resources.</p></details><details><summary>10. What are two design priorities for a mobile camera application?</summary><p>Portable interaction and integrated camera support; energy and memory are also relevant.</p></details><details><summary>11. Why might an embedded logger not require a display or general-purpose OS?</summary><p>Its focused workload may only require sensing, processing and recording measurements.</p></details><details><summary>12. What is the difference between a sensor and an actuator?</summary><p>A sensor collects information about physical conditions. An actuator produces a physical action.</p></details><details><summary>13. Can a desktop outperform a server?</summary><p>Yes. Performance depends on specific resources, software, workload and measured results.</p></details><details><summary>14. Give an advantage and limitation of local AI inference.</summary><p>It can reduce network dependency, but the model must fit and operate on the local device’s supported resources.</p></details><details><summary>15. Does seeing a digital display establish a device’s internal hardware?</summary><p>No. The display can be observed, but unverified processor, memory and OS details remain unknown.</p></details></section>
+<h3 id="section-11-4-common-misconceptions-and-correction-practice">11.4 Common misconceptions and correction practice</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Incorrect understanding</th>
+<th scope="col">Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The five system categories are completely separate.</td>
+<td>Categories can overlap. A laptop can also perform a server role.</td>
+</tr>
+<tr>
+<td>A larger computer is always more suitable.</td>
+<td>Suitability depends on workload and requirements.</td>
+</tr>
+<tr>
+<td>All desktops are upgradeable.</td>
+<td>Expansion depends on the actual hardware design.</td>
+</tr>
+<tr>
+<td>Every laptop supports every desktop workload.</td>
+<td>Resources, cooling and compatibility may differ.</td>
+</tr>
+<tr>
+<td>All servers are remote computers.</td>
+<td>A local computer can provide server functionality.</td>
+</tr>
+<tr>
+<td>All servers have GPUs and high availability.</td>
+<td>Accelerator support and availability are separate requirements.</td>
+</tr>
+<tr>
+<td>Mobile phones are not real computers.</td>
+<td>Smartphones execute programs and process represented information.</td>
+</tr>
+<tr>
+<td>Embedded systems never have an OS or networking.</td>
+<td>Some embedded systems support both.</td>
+</tr>
+<tr>
+<td>On-device AI guarantees complete privacy.</td>
+<td>Privacy depends on the entire application's data-handling behavior.</td>
+</tr>
+<tr>
+<td>One successful operation proves overall suitability.</td>
+<td>A single result establishes only the observed outcome under those conditions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-12-real-world-engineering-relevance-and-depth-boundaries">12. Real-world engineering relevance and depth boundaries</h2>
+<h3 id="section-12-1-a-conceptual-ai-system-across-device-types">12.1 A conceptual AI system across device types</h3>
+<p>Modern AI systems can involve several computing-system categories, each performing a different workload.</p>
+<figure class="diagram"><svg aria-label="Conceptual AI architecture showing development, training and two possible inference placements." role="img" viewBox="0 0 680 435" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar43" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect class="shape blue" height="70" rx="9" width="340" x="170" y="10"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="42.0">Development environment</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="62.0">Desktop / Laptop · Prepare data and code</text><path class="arrow" d="M340 80V105" marker-end="url(#ar43)"></path><rect class="shape amber" height="70" rx="9" width="340" x="170" y="110"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="142.0">Training environment</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="162.0">Suitable CPU / GPU · Adjust model parameters</text><path class="arrow" d="M340 180V205" marker-end="url(#ar43)"></path><rect class="shape neutral" height="56" rx="9" width="260" x="210" y="210"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="340.0" y="235.0">Trained model</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="255.0">Model artifact</text><path class="arrow" d="M340 266V294H170V321" marker-end="url(#ar43)"></path><path class="arrow" d="M340 294H510V321" marker-end="url(#ar43)"></path><text class="" font-size="13" font-weight="400" text-anchor="middle" x="340" y="288">Deployment</text><rect class="shape green" height="75" rx="9" width="310" x="15" y="326"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="170.0" y="360.5">Local inference</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="170.0" y="380.5">Phone / edge device</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="170" y="418">Input → Model → Result</text><rect class="shape blue" height="75" rx="9" width="310" x="355" y="326"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="510.0" y="360.5">Remote inference</text><text class="muted" font-size="12" font-weight="400" text-anchor="middle" x="510.0" y="380.5">Server environment</text><text class="" font-size="13" font-weight="400" text-anchor="middle" x="510" y="418">Request → Model → Result</text></svg><figcaption>Conceptual AI architecture showing development, training and two possible inference placements.</figcaption></figure>
+<p>Suppose you want to build an AI application that identifies objects from photographs.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">Possible computing system</th>
+<th scope="col">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development</td>
+<td>Desktop or laptop</td>
+<td>Write code and prepare data</td>
+</tr>
+<tr>
+<td>Experimentation</td>
+<td>Workstation or suitable remote machine</td>
+<td>Test the model and software</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>Suitable CPU/GPU computing environment</td>
+<td>Learn model parameters from training data</td>
+</tr>
+<tr>
+<td>Model deployment</td>
+<td>Supported local device or server</td>
+<td>Make the trained model available for inference</td>
+</tr>
+<tr>
+<td>Local inference</td>
+<td>Smartphone or edge device</td>
+<td>Produce predictions locally</td>
+</tr>
+<tr>
+<td>Remote inference</td>
+<td>Physical or virtual server</td>
+<td>Receive requests and perform model computation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Training and inference do not always require a GPU or server. The appropriate resources depend on the model, workload and software compatibility.</p>
+<h4>Local AI inference versus remote AI inference</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Criterion</th>
+<th scope="col">Local inference</th>
+<th scope="col">Remote inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computation location</td>
+<td>User's device</td>
+<td>Remote computing environment</td>
+</tr>
+<tr>
+<td>Internet dependency</td>
+<td>May operate offline</td>
+<td>Fresh remote requests require connectivity</td>
+</tr>
+<tr>
+<td>Hardware requirements</td>
+<td>Local resources must support the model</td>
+<td>Main model computation uses remote resources</td>
+</tr>
+<tr>
+<td>Data handling</td>
+<td>May avoid transferring selected inputs</td>
+<td>Request information crosses a system boundary</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Depends on local resources</td>
+<td>Depends on remote resources and network conditions</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Device, energy and maintenance</td>
+<td>Infrastructure, service usage and connectivity</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither architecture is universally superior.</p>
+<h3 id="section-12-2-connections-to-later-disciplines">12.2 Connections to later disciplines</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Discipline</th>
+<th scope="col">Why this lesson matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Selecting appropriate development and execution environments</td>
+</tr>
+<tr>
+<td>Data Engineering &amp; Architecture</td>
+<td>Understanding where data originates, is processed and is stored</td>
+</tr>
+<tr>
+<td>DevOps, SRE and Platform Engineering</td>
+<td>Understanding development machines, operated servers and service availability</td>
+</tr>
+<tr>
+<td>Machine Learning Foundation and Specialization</td>
+<td>Understanding experimentation, training and inference environments</td>
+</tr>
+<tr>
+<td>Backend Engineering and Distributed Systems</td>
+<td>Separating physical computers from client/server software roles</td>
+</tr>
+<tr>
+<td>Full-Stack AI Engineering</td>
+<td>Understanding user devices, application services and remote AI computation</td>
+</tr>
+<tr>
+<td>Cloud AI Services for Enterprise</td>
+<td>Understanding physical hosts, virtual machines and allocated resources</td>
+</tr>
+<tr>
+<td>Solution Engineering and Customer Delivery</td>
+<td>Matching customer workloads with appropriate computing environments</td>
+</tr>
+<tr>
+<td>AI Product &amp; Business Strategy</td>
+<td>Understanding performance, cost and user-experience trade-offs</td>
+</tr>
+<tr>
+<td>Shipped Projects Portfolio</td>
+<td>Documenting system choices, limitations and evidence</td>
+</tr>
+<tr>
+<td>Agentic Workflow Integration</td>
+<td>Understanding where agents, tools and supporting services execute</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are foundational connections. The detailed implementation of these engineering disciplines belongs to later stages of the curriculum.</p>
+<h3 id="section-12-3-deferred-topics-and-revisit-owners">12.3 Deferred topics and revisit owners</h3>
+<p>The source distinguishes concepts that belong to this introductory lesson from those that will be studied at greater technical depth later.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Depth</th>
+<th scope="col">Topic</th>
+<th scope="col">Curriculum owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M — Master</td>
+<td>Five system categories, comparisons and server roles</td>
+<td>Current lesson</td>
+</tr>
+<tr>
+<td>A — Awareness</td>
+<td>CPU, GPU, controllers, energy, heat, edge computing and virtualization terminology</td>
+<td>Current introductory scope</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Motherboards, chips and device interfaces</td>
+<td>Lessons 05–07 and Module 07</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Memory, operating systems and persistence</td>
+<td>Modules 05, 06, 08–10</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Client/server protocols and network metrics</td>
+<td>Lesson 10 and Module 13</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Virtualization, containers and cloud computing</td>
+<td>Module 15</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>GPU and AI accelerator architecture</td>
+<td>Module 16</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Performance measurement and troubleshooting</td>
+<td>Module 17</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Software and hardware compatibility</td>
+<td>Lesson 11 and Module 18</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Embedded firmware, electronics and real-time implementation</td>
+<td>Specialized study</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="section-final-conceptual-summary">Final conceptual summary</h2>
+<div class="imgrows"><div class="imgrow"><svg aria-label="desktop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar23" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape blue" height="79" rx="5" width="130" x="17" y="23"></rect><rect class="shape screen" height="64" rx="2" width="118" x="23" y="29"></rect><path class="detail" d="M82 102v14m-25 0h50"></path><rect class="shape neutral" height="100" rx="5" width="56" x="165" y="20"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="30"></rect><rect class="shape blue" height="7" rx="2" width="34" x="176" y="44"></rect><circle cx="193" cy="105" fill="#16a34a" r="4"></circle><rect class="shape neutral" height="8" rx="2" width="112" x="31" y="123"></rect></svg><div><strong>Desktop computer</strong><p>General-purpose computing designed primarily for a fixed location.</p></div></div><div class="imgrow"><svg aria-label="laptop schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar24" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="92" rx="7" width="152" x="44" y="13"></rect><rect class="shape screen" height="78" rx="3" width="138" x="51" y="20"></rect><path class="shape blue" d="M44 105H196L222 124Q222 130 213 130H27Q18 130 18 124Z"></path><rect class="shape neutral" height="11" rx="2" width="52" x="94" y="111"></rect><text class="" font-size="15" font-weight="650" text-anchor="middle" x="120" y="62">Application</text></svg><div><strong>Laptop computer</strong><p>General-purpose computing designed for portability.</p></div></div><div class="imgrow"><svg aria-label="server schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar25" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="124" rx="5" width="100" x="70" y="8"></rect><rect class="shape blue" height="18" rx="2" width="82" x="79" y="15"></rect><circle cx="88" cy="24" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 22h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="37"></rect><circle cx="88" cy="46" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 44h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="59"></rect><circle cx="88" cy="68" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 66h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="81"></rect><circle cx="88" cy="90" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 88h45m-45 5h45"></path><rect class="shape blue" height="18" rx="2" width="82" x="79" y="103"></rect><circle cx="88" cy="112" fill="#16a34a" r="2.5"></circle><path class="detail" d="M100 110h45m-45 5h45"></path></svg><div><strong>Server computer</strong><p>A computing system or program that provides services to clients.</p></div></div><div class="imgrow"><svg aria-label="mobile schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar26" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape neutral" height="126" rx="12" width="76" x="82" y="7"></rect><rect class="shape screen" height="109" rx="8" width="64" x="88" y="15"></rect><circle cx="120" cy="12" fill="currentColor" r="2"></circle><rect class="shape blue" height="18" rx="4" width="18" x="97" y="28"></rect><rect class="shape green" height="18" rx="4" width="18" x="122" y="28"></rect><rect class="shape amber" height="18" rx="4" width="18" x="97" y="53"></rect><rect class="shape blue" height="18" rx="4" width="18" x="122" y="53"></rect><rect class="shape neutral" height="17" rx="4" width="43" x="97" y="91"></rect></svg><div><strong>Mobile computing system</strong><p>Compact handheld computing with integrated interfaces and sensors.</p></div></div><div class="imgrow"><svg aria-label="embedded schematic illustration" role="img" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar27" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="7" refy="4"><path d="M0 0L7 4L0 8Z" fill="context-stroke"></path></marker></defs><rect fill="var(--soft)" height="140" rx="10" width="240" x="0" y="0"></rect><rect class="shape green" height="104" rx="7" width="188" x="26" y="18"></rect><rect class="shape neutral" height="61" rx="5" width="74" x="83" y="40"></rect><text class="" font-size="16" font-weight="650" text-anchor="middle" x="120" y="74">MCU</text><path class="detail" d="M83 44H67L48 49M157 44H173L192 39"></path><path class="detail" d="M83 54H67L48 59M157 54H173L192 49"></path><path class="detail" d="M83 64H67L48 69M157 64H173L192 59"></path><path class="detail" d="M83 74H67L48 79M157 74H173L192 69"></path><path class="detail" d="M83 84H67L48 89M157 84H173L192 79"></path><path class="detail" d="M83 94H67L48 99M157 94H173L192 89"></path><rect class="shape amber" height="16" rx="2" width="27" x="34" y="27"></rect><rect class="shape blue" height="16" rx="2" width="27" x="179" y="27"></rect><rect class="shape blue" height="16" rx="2" width="26" x="35" y="97"></rect><rect class="shape amber" height="16" rx="2" width="27" x="179" y="96"></rect></svg><div><strong>Embedded computing system</strong><p>Computing integrated into a larger product for focused functionality.</p></div></div></div>
+<p>The most important concept to remember as a future AI Engineer and AI Solution Architect is that <strong>all five computing systems follow the same fundamental computing principles, but their architectures and operating arrangements differ because they are designed around different workloads, requirements and constraints.</strong></p>
+<p>An engineer first understands the problem and workload, then selects the appropriate computing environment and verifies that it satisfies the requirements.</p>
+<p><em>Source scope: Sections 1–12 of the specified Markdown file have been explained in simplified language. Illustrations, interactive exercises and additional numerical examples are conceptual teaching aids, not verified measurements of actual systems. Section 13 and its mastery-verification, learning-notes and next-action content have been intentionally omitted. No original file has been modified.</em></p>
+<p><em>Offline edition: The source of this learning note is the previous chat explanation of <code>04-desktop-laptop-server-mobile-and-embedded-systems.md</code>. External reference photos have been recreated as original schematic SVG illustrations, not copied photographs. All interactive components run locally in the browser. The source file remains unchanged.</em></p>
+<footer>Self-contained HTML · No external assets, libraries or services · Original SVG teaching illustrations</footer></main></div><a class="toplink" href="#top">Back to top ↑</a><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const temp=$('temperature');
+function updateTemp(){const t=Number(temp.value),on=t>=30; $('temp-output').textContent=t+'°C';$('svg-temp').textContent=t+'°C';$('decision').textContent=on?'YES':'NO';$('fan-state').textContent=on?'FAN ON':'FAN OFF';$('fan-box').setAttribute('class','shape '+(on?'green':'neutral'));$('fan-blades').setAttribute('class',on?'fan-on':'fan-off');$('decision').setAttribute('class',on?'green-text':'muted');$('fan-state').setAttribute('class',on?'green-text':'muted');const height=7+(t-15)/25*63;const color=on?'#d14c4c':'#3264a7';$('mercury').setAttribute('height',height);$('mercury').setAttribute('y',134-height);$('mercury').setAttribute('fill',color);$('bulb').setAttribute('fill',color);$('sim-result').textContent=on?'The temperature meets the threshold. The controller commands the cooling fan to turn on.':'The temperature is below the threshold. The controller keeps the cooling fan off.';}
+temp.addEventListener('input',updateTemp);updateTemp();
+const key=["Desktop", "Laptop", "Server", "Mobile", "Embedded"];const form=$('quiz-form');const getAnswers=()=>key.map((_,i)=>form.querySelector('input[name="q'+i+'"]:checked')?.value||'');
+function clearScore(){for(let i=0;i<key.length;i++){$('feedback-'+i).hidden=true;}$('score').hidden=true;}
+function progress(){const n=getAnswers().filter(Boolean).length;$('quiz-progress').textContent=n+'/5 answered';$('check-answers').disabled=n!==5;}
+form.addEventListener('change',()=>{clearScore();progress();});
+form.addEventListener('submit',e=>{e.preventDefault();const answers=getAnswers();if(answers.some(a=>!a))return;let score=0;key.forEach((expected,i)=>{const correct=answers[i]===expected;score+=Number(correct);const f=$('feedback-'+i);f.classList.toggle('correct',correct);f.querySelector('.feedback-heading').textContent=(correct?'Correct. ':'Review. ')+'Expected answer: '+expected;f.hidden=false;});$('score').innerHTML=score+'/5 correct<p>This checks category selection only. Independent reasoning and alternatives should also be explained.</p>';$('score').hidden=false;});
+form.addEventListener('reset',e=>{e.preventDefault();form.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);clearScore();progress();});progress();
+const details=Array.from(document.querySelectorAll('#knowledge details'));const reveal=$('reveal-all');function updateReveal(){reveal.textContent=details.every(d=>d.open)?'Hide all':'Reveal all';}details.forEach(d=>d.addEventListener('toggle',updateReveal));reveal.addEventListener('click',()=>{const open=!details.every(d=>d.open);details.forEach(d=>d.open=open);updateReveal();});
+$('theme-toggle').addEventListener('click',()=>{const current=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=current==='dark'?'light':'dark';});
+$('print').addEventListener('click',()=>window.print());$('nav-toggle').addEventListener('click',()=>{const open=$('toc').classList.toggle('open');$('nav-toggle').setAttribute('aria-expanded',String(open));});
+</script></body></html>

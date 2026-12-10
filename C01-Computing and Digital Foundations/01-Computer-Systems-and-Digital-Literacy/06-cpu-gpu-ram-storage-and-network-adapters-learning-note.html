@@ -1,0 +1,1773 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Self-contained interactive lesson on CPU, GPU, RAM, storage and network adapters"><title>06 · CPU, GPU, RAM, Storage &amp; Network Adapters — Learning Note</title><style>
+:root{color-scheme:light;--bg:#fff;--text:#21262b;--muted:#64717e;--line:#e0e5ea;--soft:#f7f8fa;--panel:#fff;--accent:#166c55;--blue:#e9f1fa;--green:#e7f4ed;--neutral:#f2f4f6;--metal:#dce3e9;--dark:#293e4d;--board:#407d63;--gold:#c59f52;--shadow:0 2px 10px #26374608;--nav:#fafbfc}
+html[data-theme="dark"]{color-scheme:dark;--bg:#212121;--text:#ececec;--muted:#b4bfc8;--line:#464b50;--soft:#2b2d30;--panel:#26282a;--accent:#93d8bb;--blue:#263d55;--green:#274638;--neutral:#32383f;--metal:#485563;--dark:#26313b;--board:#386c57;--gold:#a8884e;--shadow:none;--nav:#242627}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:20;height:62px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;gap:14px}header .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14px}header .mark{width:29px;height:29px;border:1px solid var(--line);background:var(--soft);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--accent)}header .actions{margin:0;flex-wrap:nowrap}header button{font-size:13px;padding:6px 12px}#readingProgress{position:fixed;top:61px;left:0;height:2px;background:var(--accent);width:0;z-index:25}.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;padding:32px 34px 70px}aside{min-width:0}nav{position:sticky;top:86px;max-height:calc(100vh - 110px);overflow:auto;padding:4px 12px 20px 0;border-right:1px solid var(--line)}nav a{display:block;font-size:13px;line-height:1.5;color:var(--muted);text-decoration:none;border-radius:8px;padding:8px 10px;margin:2px 0}nav a:hover,nav a.active{color:var(--text);background:var(--soft)}nav .eyebrow{padding:8px 10px}main{min-width:0;width:100%;max-width:900px;margin:0 auto}h1{font-size:clamp(28px,4vw,40px);line-height:1.22;font-weight:700;letter-spacing:-.035em;margin:5px 0 26px}h2{font-size:25px;letter-spacing:-.025em;line-height:1.35;margin:55px 0 20px;border-top:1px solid var(--line);padding-top:25px}h3{font-size:20px;line-height:1.4;letter-spacing:-.018em;margin:32px 0 14px}h4{font-size:16px;line-height:1.45;margin:25px 0 12px}p{margin:12px 0 17px}ul,ol{padding-left:24px;margin:12px 0 20px}li{padding:2px 0}a{color:var(--accent)}code{background:var(--soft);padding:2px 5px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere}strong{font-weight:650}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700}.muted,figcaption,small{color:var(--muted);font-size:13px;line-height:1.55}.panel{margin:20px 0 25px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow);min-width:0}.panel h4:first-child{margin:0 0 14px}.visual svg{max-height:450px;margin:auto;display:block;width:100%;max-width:650px}.diagram text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.diagram .wire{stroke:#778696;stroke-width:1.6;fill:none}.diagram .neutral{fill:var(--neutral);stroke:#99a6b3}.diagram .blue{fill:var(--blue);stroke:#7997b6}.diagram .green{fill:var(--green);stroke:#72a48f}.diagram .backdrop{fill:var(--soft);stroke:var(--line)}.diagram .metal{fill:var(--metal);stroke:#8797a5}.diagram .dark{fill:var(--dark);stroke:#718391}.diagram .board{fill:var(--board);stroke:#28604e}.diagram .gold{fill:var(--gold);stroke:#aa843c}.diagram{display:block;width:100%;height:auto}.tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;margin:20px 0}.tiles .panel{margin:0}.tile svg{max-height:160px;margin-bottom:12px}.tile strong{display:block}.tile figcaption{margin-top:4px}.resource-list>div{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.resource-list>div:last-child{border:0}.resource-list p{margin:3px 0}.resource-list>div:first-child{padding-top:0}.resource-list>div:last-child{padding-bottom:0}figcaption{margin-top:12px}.stack{display:flex;height:46px;overflow:hidden;border-radius:7px;margin:13px 0}.stack>div{display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;color:#fff;overflow:hidden;padding:3px;font-size:12px;line-height:1.15;font-weight:650}.legend{display:flex;gap:10px 16px;flex-wrap:wrap;margin:10px 0;font-size:13px}.legend span{display:flex;align-items:center;gap:7px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;flex-shrink:0}.track{background:var(--soft);border:1px solid var(--line);height:13px;border-radius:6px;overflow:hidden}.track div{height:100%;border-radius:5px}.comparelabel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin:12px 0 6px}.equation{padding:14px 20px;margin:18px 0;border-radius:10px;background:var(--soft);text-align:center;font:600 17px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.table-wrap{overflow:auto;margin:18px 0 26px;max-width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:3px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;text-align:left}th,td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:650;background:var(--soft)}tr:last-child td{border:0}td:first-child{font-weight:500}td,th{overflow-wrap:break-word}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.stats>div{background:var(--soft);padding:14px;border-radius:9px;font-size:13px;color:var(--muted)}.stats strong{display:block;color:var(--text);font-size:25px;line-height:1.5}.four{grid-template-columns:repeat(2,1fr)}button,input,select,textarea{font:inherit;color:inherit}button{background:var(--text);color:var(--bg);border:1px solid var(--text);padding:9px 16px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1.4;font-weight:550}button.secondary{background:var(--panel);color:var(--text);border-color:var(--line)}button:hover{filter:brightness(.93)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #6f9fc9;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}input:not([type=range]),select,textarea{width:100%;min-width:0;display:block;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:14px}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:15px 0 2px}label{display:block;font-size:13px;color:var(--muted);font-weight:500}label input,label select{margin:4px 0 8px;color:var(--text)}label output{float:right;color:var(--text);font-size:16px;font-weight:600}.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.big{font-size:32px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid var(--line);margin:20px 0}fieldset{border:0;border-bottom:1px solid var(--line);margin:0 0 14px;padding:0 0 14px;min-width:0}legend{font-size:15px;font-weight:650;padding:0;margin-bottom:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.review{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.review p{margin:6px 0}.worksheet input,.worksheet select{min-width:100px;font-size:12px;padding:6px}.worksheet{min-width:760px}textarea{min-height:180px;resize:vertical}.answer{margin:8px 0 16px;padding:12px 16px;border-radius:10px;background:var(--soft)}.answer p{margin:5px 0}.answer .eyebrow{display:block}details{border-bottom:1px solid var(--line)}details summary{cursor:pointer;padding:14px 0;font-weight:550;line-height:1.5}details summary:hover{color:var(--accent)}progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:10px 0 12px}#quizAll{margin-top:18px;width:100%}#workedAnswers{margin-top:18px;border-top:1px solid var(--line);padding-top:7px}footer{border-top:1px solid var(--line);margin-top:35px;padding:22px 0;color:var(--muted);font-size:13px}[hidden]{display:none!important}#mobileNav{display:none}.source-note{font-size:13px;color:var(--muted);padding:12px 0}.skip{position:absolute;top:-100px;left:10px}.skip:focus{top:10px;z-index:100;background:var(--bg);padding:10px}.noscript{padding:12px;background:var(--soft);border:1px solid var(--line)}
+@media(max-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr);gap:25px;padding:25px 22px}.tiles{gap:10px}.panel{padding:16px}}@media(max-width:760px){header{padding:0 13px}.layout{display:block;padding:22px 16px 50px}aside{display:none}aside.open{display:block;position:sticky;top:62px;z-index:19;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:10px;box-shadow:var(--shadow)}aside.open nav{position:static;max-height:55vh;border:0}#mobileNav{display:inline-block}header .brand{font-size:12px}header .mark{display:none}header button{padding:6px 8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-list>div{grid-template-columns:86px 1fr;gap:12px}h2{font-size:22px}h3{font-size:18px}table{font-size:13px}th,td{padding:9px 8px}.table-wrap table{min-width:420px}.table-wrap table:has(th:nth-child(4)){min-width:610px}.stack>div{font-size:10px}.formgrid{gap:7px 10px}.panel{padding:14px}.visual svg{max-height:360px}}@media(max-width:400px){header .brand span:last-child{display:none}.formgrid{grid-template-columns:1fr}.resource-list>div{grid-template-columns:72px 1fr}.tiles{grid-template-columns:1fr 1fr}.tile{padding:9px}}@media print{header,aside,#readingProgress,.actions,button,input[type=range],.skip{display:none!important}.layout{display:block;padding:0}main{max-width:none}body{font-size:11pt;background:white;color:black}.panel{box-shadow:none;break-inside:avoid}h2{break-before:page}h2,h3,h4{break-after:avoid}.table-wrap{overflow:visible}table{font-size:9pt}.visual svg{max-height:330px}.answer{background:#f5f5f5}details:not([open])>.answer{display:block!important}#workedAnswers[hidden]{display:block!important}.worksheet{min-width:0}nav{display:none}}
+</style></head><body><a class="skip" href="#content">Skip to lesson</a><header><div class="brand"><span class="mark">06</span><span>Computer Fundamentals · Learning note</span></div><div class="actions"><button id="mobileNav" class="secondary" aria-expanded="false" aria-controls="sidebar">Contents</button><button class="secondary" id="themeToggle" aria-pressed="false">Dark mode</button><button class="secondary" id="print">Print</button></div></header><div id="readingProgress" aria-hidden="true"></div><div class="layout"><aside id="sidebar"><nav aria-label="Table of contents"><div class="eyebrow">Lesson contents</div><a href="#heading-0">1. Introduction, prerequisites and learning objectives</a><a href="#heading-3">2. The five-resource mental model</a><a href="#heading-12">3. CPU — Central Processing Unit</a><a href="#heading-23">4. GPU — Graphics Processing Unit</a><a href="#heading-34">5. RAM — Random Access Memory</a><a href="#heading-44">6. Storage — Persistent information retention</a><a href="#heading-53">7. Network adapters — Communication with other systems</a><a href="#heading-62">8. How all five resources cooperate</a><a href="#heading-67">9. Capacity and usage: Interpret before calculating</a><a href="#heading-75">10. Guided learning — Six original workload scenarios</a><a href="#heading-81">11. Guided practical investigation — Read-only resource inventory</a><a href="#heading-97">12. Independent practice and competency transfer</a><a href="#heading-104">13. Engineering applications, trade-offs and misconceptions</a><a href="#heading-109">14. Knowledge assessment and answer guidance</a><a href="#heading-110">Final conceptual understanding</a></nav></aside><main id="content"><div class="eyebrow">Stage 0 · Module 01 · Lesson 06</div><noscript><p class="noscript">The complete lesson remains readable, but JavaScript is required for the calculator, review and exercise controls.</p></noscript><h1>06 — CPU, GPU, RAM, Storage and Network Adapters: Overview</h1>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Curriculum information</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discipline</td>
+<td>01-Computer Fundamentals</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>01-Computer &amp; Digital Foundation</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>C01-Computing and Digital Foundations</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>01-Computer-Systems-and-Digital-Literacy</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Learning depth</td>
+<td>Functional understanding</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The following explanation follows the original file's structure, with simplified definitions, practical examples, tables and conceptual diagrams for better understanding.</p>
+<h2 id="heading-0">1. Introduction, prerequisites and learning objectives</h2>
+<p>A computer contains several important resources that work together to perform a task. Each resource has a different responsibility.</p>
+<div class="panel resource-list"><div><svg aria-label="cpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>cpu schematic</title><defs><marker id="arrow-0" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="85" rx="8" width="110" x="55" y="28"></rect><rect class="metal" height="65" rx="8" width="88" x="66" y="38"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="114"></rect><text font-size="19" font-weight="600" text-anchor="middle" x="110" y="75">CPU</text></svg><div><strong>CPU — Central Processing Unit</strong><p>Executes instructions, performs calculations and coordinates many computing tasks.</p></div></div><div><svg aria-label="gpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>gpu schematic</title><defs><marker id="arrow-1" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="66" rx="8" width="177" x="21" y="35"></rect><rect class="dark" height="56" rx="8" width="162" x="29" y="40"></rect><rect class="gold" height="7" rx="2" width="108" x="40" y="101"></rect><circle cx="72" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 72 68)"></path><circle cx="72" cy="68" fill="#d9e4e8" r="5"></circle><circle cx="149" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 149 68)"></path><circle cx="149" cy="68" fill="#d9e4e8" r="5"></circle></svg><div><strong>GPU — Graphics Processing Unit</strong><p>Performs graphics processing and suitable parallel computations.</p></div></div><div><svg aria-label="ram schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>ram schematic</title><defs><marker id="arrow-2" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="48" rx="4" width="176" x="22" y="49"></rect><rect class="dark" height="25" rx="2" width="15" x="31" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="51" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="71" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="91" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="111" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="131" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="151" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="171" y="57"></rect><rect fill="#c3a052" height="10" width="3" x="28" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="33" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="38" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="43" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="48" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="53" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="58" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="63" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="68" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="73" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="78" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="83" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="88" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="93" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="98" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="103" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="108" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="113" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="118" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="123" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="128" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="133" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="138" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="143" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="148" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="153" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="158" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="163" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="168" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="173" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="178" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="183" y="90"></rect></svg><div><strong>RAM — Random Access Memory</strong><p>Temporarily holds active instructions, data and intermediate results.</p></div></div><div><svg aria-label="ssd schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>ssd schematic</title><defs><marker id="arrow-3" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="47" rx="4" width="164" x="28" y="48"></rect><rect class="dark" height="30" rx="2" width="28" x="36" y="55"></rect><rect class="dark" height="30" rx="2" width="44" x="72" y="55"></rect><rect class="dark" height="30" rx="2" width="44" x="124" y="55"></rect><rect class="gold" height="39" rx="2" width="12" x="176" y="52"></rect></svg><div><strong>Storage — SSD or HDD</strong><p>Retains applications, files, datasets and other information for later use.</p></div></div><div><svg aria-label="nic schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>nic schematic</title><defs><marker id="arrow-4" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="63" rx="8" width="142" x="39" y="43"></rect><rect class="metal" height="37" rx="8" width="32" x="48" y="50"></rect><rect class="dark" height="30" rx="8" width="35" x="97" y="56"></rect><rect class="gold" height="8" rx="2" width="63" x="83" y="106"></rect><rect class="dark" height="25" rx="2" width="24" x="52" y="55"></rect><text font-size="9" font-weight="600" text-anchor="middle" x="64" y="72">LAN</text></svg><div><strong>Network Adapter</strong><p>Enables communication with other computers, networks and remote services.</p></div></div></div>
+<p>For example, when you open a browser and access an AI application:</p>
+<ul>
+<li>The CPU executes the browser's instructions.</li>
+<li>RAM holds the browser's active information.</li>
+<li>The GPU may help display the graphical interface.</li>
+<li>Storage holds the installed browser and retained files.</li>
+<li>The network adapter sends requests and receives responses.</li>
+</ul>
+<p>All these resources cooperate, but they perform different functions.</p>
+<p>Having a powerful GPU does not automatically make every application faster. Similarly, having a large SSD does not mean your computer has sufficient RAM.</p>
+<h3 id="heading-1">1.1 Prerequisite readiness</h3>
+<p>Before understanding these resources, you should understand the following concepts from the previous lessons.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Previous knowledge</th>
+<th>Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computation</td>
+<td>Performing operations on information</td>
+</tr>
+<tr>
+<td>Input and output</td>
+<td>Information entering and leaving a system</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Physical computer components</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Instructions that direct computing behavior</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Specialized software associated with device control</td>
+</tr>
+<tr>
+<td>Motherboard</td>
+<td>Main board that supports and connects components</td>
+</tr>
+<tr>
+<td>SoC</td>
+<td>A chip that integrates multiple computing functions</td>
+</tr>
+<tr>
+<td>Observation vs. prediction</td>
+<td>What actually happened versus what you expect to happen</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, a CPU is a physical processing component, whereas a motherboard provides connections through which components cooperate. They are not the same thing.</p>
+<h3 id="heading-2">1.2 Observable learning objectives</h3>
+<p>This lesson develops your ability to understand:</p>
+<ul>
+<li>The responsibilities of the five major computing resources.</li>
+<li>CPU architecture, physical cores, logical processors and clock frequency.</li>
+<li>GPU acceleration, parallel computation and GPU memory.</li>
+<li>RAM capacity, usage and availability.</li>
+<li>Persistent storage and storage capacity.</li>
+<li>Network communication and network performance.</li>
+<li>Resource constraints and potential bottlenecks.</li>
+<li>How to inspect and interpret computer specifications safely.</li>
+</ul>
+<p>The objective is to understand how these components function and cooperate, rather than study their detailed internal architecture at this stage.</p>
+<h2 id="heading-3">2. The five-resource mental model</h2>
+<h3 id="heading-4">2.1 What a resource is</h3>
+<p>A <strong>resource</strong> is something that a computer uses to perform a task.</p>
+<p>A <strong>workload</strong> is the task or collection of tasks that a computer performs.</p>
+<p>Examples of workloads include editing a document, processing a dataset, training a machine learning model and responding to an API request.</p>
+<h4 id="heading-5">Real-life analogy: A library worker</h4>
+<p>Imagine a library worker preparing a report.</p>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="worker schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>worker schematic</title><defs><marker id="arrow-5" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><circle class="blue" cx="110" cy="40" r="17"></circle><path class="blue" d="M77 96Q77 63 110 63Q143 63 143 96"></path><rect class="metal" height="12" rx="8" width="122" x="49" y="97"></rect></svg><strong>Worker = CPU</strong><figcaption>Performs the necessary operations.</figcaption></figure><figure class="panel tile"><svg aria-label="team schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>team schematic</title><defs><marker id="arrow-6" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><circle class="green" cx="52" cy="43" r="12"></circle><path class="green" d="M33 91Q33 60 52 60Q71 60 71 91"></path><circle class="green" cx="110" cy="43" r="12"></circle><path class="green" d="M91 91Q91 60 110 60Q129 60 129 91"></path><circle class="green" cx="168" cy="43" r="12"></circle><path class="green" d="M149 91Q149 60 168 60Q187 60 187 91"></path><rect class="metal" height="10" rx="8" width="174" x="23" y="92"></rect></svg><strong>Specialized workers = GPU</strong><figcaption>Perform many similar operations in parallel.</figcaption></figure><figure class="panel tile"><svg aria-label="desk schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>desk schematic</title><defs><marker id="arrow-7" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="metal" height="12" rx="8" width="156" x="32" y="75"></rect><rect class="metal" height="30" rx="8" width="10" x="46" y="87"></rect><rect class="metal" height="30" rx="8" width="10" x="164" y="87"></rect><rect class="blue" height="32" rx="3" width="43" x="65" y="41"></rect><rect class="green" height="25" rx="3" width="40" x="114" y="48"></rect></svg><strong>Working desk = RAM</strong><figcaption>Holds information currently being used.</figcaption></figure><figure class="panel tile"><svg aria-label="books schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>books schematic</title><defs><marker id="arrow-8" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="metal" height="102" rx="8" width="154" x="33" y="20"></rect><rect class="blue" height="39" rx="2" width="15" x="41" y="27"></rect><rect class="green" height="39" rx="2" width="15" x="61" y="27"></rect><rect class="gold" height="39" rx="2" width="15" x="81" y="27"></rect><rect class="blue" height="39" rx="2" width="15" x="101" y="27"></rect><rect class="green" height="39" rx="2" width="15" x="121" y="27"></rect><rect class="gold" height="39" rx="2" width="15" x="141" y="27"></rect><rect class="blue" height="39" rx="2" width="15" x="161" y="27"></rect><rect class="blue" height="39" rx="2" width="15" x="41" y="72"></rect><rect class="green" height="39" rx="2" width="15" x="61" y="72"></rect><rect class="gold" height="39" rx="2" width="15" x="81" y="72"></rect><rect class="blue" height="39" rx="2" width="15" x="101" y="72"></rect><rect class="green" height="39" rx="2" width="15" x="121" y="72"></rect><rect class="gold" height="39" rx="2" width="15" x="141" y="72"></rect><rect class="blue" height="39" rx="2" width="15" x="161" y="72"></rect></svg><strong>Bookshelves = Storage</strong><figcaption>Retain information for future use.</figcaption></figure><figure class="panel tile"><svg aria-label="delivery schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>delivery schematic</title><defs><marker id="arrow-9" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="blue" height="54" rx="8" width="112" x="28" y="47"></rect><rect class="green" height="34" rx="8" width="43" x="140" y="67"></rect><circle class="dark" cx="61" cy="103" r="12"></circle><circle class="dark" cx="157" cy="103" r="12"></circle><text font-size="14" font-weight="600" text-anchor="middle" x="84" y="78">DATA</text></svg><strong>Delivery channel = Network adapter</strong><figcaption>Brings information from outside and sends information to other locations.</figcaption></figure></div>
+<p>This analogy explains the responsibilities of different resources. It does not represent the exact internal operation of a computer.</p>
+<h3 id="heading-6">2.2 Original resource overview</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Primary responsibility</th>
+<th>Information to inspect</th>
+<th>Incorrect assumption to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Executes general-purpose instructions</td>
+<td>Model, architecture, cores, logical processors</td>
+<td>Higher GHz always means faster performance</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Graphics and suitable parallel computation</td>
+<td>Model, GPU type, memory type</td>
+<td>Every application benefits from a GPU</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Holds active working information</td>
+<td>Installed, usable and current memory usage</td>
+<td>Free disk space is additional RAM</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Retains programs and files</td>
+<td>Storage type, total and free capacity</td>
+<td>Greater capacity means faster storage</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>Sends and receives network data</td>
+<td>Adapter type and connection status</td>
+<td>Link speed equals internet speed</td>
+</tr>
+</tbody>
+</table></div>
+<p>These five resources do not necessarily exist as five separate removable components. For example, a System-on-Chip may integrate CPU cores, graphics processing and several controllers.</p>
+<h3 id="heading-7">2.3 Essential terms</h3>
+<p>These terms will be particularly important throughout your AI engineering and system performance studies.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Simple meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute</td>
+<td>Performing operations on information</td>
+<td>Adding numbers</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>How much a resource can hold or provide</td>
+<td>16 GB RAM</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>How much of a resource is currently being used</td>
+<td>8 GB RAM in use</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td>How actively a resource is being used under a measurement definition</td>
+<td>70% CPU utilization</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Amount of work completed per unit of time</td>
+<td>100 files processed per second</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Time taken to complete an operation</td>
+<td>An API responds in 200 ms</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>Potential data transfer rate</td>
+<td>A 1 Gbit/s network link</td>
+</tr>
+<tr>
+<td>Bottleneck</td>
+<td>A constraint that limits a workload's performance</td>
+<td>Slow storage limiting data processing</td>
+</tr>
+<tr>
+<td>Headroom</td>
+<td>Remaining capacity relative to a requirement or limit</td>
+<td>4 GB above a memory requirement</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-8">Example: Understanding capacity, usage and headroom</h4>
+<figure class="panel"><h4>16 GB RAM</h4><div class="stack"><div style="flex:8;background:#697787" title="8 GB current usage"><span>8 GB current usage</span></div><div style="flex:4;background:#287c69" title="4 GB new workload"><span>4 GB new workload</span></div><div style="flex:4;background:#4775a9" title="4 GB headroom"><span>4 GB headroom</span></div></div><div class="legend"><span><i style="background:#697787"></i>8 GB current usage</span><span><i style="background:#287c69"></i>4 GB new workload</span><span><i style="background:#4775a9"></i>4 GB headroom</span></div><figcaption>Illustrative memory allocation.</figcaption></figure>
+<p>This is a simplified example assuming all remaining memory is usable and no other consumption changes. Actual operating-system memory accounting is more complex.</p>
+<h4 id="heading-10">Latency versus throughput</h4>
+<figure class="panel visual"><h4>Latency — How long does one request take?</h4><svg aria-label="Latency and throughput" class="diagram" role="img" viewbox="0 0 550 220" xmlns="http://www.w3.org/2000/svg"><title>Latency and throughput</title><defs><marker id="arrow-10" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="49" rx="8" width="125" x="20" y="14"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="82.5" y="43.5">Request</text><rect class="neutral" height="49" rx="8" width="125" x="405" y="14"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="467.5" y="43.5">Response</text><path class="wire" d="M145 38L405 38" marker-end="url(#arrow-10)"></path><path class="wire" d="M82 72V88H468V72"></path><text font-size="16" font-weight="600" text-anchor="middle" x="275" y="108">200 milliseconds</text><text font-size="15" font-weight="600" text-anchor="start" x="20" y="145">Throughput — 10 completed requests in 1 second</text><rect class="green" height="38" rx="5" width="43" x="20" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="41" y="185">1</text><rect class="green" height="38" rx="5" width="43" x="71" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="92" y="185">2</text><rect class="green" height="38" rx="5" width="43" x="122" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="143" y="185">3</text><rect class="green" height="38" rx="5" width="43" x="173" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="194" y="185">4</text><rect class="green" height="38" rx="5" width="43" x="224" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="245" y="185">5</text><rect class="green" height="38" rx="5" width="43" x="275" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="296" y="185">6</text><rect class="green" height="38" rx="5" width="43" x="326" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="347" y="185">7</text><rect class="green" height="38" rx="5" width="43" x="377" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="398" y="185">8</text><rect class="green" height="38" rx="5" width="43" x="428" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="449" y="185">9</text><rect class="green" height="38" rx="5" width="43" x="479" y="160"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="500" y="185">10</text></svg><figcaption>Latency measures one request; throughput measures completed work over time.</figcaption></figure>
+<p>Latency measures the time required for an individual operation. Throughput measures the amount of work completed over time.</p>
+<p>A system can have high throughput while individual requests still experience significant latency.</p>
+<h2 id="heading-12">3. CPU — Central Processing Unit</h2>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="cpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>cpu schematic</title><defs><marker id="arrow-11" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="85" rx="8" width="110" x="55" y="28"></rect><rect class="metal" height="65" rx="8" width="88" x="66" y="38"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="114"></rect><text font-size="19" font-weight="600" text-anchor="middle" x="110" y="75">CPU</text></svg><strong>Processor chip</strong><figcaption>Representative top-side package and contacts.</figcaption></figure><figure class="panel tile"><svg aria-label="socket schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>socket schematic</title><defs><marker id="arrow-12" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="board" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="metal" height="96" rx="8" width="128" x="46" y="22"></rect><rect class="dark" height="72" rx="8" width="98" x="61" y="34"></rect><text font-size="12" font-weight="600" text-anchor="middle" x="110" y="76">CPU socket</text></svg><strong>CPU in motherboard socket</strong><figcaption>Schematic of the processor mounting area.</figcaption></figure></div>
+<h3 id="heading-13">3.1 What it does and why it matters</h3>
+<p>The CPU is the primary general-purpose instruction-execution component of a computer.</p>
+<p>It performs operations such as arithmetic, comparisons, logical decisions, program execution and coordination of other resources.</p>
+<p>For example, when you enter <code>12 + 8</code> into a calculator application, CPU resources execute the relevant program instructions and help produce the result <code>20</code>.</p>
+<p>The CPU is commonly called the brain of the computer, but this is only an analogy. It still depends on memory, software and other hardware resources.</p>
+<h3 id="heading-14">3.2 How it works at the current depth</h3>
+<figure class="panel visual"><svg aria-label="Conceptual flow" class="diagram" role="img" viewbox="0 0 550 320" xmlns="http://www.w3.org/2000/svg"><title>Conceptual flow</title><defs><marker id="arrow-13" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="58" rx="8" width="390" x="80" y="8"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="34.0">Persistent storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="54.0">Stored program and data</text><path class="wire" d="M275 66L275 85" marker-end="url(#arrow-13)"></path><rect class="blue" height="58" rx="8" width="390" x="80" y="86"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="112.0">Memory hierarchy</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="132.0">Active instructions and data</text><path class="wire" d="M275 144L275 163" marker-end="url(#arrow-13)"></path><rect class="green" height="58" rx="8" width="390" x="80" y="164"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="190.0">CPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="210.0">Execute instructions and operations</text><path class="wire" d="M275 222L275 241" marker-end="url(#arrow-13)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="242"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="268.0">Result</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="288.0">Available for further use</text></svg><figcaption>Conceptual CPU execution model, not an exact physical instruction trace.</figcaption></figure>
+<p>When you execute a program, its instructions and data are made accessible through the memory hierarchy. The CPU obtains instructions, interprets them, performs operations and makes the results available.</p>
+<p>The operating system manages access to execution resources and helps coordinate running programs.</p>
+<p>Detailed instruction execution and memory architecture belong to Modules 04 and 05.</p>
+<h3 id="heading-15">3.3 Model, architecture, cores and logical processors</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Simple meaning</th>
+<th>What it does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Product identifier of the processor</td>
+<td>Actual application performance</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Instruction-set family or reported system architecture</td>
+<td>Compatibility with every program</td>
+</tr>
+<tr>
+<td>Physical core</td>
+<td>An actual hardware processing core</td>
+<td>Every program uses every core</td>
+</tr>
+<tr>
+<td>Logical processor</td>
+<td>An execution context visible to the operating system</td>
+<td>It is a separate physical core</td>
+</tr>
+<tr>
+<td>Clock frequency</td>
+<td>Number of clock cycles per second</td>
+<td>Number of instructions completed per second</td>
+</tr>
+<tr>
+<td>CPU usage</td>
+<td>Reported CPU activity during a period</td>
+<td>Root cause of a performance problem</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-16">A. CPU model</h4>
+<p>The CPU model identifies a particular processor product.</p>
+<p>Examples include Intel Core i5, Intel Core i7 and AMD Ryzen 7 product families. The complete model identifier is needed to distinguish specific processors.</p>
+<h4 id="heading-17">B. CPU architecture</h4>
+<p>CPU architecture, at this introductory level, describes the family of instructions that a processor supports.</p>
+<p>Common examples include x86-64 and Arm64.</p>
+<p>Software must have a compatible execution environment to run correctly.</p>
+<h4 id="heading-18">C. Physical cores</h4>
+<p>A physical core is an actual processing unit inside a CPU capable of executing instructions.</p>
+<p>A processor containing multiple cores can perform multiple suitable operations concurrently.</p>
+<h4 id="heading-19">D. Logical processors</h4>
+<p>Some physical cores support multiple hardware execution contexts through a technology commonly known as simultaneous multithreading (SMT).</p>
+<figure class="panel visual"><h4>Physical cores vs. logical processors</h4><svg aria-label="Six cores and twelve logical processors" class="diagram" role="img" viewbox="0 0 550 295" xmlns="http://www.w3.org/2000/svg"><title>Six cores and twelve logical processors</title><defs><marker id="arrow-14" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="246" rx="8" width="530" x="10" y="8"></rect><text font-size="17" font-weight="600" text-anchor="middle" x="275" y="30">CPU package</text><rect class="blue" height="90" rx="8" width="160" x="24" y="46"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="104" y="69">Core 1</text><rect class="green" height="43" rx="4" width="69" x="32" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="66" y="108">LP 1</text><rect class="green" height="43" rx="4" width="69" x="107" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="141" y="108">LP 2</text><rect class="blue" height="90" rx="8" width="160" x="198" y="46"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="278" y="69">Core 2</text><rect class="green" height="43" rx="4" width="69" x="206" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="240" y="108">LP 3</text><rect class="green" height="43" rx="4" width="69" x="281" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="315" y="108">LP 4</text><rect class="blue" height="90" rx="8" width="160" x="372" y="46"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="452" y="69">Core 3</text><rect class="green" height="43" rx="4" width="69" x="380" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="414" y="108">LP 5</text><rect class="green" height="43" rx="4" width="69" x="455" y="81"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="489" y="108">LP 6</text><rect class="blue" height="90" rx="8" width="160" x="24" y="147"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="104" y="170">Core 4</text><rect class="green" height="43" rx="4" width="69" x="32" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="66" y="209">LP 7</text><rect class="green" height="43" rx="4" width="69" x="107" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="141" y="209">LP 8</text><rect class="blue" height="90" rx="8" width="160" x="198" y="147"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="278" y="170">Core 5</text><rect class="green" height="43" rx="4" width="69" x="206" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="240" y="209">LP 9</text><rect class="green" height="43" rx="4" width="69" x="281" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="315" y="209">LP 10</text><rect class="blue" height="90" rx="8" width="160" x="372" y="147"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="452" y="170">Core 6</text><rect class="green" height="43" rx="4" width="69" x="380" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="414" y="209">LP 11</text><rect class="green" height="43" rx="4" width="69" x="455" y="182"></rect><text font-size="13" font-weight="600" text-anchor="middle" x="489" y="209">LP 12</text><text font-size="17" font-weight="600" text-anchor="middle" x="275" y="279">6 physical cores · 12 logical processors</text></svg><figcaption>Illustrative arrangement in which every physical core exposes two logical processors. Other processor designs may differ.</figcaption></figure>
+<p>If a system reports six physical cores and twelve logical processors, that does not mean it contains twelve independent physical cores.</p>
+<h4 id="heading-21">E. Clock frequency</h4>
+<p>Clock frequency describes the number of clock cycles occurring per second.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Frequency</th>
+<th style="text-align:right">Clock cycles per second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 GHz</td>
+<td style="text-align:right">1 billion</td>
+</tr>
+<tr>
+<td>2 GHz</td>
+<td style="text-align:right">2 billion</td>
+</tr>
+<tr>
+<td>3 GHz</td>
+<td style="text-align:right">3 billion</td>
+</tr>
+<tr>
+<td>4 GHz</td>
+<td style="text-align:right">4 billion</td>
+</tr>
+</tbody>
+</table></div>
+<p>A CPU operating at 4 GHz does not necessarily complete four billion instructions every second.</p>
+<p>Actual performance also depends on processor architecture, work performed per cycle, memory access, software behavior, parallelism, temperature and power limitations.</p>
+<h3 id="heading-22">3.4 Engineering examples and limits</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engineering discipline</th>
+<th>CPU application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Executing application logic</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Validating and processing requests</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Parsing and transforming data</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Executing system operations and automation</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>Preparing data, training and inference</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Preparing requests and coordinating model execution</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> Low CPU utilization does not automatically mean that an application is fast.</p>
+<p>An application may use little CPU because it is waiting for storage, a network response or another resource.</p>
+<h2 id="heading-23">4. GPU — Graphics Processing Unit</h2>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="gpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>gpu schematic</title><defs><marker id="arrow-15" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="66" rx="8" width="177" x="21" y="35"></rect><rect class="dark" height="56" rx="8" width="162" x="29" y="40"></rect><rect class="gold" height="7" rx="2" width="108" x="40" y="101"></rect><circle cx="72" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 72 68)"></path><circle cx="72" cy="68" fill="#d9e4e8" r="5"></circle><circle cx="149" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 149 68)"></path><circle cx="149" cy="68" fill="#d9e4e8" r="5"></circle></svg><strong>Discrete graphics card</strong><figcaption>Fans and printed circuit board.</figcaption></figure><figure class="panel tile"><svg aria-label="gpu-chip schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>gpu-chip schematic</title><defs><marker id="arrow-16" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="85" rx="8" width="110" x="55" y="28"></rect><rect class="metal" height="65" rx="8" width="88" x="66" y="38"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="114"></rect><text font-size="16" font-weight="600" text-anchor="middle" x="110" y="74">GPU</text><rect class="dark" height="18" rx="2" width="20" x="24" y="30"></rect><rect class="dark" height="18" rx="2" width="20" x="24" y="56"></rect><rect class="dark" height="18" rx="2" width="20" x="24" y="82"></rect><rect class="dark" height="18" rx="2" width="20" x="176" y="30"></rect><rect class="dark" height="18" rx="2" width="20" x="176" y="56"></rect><rect class="dark" height="18" rx="2" width="20" x="176" y="82"></rect></svg><strong>GPU and surrounding memory chips</strong><figcaption>Illustrative device memory layout.</figcaption></figure></div>
+<h3 id="heading-24">4.1 What it does</h3>
+<p>A GPU is a specialized processor designed for graphics processing and suitable parallel computation.</p>
+<p><strong>Parallel computation</strong> means performing multiple operations at the same time when the task and available resources permit it.</p>
+<p>For example, imagine increasing the brightness of every pixel in an image containing millions of pixels.</p>
+<p>Many of these pixel operations can be performed independently. A GPU is designed to handle large amounts of suitable parallel work efficiently.</p>
+<figure class="panel visual"><h4>CPU vs. GPU — Simplified execution design</h4><svg aria-label="CPU and GPU execution design" class="diagram" role="img" viewbox="0 0 550 270" xmlns="http://www.w3.org/2000/svg"><title>CPU and GPU execution design</title><defs><marker id="arrow-17" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="blue" height="218" rx="8" width="258" x="10" y="10"></rect><rect class="green" height="218" rx="8" width="258" x="282" y="10"></rect><text font-size="18" font-weight="600" text-anchor="middle" x="139" y="35">CPU</text><text font-size="18" font-weight="600" text-anchor="middle" x="411" y="35">GPU</text><rect class="blue" height="68" rx="4" width="102" x="28" y="49"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="79" y="89">Core</text><rect class="blue" height="68" rx="4" width="102" x="142" y="49"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="193" y="89">Core</text><rect class="blue" height="68" rx="4" width="102" x="28" y="128"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="79" y="168">Core</text><rect class="blue" height="68" rx="4" width="102" x="142" y="128"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="193" y="168">Core</text><rect class="green" height="21" rx="3" width="23" x="298" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="49"></rect><rect class="green" height="21" rx="3" width="23" x="298" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="74"></rect><rect class="green" height="21" rx="3" width="23" x="298" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="99"></rect><rect class="green" height="21" rx="3" width="23" x="298" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="124"></rect><rect class="green" height="21" rx="3" width="23" x="298" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="149"></rect><rect class="green" height="21" rx="3" width="23" x="298" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="326" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="354" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="382" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="410" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="438" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="466" y="174"></rect><rect class="green" height="21" rx="3" width="23" x="494" y="174"></rect><text font-size="14" font-weight="600" text-anchor="middle" x="139" y="253">General-purpose work</text><text font-size="14" font-weight="600" text-anchor="middle" x="411" y="253">Highly parallel work</text></svg><figcaption>Conceptual illustration only. CPU cores and GPU execution units are not directly equivalent.</figcaption></figure>
+<p>Both CPUs and GPUs can perform parallel computation. The main difference is their architectural design and the types of workload they handle efficiently.</p>
+<h3 id="heading-26">4.2 Conceptual CPU–GPU cooperation</h3>
+<figure class="panel visual"><svg aria-label="Conceptual flow" class="diagram" role="img" viewbox="0 0 550 320" xmlns="http://www.w3.org/2000/svg"><title>Conceptual flow</title><defs><marker id="arrow-18" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="blue" height="58" rx="8" width="390" x="80" y="8"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="34.0">Application running on CPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="54.0">Prepares suitable operations</text><path class="wire" d="M275 66L275 85" marker-end="url(#arrow-18)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="86"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="112.0">GPU-accessible data</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="132.0">Prepare, transfer or share as needed</text><path class="wire" d="M275 144L275 163" marker-end="url(#arrow-18)"></path><rect class="green" height="58" rx="8" width="390" x="80" y="164"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="190.0">GPU performs computation</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="210.0">Supported parallel operations</text><path class="wire" d="M275 222L275 241" marker-end="url(#arrow-18)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="242"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="268.0">Results reused or transferred</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="288.0">CPU may perform other work concurrently</text></svg></figure>
+<p>The CPU and GPU frequently cooperate.</p>
+<p>For example, in a machine learning application, the CPU may prepare data and arrange supported operations. The GPU may perform suitable mathematical computations. The CPU may perform other work while GPU computations execute.</p>
+<p>However, moving data between resources, preparing inputs and coordinating execution also require time. Therefore, using a GPU is not automatically faster for every task.</p>
+<h3 id="heading-27">4.3 Integrated versus discrete graphics and memory</h3>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="igpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>igpu schematic</title><defs><marker id="arrow-19" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="85" rx="8" width="110" x="55" y="28"></rect><rect class="metal" height="65" rx="8" width="88" x="66" y="38"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="60" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="70" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="80" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="90" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="100" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="110" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="120" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="130" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="140" y="114"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="23"></rect><rect fill="#be9b54" height="5" width="5" x="150" y="114"></rect><rect class="blue" height="42" rx="3" width="34" x="76" y="49"></rect><rect class="green" height="42" rx="3" width="30" x="113" y="49"></rect><text font-size="9" font-weight="600" text-anchor="middle" x="93" y="72">CPU</text><text font-size="9" font-weight="600" text-anchor="middle" x="128" y="72">GPU</text></svg><strong>Integrated GPU (iGPU)</strong><figcaption>Integrated into a broader processor or SoC design.</figcaption></figure><figure class="panel tile"><svg aria-label="gpu schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>gpu schematic</title><defs><marker id="arrow-20" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="66" rx="8" width="177" x="21" y="35"></rect><rect class="dark" height="56" rx="8" width="162" x="29" y="40"></rect><rect class="gold" height="7" rx="2" width="108" x="40" y="101"></rect><circle cx="72" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 72 68)"></path><path d="M72 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 72 68)"></path><circle cx="72" cy="68" fill="#d9e4e8" r="5"></circle><circle cx="149" cy="68" fill="#34495a" r="24" stroke="#9bacb9"></circle><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(0 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(60 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(120 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(180 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(240 149 68)"></path><path d="M149 68 q18 -16 16 -1 q-5 7 -16 1" fill="#8b9aab" transform="rotate(300 149 68)"></path><circle cx="149" cy="68" fill="#d9e4e8" r="5"></circle></svg><strong>Discrete GPU (dGPU)</strong><figcaption>A separately implemented graphics processor.</figcaption></figure></div>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Simple meaning</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrated GPU</td>
+<td>Graphics processing integrated with a broader processor design</td>
+<td>Often shares system RAM, but designs vary</td>
+</tr>
+<tr>
+<td>Discrete GPU</td>
+<td>Separately implemented graphics processor</td>
+<td>Often has dedicated memory</td>
+</tr>
+<tr>
+<td>Dedicated device memory</td>
+<td>Memory dedicated to a graphics or compute device</td>
+<td>Not ordinary installed system RAM</td>
+</tr>
+<tr>
+<td>Shared system memory</td>
+<td>System RAM accessible to the GPU</td>
+<td>Does not increase physical RAM capacity</td>
+</tr>
+<tr>
+<td>Unified memory design</td>
+<td>Memory pool or access arrangement shared across processing units</td>
+<td>Physical organization depends on the architecture</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-28">Integrated GPU architecture</h4>
+<figure class="panel visual"><svg aria-label="Integrated GPU shares RAM" class="diagram" role="img" viewbox="0 0 550 190" xmlns="http://www.w3.org/2000/svg"><title>Integrated GPU shares RAM</title><defs><marker id="arrow-21" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="162" rx="8" width="290" x="12" y="12"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="157" y="36">Processor / SoC</text><rect class="blue" height="45" rx="8" width="254" x="30" y="50"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="157.0" y="77.5">CPU</text><rect class="green" height="45" rx="8" width="254" x="30" y="110"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="157.0" y="137.5">Integrated GPU</text><rect class="neutral" height="70" rx="8" width="155" x="380" y="63"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="457.5" y="95.0">System RAM</text><text font-size="12" font-weight="400" text-anchor="middle" x="457.5" y="115.0">Shared access</text><path class="wire" d="M284 73H332V84H380" marker-end="url(#arrow-21)"></path><path class="wire" d="M284 132H345V113H380" marker-end="url(#arrow-21)"></path></svg><figcaption>Representative integrated design with shared system memory.</figcaption></figure>
+<h4 id="heading-29">Discrete GPU architecture</h4>
+<figure class="panel visual"><svg aria-label="Discrete GPU and dedicated VRAM" class="diagram" role="img" viewbox="0 0 550 190" xmlns="http://www.w3.org/2000/svg"><title>Discrete GPU and dedicated VRAM</title><defs><marker id="arrow-22" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="blue" height="54" rx="8" width="200" x="10" y="12"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="110.0" y="44.0">CPU</text><rect class="green" height="54" rx="8" width="200" x="340" y="12"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="440.0" y="44.0">Discrete GPU</text><path class="wire" d="M210 40L340 40" marker-end="url(#arrow-22)"></path><text font-size="12" font-weight="400" text-anchor="middle" x="275" y="30">Link</text><path class="wire" d="M110 66L110 108" marker-end="url(#arrow-22)"></path><path class="wire" d="M440 66L440 108" marker-end="url(#arrow-22)"></path><rect class="neutral" height="64" rx="8" width="200" x="10" y="108"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="110.0" y="145.0">System RAM</text><rect class="neutral" height="64" rx="8" width="200" x="340" y="108"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="440.0" y="145.0">Dedicated VRAM</text></svg><figcaption>Representative discrete design. Actual access paths and memory arrangements vary.</figcaption></figure>
+<h4 id="heading-30">What is VRAM?</h4>
+<p>VRAM stands for Video Random Access Memory. The term is commonly used for graphics or dedicated GPU memory.</p>
+<p>In suitable AI workloads, GPU-accessible memory can hold model parameters, input data and intermediate computational results.</p>
+<h4 id="heading-31">Worked example: Shared GPU memory</h4>
+<p>Suppose a computer reports:</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Specification</th>
+<th style="text-align:right">Reported value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed system RAM</td>
+<td style="text-align:right">16 GiB</td>
+</tr>
+<tr>
+<td>Maximum shared GPU memory</td>
+<td style="text-align:right">8 GiB</td>
+</tr>
+<tr>
+<td>Actual installed system RAM</td>
+<td style="text-align:right">16 GiB</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="panel"><h4>16 GiB total physical system RAM</h4><div class="stack"><div style="flex:8;background:#4775a9" title="8 GiB remaining in maximum-use example"><span>8 GiB remaining in maximum-use example</span></div><div style="flex:8;background:#287c69" title="Up to 8 GiB shared GPU memory"><span>Up to 8 GiB shared GPU memory</span></div></div><div class="legend"><span><i style="background:#4775a9"></i>8 GiB remaining in maximum-use example</span><span><i style="background:#287c69"></i>Up to 8 GiB shared GPU memory</span></div><p><strong>16 GiB, not 24 GiB.</strong></p><figcaption>The shared GPU allowance is part of existing system RAM, not additional installed memory. Actual usage may be lower.</figcaption></figure>
+<h3 id="heading-33">4.4 Why this matters for AI</h3>
+<p>Machine learning and deep learning frequently involve large numbers of mathematical operations that can benefit from parallel computation.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>AI workload</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td>Adjusting model parameters through computation</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Applying a trained model to new input</td>
+</tr>
+<tr>
+<td>Data preparation</td>
+<td>Preparing information for model execution</td>
+</tr>
+<tr>
+<td>Parallel computation</td>
+<td>Performing multiple suitable operations concurrently</td>
+</tr>
+</tbody>
+</table></div>
+<p>A GPU can accelerate many training and inference workloads when the hardware, software, model and operations are compatible.</p>
+<p>However, not every AI model requires a GPU. Smaller workloads may run on CPUs, and hosted AI services may execute models using remote computing resources rather than your local hardware.</p>
+<p>Detailed GPU architecture and accelerator programming are reserved for <code>16-GPU-and-AI-Accelerator-Architecture/</code>.</p>
+<h2 id="heading-34">5. RAM — Random Access Memory</h2>
+<h3 id="heading-35">5.1 Working memory and persistence</h3>
+<p>RAM is the main working memory of a computer. It temporarily holds instructions, data and intermediate results that are needed while programs are executing.</p>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="ram schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>ram schematic</title><defs><marker id="arrow-23" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="48" rx="4" width="176" x="22" y="49"></rect><rect class="dark" height="25" rx="2" width="15" x="31" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="51" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="71" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="91" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="111" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="131" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="151" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="171" y="57"></rect><rect fill="#c3a052" height="10" width="3" x="28" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="33" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="38" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="43" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="48" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="53" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="58" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="63" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="68" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="73" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="78" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="83" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="88" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="93" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="98" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="103" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="108" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="113" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="118" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="123" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="128" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="133" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="138" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="143" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="148" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="153" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="158" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="163" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="168" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="173" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="178" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="183" y="90"></rect></svg><strong>Desktop RAM (DIMM)</strong><figcaption>Illustrative memory module.</figcaption></figure><figure class="panel tile"><svg aria-label="sodimm schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>sodimm schematic</title><defs><marker id="arrow-24" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="48" rx="4" width="122" x="49" y="49"></rect><rect class="dark" height="25" rx="2" width="15" x="58" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="78" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="98" y="57"></rect><rect class="dark" height="25" rx="2" width="15" x="118" y="57"></rect><rect fill="#c3a052" height="10" width="3" x="55" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="60" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="65" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="70" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="75" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="80" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="85" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="90" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="95" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="100" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="105" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="110" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="115" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="120" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="125" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="130" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="135" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="140" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="145" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="150" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="155" y="90"></rect><rect fill="#c3a052" height="10" width="3" x="160" y="90"></rect></svg><strong>Laptop RAM (SO-DIMM)</strong><figcaption>Compact memory module.</figcaption></figure></div>
+<p>Conventional system RAM is <strong>volatile memory</strong>, meaning its contents generally depend on a continuous power supply.</p>
+<p>Storage, on the other hand, is intended to retain saved information after normal shutdown.</p>
+<h4 id="heading-36">Example: Editing a document</h4>
+<figure class="panel visual"><svg aria-label="Document editing and saving" class="diagram" role="img" viewbox="0 0 550 280" xmlns="http://www.w3.org/2000/svg"><title>Document editing and saving</title><defs><marker id="arrow-25" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="60" rx="8" width="190" x="10" y="14"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="105.0" y="41.0">Storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="105.0" y="61.0">Saved document</text><rect class="blue" height="60" rx="8" width="190" x="350" y="14"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="445.0" y="41.0">RAM</text><text font-size="12" font-weight="400" text-anchor="middle" x="445.0" y="61.0">Working document</text><path class="wire" d="M200 32L350 32" marker-end="url(#arrow-25)"></path><text font-size="12" font-weight="400" text-anchor="middle" x="275" y="24">Open</text><path class="wire" d="M350 61L200 61" marker-end="url(#arrow-25)"></path><text font-size="12" font-weight="400" text-anchor="middle" x="275" y="82">Save</text><rect class="green" height="56" rx="8" width="190" x="350" y="125"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="445.0" y="150.0">CPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="445.0" y="170.0">Editing operations</text><path class="wire" d="M432 74L432 125" marker-end="url(#arrow-25)"></path><path class="wire" d="M453 125L453 74" marker-end="url(#arrow-25)"></path><rect class="neutral" height="46" rx="8" width="190" x="350" y="222"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="445.0" y="250.0">Display result</text><path class="wire" d="M445 181L445 222" marker-end="url(#arrow-25)"></path><text font-size="13" font-weight="400" text-anchor="middle" x="105" y="130">Persistent information</text><text font-size="13" font-weight="400" text-anchor="middle" x="105" y="148">retained for later use</text></svg><figcaption>Simplified document editing and saving process.</figcaption></figure>
+<p>When you open a document, its active information becomes accessible in working memory. When you edit it, the application updates its working state.</p>
+<p>When you save it, the application requests that the updated information be retained in persistent storage.</p>
+<p>This is why unsaved changes may be lost when an application unexpectedly closes, whereas a successfully retained file can normally be reopened.</p>
+<h3 id="heading-37">5.2 Installed, usable, used and available</h3>
+<p>These are different memory specifications that you may encounter in your operating system.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Memory term</th>
+<th>Simple meaning</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed RAM</td>
+<td>Physical RAM capacity installed in the computer</td>
+<td>Not necessarily entirely accessible to the OS</td>
+</tr>
+<tr>
+<td>Usable RAM</td>
+<td>Memory capacity accessible to the operating environment</td>
+<td>May be reduced by hardware reservations</td>
+</tr>
+<tr>
+<td>Used memory</td>
+<td>Memory currently being consumed under the tool's definition</td>
+<td>May include caches and other categories</td>
+</tr>
+<tr>
+<td>Free memory</td>
+<td>Memory currently unused</td>
+<td>Not necessarily all memory available for new work</td>
+</tr>
+<tr>
+<td>Available memory</td>
+<td>Memory that the system estimates or reports can be used for new tasks</td>
+<td>Calculation varies between operating systems</td>
+</tr>
+<tr>
+<td>Memory pressure</td>
+<td>Indicates how constrained the system's memory resources are</td>
+<td>Different operating systems measure it differently</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-38">Understanding installed and usable RAM</h4>
+<figure class="panel"><h4>16 GiB installed RAM</h4><div class="stack"><div style="flex:15;background:#4775a9" title="15 GiB usable"><span>15 GiB usable</span></div><div style="flex:1;background:#697787" title="1 GiB reserved"><span></span></div></div><div class="legend"><span><i style="background:#4775a9"></i>15 GiB usable</span><span><i style="background:#697787"></i>1 GiB reserved</span></div><figcaption>Illustrative system with 1 GiB reserved.</figcaption></figure>
+<p>The computer physically contains 16 GiB of RAM, but the operating system may have access to only 15 GiB because some memory is reserved for other system purposes.</p>
+<h4 id="heading-40">Worked example from the file</h4>
+<p>A supplied report contains:</p>
+<figure class="panel"><h4>12 GiB usable RAM</h4><div class="stack"><div style="flex:7;background:#697787" title="7 GiB used"><span>7 GiB used</span></div><div style="flex:5;background:#287c69" title="5 GiB free"><span>5 GiB free</span></div></div><div class="legend"><span><i style="background:#697787"></i>7 GiB used</span><span><i style="background:#287c69"></i>5 GiB free</span></div><figcaption>7 + 5 = 12 GiB</figcaption></figure>
+<p>This calculation works because the supplied example explicitly divides memory into two categories.</p>
+<p>However, real operating systems may also report cached, shared, reserved and reclaimable memory. Therefore, you should not assume that available memory always equals total memory minus used memory.</p>
+<p>Some operating systems reuse cached memory when applications need additional space.</p>
+<h3 id="heading-42">5.3 Why memory capacity matters</h3>
+<p>Every running application requires working memory.</p>
+<p>Suppose you are simultaneously using a browser, a code editor, a Python application and a data-processing program. All these applications may require portions of your computer's RAM.</p>
+<p>If sufficient memory is unavailable, the system or application may:</p>
+<ul>
+<li>Process information in smaller portions.</li>
+<li>Release previously allocated memory.</li>
+<li>Use storage-backed virtual-memory mechanisms.</li>
+<li>Experience reduced performance.</li>
+<li>Fail to complete the operation.</li>
+</ul>
+<p>More RAM can improve performance when insufficient working memory is the actual limitation. It will not automatically solve a network or CPU bottleneck.</p>
+<h4 id="heading-43">Importance of RAM in engineering</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>RAM usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Active application state</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Dataset processing and intermediate results</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Request processing and application state</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>Model parameters, input data and intermediate computations</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Local model execution and application processing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detailed memory hierarchy and virtual-memory mechanisms belong to later modules.</p>
+<h2 id="heading-44">6. Storage — Persistent information retention</h2>
+<h3 id="heading-45">6.1 What it does and how it differs from RAM</h3>
+<p>Storage retains information so that it can be accessed later, including after normal computer shutdown.</p>
+<p>Common storage devices include HDDs and SSDs.</p>
+<div class="tiles" style="--cols:2"><figure class="panel tile"><svg aria-label="hdd schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>hdd schematic</title><defs><marker id="arrow-26" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="metal" height="102" rx="8" width="110" x="55" y="19"></rect><circle cx="110" cy="65" fill="#b7c7d2" r="38" stroke="#718498"></circle><circle cx="110" cy="65" fill="#536777" r="9"></circle><path d="M145 98L118 60L108 63L138 105Z" fill="#536777"></path></svg><strong>HDD — Hard Disk Drive</strong><figcaption>Stores information using magnetic storage on rotating platters.</figcaption></figure><figure class="panel tile"><svg aria-label="ssd schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>ssd schematic</title><defs><marker id="arrow-27" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="47" rx="4" width="164" x="28" y="48"></rect><rect class="dark" height="30" rx="2" width="28" x="36" y="55"></rect><rect class="dark" height="30" rx="2" width="44" x="72" y="55"></rect><rect class="dark" height="30" rx="2" width="44" x="124" y="55"></rect><rect class="gold" height="39" rx="2" width="12" x="176" y="52"></rect></svg><strong>SSD — Solid-State Drive</strong><figcaption>Stores information using nonvolatile flash memory.</figcaption></figure></div>
+<p>Storage contains information such as operating-system files, installed applications, documents, photographs, datasets, model files and application logs.</p>
+<h4 id="heading-46">RAM versus storage</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>RAM</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary purpose</td>
+<td>Active working information</td>
+<td>Retained information</td>
+</tr>
+<tr>
+<td>Typical memory behavior</td>
+<td>Volatile</td>
+<td>Nonvolatile</td>
+</tr>
+<tr>
+<td>Application role</td>
+<td>Supports running programs</td>
+<td>Stores programs and files</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Currently edited document</td>
+<td>Saved document</td>
+</tr>
+<tr>
+<td>AI example</td>
+<td>Active model data</td>
+<td>Saved model artifact</td>
+</tr>
+<tr>
+<td>Main limitation</td>
+<td>Working-memory capacity</td>
+<td>Storage capacity, access performance and reliability</td>
+</tr>
+</tbody>
+</table></div>
+<p>Saving a file does not automatically create a backup. Storage devices can fail, and saved information can be deleted or corrupted.</p>
+<h3 id="heading-47">6.2 Capacity, free space and performance</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Simple meaning</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drive type</td>
+<td>SSD, HDD or another storage technology</td>
+<td>Exact performance or device health</td>
+</tr>
+<tr>
+<td>Total capacity</td>
+<td>Total size of the specified drive or volume</td>
+<td>Remaining free space</td>
+</tr>
+<tr>
+<td>Free space</td>
+<td>Currently unused space in the stated scope</td>
+<td>Guaranteed ability to save every file</td>
+</tr>
+<tr>
+<td>Read/write throughput</td>
+<td>Rate at which information is transferred</td>
+<td>Performance under every workload</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Ability to retain and provide information under specified conditions</td>
+<td>Cannot be determined from capacity alone</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-48">Physical drives versus logical volumes</h4>
+<p>A physical storage drive can contain multiple logical storage areas called volumes.</p>
+<figure class="panel"><h4>One physical storage drive — 500 GB</h4><div class="stack"><div style="flex:200;background:#4775a9" title="C: 200 GB"><span>C: 200 GB</span></div><div style="flex:300;background:#697787" title="D: 300 GB"><span>D: 300 GB</span></div></div><div class="legend"><span><i style="background:#4775a9"></i>C: 200 GB</span><span><i style="background:#697787"></i>D: 300 GB</span></div><figcaption>A report about the C: volume does not necessarily describe the entire physical drive.</figcaption></figure>
+<h4 id="heading-50">Worked example from the file</h4>
+<p>A storage volume reports:</p>
+<figure class="panel"><h4>200 GB total storage</h4><div class="stack"><div style="flex:130;background:#697787" title="130 GB occupied"><span>130 GB occupied</span></div><div style="flex:70;background:#287c69" title="70 GB free"><span>70 GB free</span></div></div><div class="legend"><span><i style="background:#697787"></i>130 GB occupied</span><span><i style="background:#287c69"></i>70 GB free</span></div><figcaption></figcaption></figure>
+<p>The occupied space is:</p>
+<div class="equation">200 − 70 = 130 GB</div>
+<p>Suppose you want to save a new 20 GB file.</p>
+<div class="equation">70 − 20 = 50 GB</div>
+<p>From a capacity perspective, the file fits, leaving approximately 50 GB before considering other requirements or overhead.</p>
+<p>However, successful saving also depends on permissions, quotas, filesystem limitations and other conditions.</p>
+<h3 id="heading-52">6.3 Engineering applications</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engineering discipline</th>
+<th>Storage application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Source code, application files and dependencies</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Raw datasets, intermediate datasets and processed outputs</td>
+</tr>
+<tr>
+<td>DevOps/SRE</td>
+<td>Configuration files, logs and backups</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Persistent application records</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>Training datasets, trained model files and checkpoints</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Model artifacts and workload-related files</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>checkpoint</strong> is a saved representation of selected model training state that can be used later, potentially to resume training.</p>
+<p>Larger storage allows more information to be retained. It does not necessarily improve the speed of reading or writing that information.</p>
+<h2 id="heading-53">7. Network adapters — Communication with other systems</h2>
+<div class="tiles" style="--cols:3"><figure class="panel tile"><svg aria-label="nic schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>nic schematic</title><defs><marker id="arrow-28" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="63" rx="8" width="142" x="39" y="43"></rect><rect class="metal" height="37" rx="8" width="32" x="48" y="50"></rect><rect class="dark" height="30" rx="8" width="35" x="97" y="56"></rect><rect class="gold" height="8" rx="2" width="63" x="83" y="106"></rect><rect class="dark" height="25" rx="2" width="24" x="52" y="55"></rect><text font-size="9" font-weight="600" text-anchor="middle" x="64" y="72">LAN</text></svg><strong>Ethernet adapter</strong><figcaption>Wired communication</figcaption></figure><figure class="panel tile"><svg aria-label="wifi schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>wifi schematic</title><defs><marker id="arrow-29" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="board" height="63" rx="8" width="142" x="39" y="43"></rect><rect class="metal" height="37" rx="8" width="32" x="48" y="50"></rect><rect class="dark" height="30" rx="8" width="35" x="97" y="56"></rect><rect class="gold" height="8" rx="2" width="63" x="83" y="106"></rect><path class="wire" d="M48 49L30 15"></path><path class="wire" d="M166 49L192 15"></path></svg><strong>Wi-Fi adapter</strong><figcaption>Wireless communication</figcaption></figure><figure class="panel tile"><svg aria-label="usb schematic" class="diagram" role="img" viewbox="0 0 220 140" xmlns="http://www.w3.org/2000/svg"><title>usb schematic</title><defs><marker id="arrow-30" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="120" rx="8" width="200" x="10" y="10"></rect><rect class="dark" height="32" rx="8" width="80" x="67" y="55"></rect><rect class="metal" height="24" rx="2" width="25" x="147" y="59"></rect><text font-size="11" font-weight="600" text-anchor="middle" x="105" y="76">Wi-Fi</text></svg><strong>USB network adapter</strong><figcaption>External network interface</figcaption></figure></div>
+<h3 id="heading-54">7.1 What an adapter does</h3>
+<p>A network adapter enables a computer to send and receive information over a network.</p>
+<p>It is also commonly called a <strong>NIC — Network Interface Card</strong>, or network interface.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Adapter type</th>
+<th>Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wired Ethernet</td>
+<td>Communicates using a supported wired network connection</td>
+</tr>
+<tr>
+<td>Wireless Wi-Fi</td>
+<td>Communicates using wireless signals</td>
+</tr>
+<tr>
+<td>Virtual network adapter</td>
+<td>A network interface presented through software or virtualization</td>
+</tr>
+</tbody>
+</table></div>
+<p>A network adapter can be integrated into the motherboard, installed separately, externally connected or presented virtually.</p>
+<h4 id="heading-55">How network communication works</h4>
+<figure class="panel visual"><svg aria-label="Network request and response across systems" class="diagram" role="img" viewbox="0 0 550 390" xmlns="http://www.w3.org/2000/svg"><title>Network request and response across systems</title><defs><marker id="arrow-31" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="blue" height="159" rx="8" width="530" x="10" y="8"></rect><text font-size="16" font-weight="600" text-anchor="middle" x="275" y="31">Local computer</text><rect class="neutral" height="32" rx="8" width="360" x="95" y="43"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="64.0">Application</text><rect class="neutral" height="32" rx="8" width="360" x="95" y="83"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="104.0">OS networking facilities</text><rect class="neutral" height="32" rx="8" width="360" x="95" y="123"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="144.0">Network adapter</text><path class="wire" d="M275 167L275 195" marker-end="url(#arrow-31)"></path><rect class="neutral" height="43" rx="8" width="250" x="150" y="195"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="221.5">Network path</text><path class="wire" d="M275 238L275 260" marker-end="url(#arrow-31)"></path><rect class="green" height="120" rx="8" width="530" x="10" y="260"></rect><text font-size="16" font-weight="600" text-anchor="middle" x="275" y="281">Remote computer</text><rect class="neutral" height="33" rx="8" width="360" x="95" y="290"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="311.5">Remote network adapter</text><rect class="neutral" height="33" rx="8" width="360" x="95" y="335"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="356.5">Remote application / service</text></svg><figcaption>Communication is bidirectional; the drawing is conceptual.</figcaption></figure>
+<p>When you request information from a website, your application uses operating-system networking facilities to communicate through a network.</p>
+<p>The remote system receives the request and returns a response.</p>
+<p>A network adapter is not the internet itself. It is one component participating in network communication.</p>
+<h3 id="heading-56">7.2 Link rate, throughput and connection state</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Simple meaning</th>
+<th>Incorrect conclusion to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adapter type</td>
+<td>Wired, wireless or virtual</td>
+<td>Determines current internet speed</td>
+</tr>
+<tr>
+<td>Connection status</td>
+<td>Whether an interface reports being connected</td>
+<td>Every remote service is accessible</td>
+</tr>
+<tr>
+<td>Link rate</td>
+<td>Supported or negotiated connection rate</td>
+<td>Actual application throughput</td>
+</tr>
+<tr>
+<td>Traffic rate</td>
+<td>Amount of information transferred during a measured interval</td>
+<td>Maximum possible network speed</td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>Time required for a request and response</td>
+<td>Network adapter is necessarily responsible for delays</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-57">Understanding bits and bytes</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b</td>
+<td>Bit</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Byte</td>
+</tr>
+<tr>
+<td>Mb/s</td>
+<td>Megabits per second</td>
+</tr>
+<tr>
+<td>MB/s</td>
+<td>Megabytes per second</td>
+</tr>
+<tr>
+<td>Gb/s</td>
+<td>Gigabits per second</td>
+</tr>
+<tr>
+<td>GB/s</td>
+<td>Gigabytes per second</td>
+</tr>
+</tbody>
+</table></div>
+<p>One byte contains eight bits.</p>
+<div class="equation">1 byte = 8 bits<br/>100 Mb/s ÷ 8 = 12.5 MB/s</div>
+<p>A network link rated at 100 Mb/s has a nominal equivalent rate of 12.5 MB/s before considering overhead.</p>
+<h4 id="heading-58">Interactive network-rate calculator</h4>
+<div class="panel interactive"><div class="eyebrow">Interactive calculator</div><label for="rate">Nominal link rate <output for="rate" id="rateLabel">100 Mb/s</output></label><input id="rate" max="1000" min="10" step="10" type="range" value="100"/><div class="ticks"><span>10</span><span>500</span><span>1000 Mb/s</span></div><hr/><span class="muted">Equivalent nominal byte rate</span><div aria-live="polite" class="big" id="byteRate">12.5 MB/s</div><div id="rateFormula">100 ÷ 8 = 12.5 MB/s</div><p class="muted">This is a mathematical conversion, not a measurement of actual download speed.</p></div>
+<h4 id="heading-59">Worked example: Actual transfer throughput</h4>
+<p>Suppose an application transfers 20 MB of information in four seconds.</p>
+<div class="equation">Throughput = Data transferred ÷ Time<br/>= 20 MB ÷ 4 seconds<br/>= 5 MB/s = 40 Mb/s</div>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal network link</td>
+<td style="text-align:right">100 Mb/s</td>
+</tr>
+<tr>
+<td>Nominal byte rate</td>
+<td style="text-align:right">12.5 MB/s</td>
+</tr>
+<tr>
+<td>Actual supplied transfer throughput</td>
+<td style="text-align:right">5 MB/s</td>
+</tr>
+<tr>
+<td>Actual supplied bit rate</td>
+<td style="text-align:right">40 Mb/s</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="panel"><h4>Comparison of supplied example rates</h4><div class="comparelabel"><span>Nominal link rate</span><strong>100 Mb/s</strong></div><div class="track"><div style="width:100%;background:#697787"></div></div><div class="comparelabel"><span>Actual payload rate</span><strong>40 Mb/s</strong></div><div class="track"><div style="width:40%;background:#4775a9"></div></div><figcaption></figcaption></figure>
+<p>Actual throughput can be affected by network congestion, protocol overhead, other network links, local or remote storage performance and remote processing.</p>
+<h3 id="heading-61">7.3 Engineering applications</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Network adapter application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Communication with external applications</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Receiving datasets from remote systems</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Receiving requests and returning responses</td>
+</tr>
+<tr>
+<td>DevOps/SRE</td>
+<td>Remote infrastructure access and monitoring</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>Dataset transfers and distributed training communication</td>
+</tr>
+<tr>
+<td>Generative AI Engineering</td>
+<td>Sending prompts and receiving model responses through APIs</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Communication between distributed compute resources</td>
+</tr>
+</tbody>
+</table></div>
+<p>Detailed networking protocols, addressing and routing are covered in the dedicated networking module.</p>
+<h2 id="heading-62">8. How all five resources cooperate</h2>
+<h3 id="heading-63">8.1 Original conceptual resource diagram</h3>
+<p>The following diagram explains the functional relationship between the five resources.</p>
+<figure class="panel visual"><svg aria-label="Five computing resources" class="diagram" role="img" viewbox="0 0 550 345" xmlns="http://www.w3.org/2000/svg"><title>Five computing resources</title><defs><marker id="arrow-32" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="50" rx="8" width="300" x="125" y="8"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="30.0">Application / OS</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="50.0">Computing and I/O requests</text><path class="wire" d="M275 58L275 85" marker-end="url(#arrow-32)"></path><rect class="backdrop" height="80" rx="8" width="526" x="12" y="85"></rect><rect class="blue" height="54" rx="8" width="190" x="26" y="98"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="121.0" y="122.0">CPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="121.0" y="142.0">Processing</text><rect class="blue" height="54" rx="8" width="190" x="334" y="98"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="429.0" y="122.0">RAM</text><text font-size="12" font-weight="400" text-anchor="middle" x="429.0" y="142.0">Working data</text><path class="wire" d="M216 125L334 125" marker-end="url(#arrow-32)"></path><path class="wire" d="M334 139L216 139" marker-end="url(#arrow-32)"></path><path class="wire" d="M275 165L275 189" marker-end="url(#arrow-32)"></path><rect class="neutral" height="35" rx="8" width="494" x="28" y="189"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="211.5">Conceptual system facilities</text><path class="wire" d="M94 224L94 254" marker-end="url(#arrow-32)"></path><rect class="green" height="57" rx="8" width="172" x="8" y="254"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="94.0" y="279.5">GPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="94.0" y="299.5">Parallel compute</text><path class="wire" d="M277 224L277 254" marker-end="url(#arrow-32)"></path><rect class="neutral" height="57" rx="8" width="172" x="191" y="254"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="277.0" y="279.5">Storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="277.0" y="299.5">Persistent data</text><path class="wire" d="M460 224L460 254" marker-end="url(#arrow-32)"></path><rect class="neutral" height="57" rx="8" width="172" x="374" y="254"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="460.0" y="279.5">Network adapter</text><text font-size="12" font-weight="400" text-anchor="middle" x="460.0" y="299.5">Communication</text><text font-size="12" font-weight="400" text-anchor="middle" x="94" y="334">GPU/shared memory</text><text font-size="12" font-weight="400" text-anchor="middle" x="460" y="334">Other systems</text><path class="wire" d="M460 311L460 320" marker-end="url(#arrow-32)"></path></svg><figcaption>Functional relationships, not actual motherboard wiring or a single shared physical bus.</figcaption></figure>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Responsibility within the system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Executes general-purpose instructions</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Executes supported graphics and parallel operations</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Holds active instructions and working information</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Retains programs and information</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>Communicates with other systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>The motherboard, controllers, interconnections, operating system and software facilities enable these resources to cooperate.</p>
+<h3 id="heading-64">8.2 Worked trace: Opening and editing a local image</h3>
+<figure class="panel visual"><svg aria-label="Conceptual flow" class="diagram" role="img" viewbox="0 0 550 398" xmlns="http://www.w3.org/2000/svg"><title>Conceptual flow</title><defs><marker id="arrow-33" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="58" rx="8" width="390" x="80" y="8"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="34.0">Step 1 — Storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="54.0">The original image is stored as a file.</text><path class="wire" d="M275 66L275 85" marker-end="url(#arrow-33)"></path><rect class="blue" height="58" rx="8" width="390" x="80" y="86"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="112.0">Step 2 — RAM</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="132.0">Active image information becomes available.</text><path class="wire" d="M275 144L275 163" marker-end="url(#arrow-33)"></path><rect class="green" height="58" rx="8" width="390" x="80" y="164"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="190.0">Step 3 — CPU and optional GPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="210.0">The application performs image-editing operations.</text><path class="wire" d="M275 222L275 241" marker-end="url(#arrow-33)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="242"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="268.0">Step 4 — Display</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="288.0">The updated image is presented to the user.</text><path class="wire" d="M275 300L275 319" marker-end="url(#arrow-33)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="320"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="346.0">Step 5 — Storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="366.0">The edited image is saved for future use.</text></svg></figure>
+<p>A network adapter is not necessarily required because the entire task can occur locally.</p>
+<p>GPU computation depends on whether the image-editing application supports it.</p>
+<h3 id="heading-65">8.3 Worked trace: Processing a large dataset</h3>
+<p>Imagine a data engineering application processing a large dataset.</p>
+<figure class="panel visual"><svg aria-label="Dataset processing with optional GPU" class="diagram" role="img" viewbox="0 0 550 380" xmlns="http://www.w3.org/2000/svg"><title>Dataset processing with optional GPU</title><defs><marker id="arrow-34" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="52" rx="8" width="248" x="10" y="10"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="134.0" y="33.0">Local storage</text><text font-size="12" font-weight="400" text-anchor="middle" x="134.0" y="53.0">Dataset file</text><rect class="neutral" height="52" rx="8" width="248" x="292" y="10"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="416.0" y="33.0">Remote source</text><text font-size="12" font-weight="400" text-anchor="middle" x="416.0" y="53.0">Network retrieval</text><path class="wire" d="M134 62V76H275V91" marker-end="url(#arrow-34)"></path><path class="wire" d="M416 62V76H275V91" marker-end="url(#arrow-34)"></path><rect class="blue" height="54" rx="8" width="350" x="90" y="91"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="265.0" y="115.0">RAM</text><text font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="135.0">Active dataset or data portions</text><path class="wire" d="M265 145L265 165" marker-end="url(#arrow-34)"></path><rect class="blue" height="54" rx="8" width="350" x="90" y="165"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="265.0" y="189.0">CPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="209.0">Parse, filter and transform</text><path class="wire" d="M265 219L265 239" marker-end="url(#arrow-34)"></path><rect class="green" height="54" rx="8" width="350" x="90" y="239"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="265.0" y="263.0">Optional GPU</text><text font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="283.0">Supported parallel computation</text><path class="wire" d="M265 293L265 313" marker-end="url(#arrow-34)"></path><rect class="neutral" height="54" rx="8" width="350" x="90" y="313"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="265.0" y="337.0">Result</text><text font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="357.0">Display, storage or network</text><path class="wire" d="M440 192H503V340H440" marker-end="url(#arrow-34)" stroke-dasharray="6 5"></path><text font-size="11" font-weight="400" text-anchor="middle" transform="rotate(-90 510 268)" x="510" y="268">CPU-only path</text></svg><figcaption>The GPU is optional; the dataset may be processed in portions.</figcaption></figure>
+<p>Different stages have different resource requirements.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Processing stage</th>
+<th>Relevant resource</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading a local dataset</td>
+<td>Storage</td>
+</tr>
+<tr>
+<td>Receiving a remote dataset</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>Holding active records</td>
+<td>RAM</td>
+</tr>
+<tr>
+<td>Parsing and transforming records</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Supported parallel operations</td>
+<td>GPU</td>
+</tr>
+<tr>
+<td>Saving processed output</td>
+<td>Storage</td>
+</tr>
+</tbody>
+</table></div>
+<p>A large dataset does not necessarily need to be loaded entirely into RAM. An application may process it in smaller portions.</p>
+<p>If storage cannot supply information quickly enough, adding a faster GPU may not improve overall throughput.</p>
+<h3 id="heading-66">8.4 Worked trace: A hosted AI request</h3>
+<p>Consider an AI application accessed through a browser or API.</p>
+<figure class="panel visual"><svg aria-label="Hosted inference architecture" class="diagram" role="img" viewbox="0 0 550 385" xmlns="http://www.w3.org/2000/svg"><title>Hosted inference architecture</title><defs><marker id="arrow-35" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="blue" height="340" rx="8" width="250" x="5" y="5"></rect><rect class="green" height="340" rx="8" width="250" x="295" y="5"></rect><text font-size="16" font-weight="600" text-anchor="middle" x="130" y="30">Local computer</text><text font-size="16" font-weight="600" text-anchor="middle" x="420" y="30">Remote AI service</text><rect class="neutral" height="42" rx="8" width="230" x="15" y="44"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="130.0" y="70.0">User enters prompt</text><path class="wire" d="M130 86L130 102" marker-end="url(#arrow-35)"></path><rect class="neutral" height="42" rx="8" width="230" x="15" y="102"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="130.0" y="128.0">CPU prepares request</text><path class="wire" d="M130 144L130 160" marker-end="url(#arrow-35)"></path><rect class="neutral" height="42" rx="8" width="230" x="15" y="160"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="130.0" y="186.0">Network adapter</text><rect class="neutral" height="42" rx="8" width="230" x="15" y="218"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="130.0" y="244.0">Receives response</text><path class="wire" d="M130 260L130 276" marker-end="url(#arrow-35)"></path><rect class="neutral" height="42" rx="8" width="230" x="15" y="276"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="130.0" y="302.0">Display answer</text><rect class="green" height="42" rx="8" width="230" x="305" y="44"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="420.0" y="70.0">Receives request</text><path class="wire" d="M420 86L420 102" marker-end="url(#arrow-35)"></path><rect class="green" height="42" rx="8" width="230" x="305" y="102"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="420.0" y="128.0">Prepares model input</text><path class="wire" d="M420 144L420 160" marker-end="url(#arrow-35)"></path><rect class="green" height="42" rx="8" width="230" x="305" y="160"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="420.0" y="186.0">CPU / GPU / accelerator</text><path class="wire" d="M420 202L420 218" marker-end="url(#arrow-35)"></path><rect class="green" height="42" rx="8" width="230" x="305" y="218"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="420.0" y="244.0">Model inference</text><path class="wire" d="M420 260L420 276" marker-end="url(#arrow-35)"></path><rect class="green" height="42" rx="8" width="230" x="305" y="276"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="420.0" y="302.0">Returns response</text><path class="wire" d="M245 181H273V65H305" marker-end="url(#arrow-35)"></path><path class="wire" d="M305 297H281V239H245" marker-end="url(#arrow-35)"></path><text font-size="14" font-weight="600" text-anchor="middle" x="275" y="370">Request and response cross a network boundary</text></svg><figcaption>Illustrative hosted-inference architecture.</figcaption></figure>
+<p>In this example, the local computer handles the interface, request preparation and result presentation. The remote AI service performs the model computation.</p>
+<p>This explains why you can use a hosted AI application even when your local computer does not contain a powerful dedicated GPU.</p>
+<p>However, you cannot determine the provider's exact GPU, physical server location or data-retention policies simply by receiving a response.</p>
+<h2 id="heading-67">9. Capacity and usage: Interpret before calculating</h2>
+<h3 id="heading-68">9.1 Keep unlike quantities separate</h3>
+<p>Different computing resources are measured using different units.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Common units</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAM or storage capacity</td>
+<td>GB, GiB</td>
+<td>Amount of information</td>
+</tr>
+<tr>
+<td>Clock frequency</td>
+<td>Hz, GHz</td>
+<td>Cycles per second</td>
+</tr>
+<tr>
+<td>Network rate</td>
+<td>Mb/s, Gb/s</td>
+<td>Bits per second</td>
+</tr>
+<tr>
+<td>File-transfer rate</td>
+<td>MB/s</td>
+<td>Bytes per second</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td>%</td>
+<td>Resource activity relative to a defined measurement</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>ms, s</td>
+<td>Time required for an operation</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-69">GB versus GiB</h4>
+<p>Although both measure information capacity, GB and GiB use different definitions.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Full form</th>
+<th style="text-align:right">Exact value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GB</td>
+<td>Gigabyte</td>
+<td style="text-align:right">1,000,000,000 bytes</td>
+</tr>
+<tr>
+<td>GiB</td>
+<td>Gibibyte</td>
+<td style="text-align:right">1,073,741,824 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="equation">1 GB = 10<sup>9</sup> bytes<br/>1 GiB = 2<sup>30</sup> bytes</div>
+<figure class="panel"><h4>GB versus GiB</h4><div class="comparelabel"><span>1 GB</span><strong>1,000,000,000 bytes</strong></div><div class="track"><div style="width:93.13225746154785%;background:#697787"></div></div><div class="comparelabel"><span>1 GiB</span><strong>1,073,741,824 bytes</strong></div><div class="track"><div style="width:100%;background:#4775a9"></div></div><figcaption></figcaption></figure>
+<p>Always preserve the original displayed unit. Convert values only when the unit's meaning is established.</p>
+<h3 id="heading-71">9.2 Snapshot versus benchmark</h3>
+<p>A <strong>snapshot</strong> is an observation of resource activity at a particular time or over a short measurement interval.</p>
+<p>A <strong>benchmark</strong> measures the performance of a defined workload using a specified procedure and repeatable conditions.</p>
+<h4 id="heading-72">Example of a resource snapshot</h4>
+<div class="panel"><p class="muted">Supplied example — not actual machine measurements</p><div class="stats"><div>CPU utilization<strong>25%</strong><div class="track"><div style="width:25%;background:#4775a9"></div></div></div><div>RAM used<strong>6 GiB</strong><small>Total not supplied</small></div></div><hr/><h4>GPU activity</h4><svg aria-label="No visible GPU activity" class="diagram" role="img" viewbox="0 0 550 90" xmlns="http://www.w3.org/2000/svg"><title>No visible GPU activity</title><defs><marker id="arrow-36" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><path class="wire" d="M10 10L540 10"></path><path class="wire" d="M10 30L540 30"></path><path class="wire" d="M10 50L540 50"></path><path class="wire" d="M10 70L540 70"></path><path d="M10 70H540" stroke="#287c69" stroke-width="3"></path></svg><p class="muted">No visible activity in the supplied GPU graph.</p></div>
+<p>This snapshot does not prove the computer can execute every workload efficiently or that the GPU never performs operations.</p>
+<h4 id="heading-74">Snapshot versus benchmark comparison</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Snapshot</th>
+<th>Benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Observe current resource activity</td>
+<td>Measure workload performance</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>May be unspecified</td>
+<td>Clearly defined</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Current system conditions</td>
+<td>Defined measurement conditions</td>
+</tr>
+<tr>
+<td>Repeatability</td>
+<td>Not necessarily repeatable</td>
+<td>Designed to support repeatable evaluation</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>CPU is currently 25% utilized</td>
+<td>Measure the time required to process a fixed dataset repeatedly</td>
+</tr>
+<tr>
+<td>Conclusion</td>
+<td>Time-scoped observation</td>
+<td>Workload-specific performance evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single Task Manager observation is not sufficient to establish the performance of a computer.</p>
+<h2 id="heading-75">10. Guided learning — Six original workload scenarios</h2>
+<h3 id="heading-76">10.1 Attempt before reading the worked reasoning</h3>
+<p>Try identifying the primary relevant resource and a second possible resource constraint for each scenario.</p>
+<div class="panel interactive" id="guided"><div class="eyebrow">Interactive exercise</div><fieldset><legend>1. Arithmetic task</legend><div class="formgrid"><label>Primary resource<select aria-label="Arithmetic task primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Arithmetic task secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><fieldset><legend>2. Repeated image operations</legend><div class="formgrid"><label>Primary resource<select aria-label="Repeated image operations primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Repeated image operations secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><fieldset><legend>3. Opening many documents</legend><div class="formgrid"><label>Primary resource<select aria-label="Opening many documents primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Opening many documents secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><fieldset><legend>4. Saving large files</legend><div class="formgrid"><label>Primary resource<select aria-label="Saving large files primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Saving large files secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><fieldset><legend>5. Transferring a file between computers</legend><div class="formgrid"><label>Primary resource<select aria-label="Transferring a file between computers primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Transferring a file between computers secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><fieldset><legend>6. Displaying graphics</legend><div class="formgrid"><label>Primary resource<select aria-label="Displaying graphics primary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label><label>Second resource<select aria-label="Displaying graphics secondary"><option value="">Select resource</option><option>CPU</option><option>GPU</option><option>RAM</option><option>Storage</option><option>Network</option></select></label></div></fieldset><div class="actions"><button aria-controls="workedAnswers" aria-expanded="false" id="revealGuided">Reveal worked answers</button><button class="secondary" id="resetGuided">Reset selections</button></div><div hidden="" id="workedAnswers"><p><strong>1. Arithmetic task:</strong> CPU — Secondary: RAM.</p><p><strong>2. Repeated image operations:</strong> GPU if supported; otherwise CPU — Secondary: RAM or GPU memory.</p><p><strong>3. Opening many documents:</strong> RAM — Secondary: Storage.</p><p><strong>4. Saving large files:</strong> Storage — Secondary: RAM or CPU.</p><p><strong>5. Transferring a file between computers:</strong> Network — Secondary: Storage.</p><p><strong>6. Displaying graphics:</strong> GPU / graphics subsystem — Secondary: RAM or GPU memory.</p><p class="muted">Other resource combinations can be reasonable when supported by the workload and assumptions.</p></div></div>
+<h3 id="heading-77">10.2 Worked reasoning</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Primary resource</th>
+<th>Secondary resource</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic task</td>
+<td>CPU</td>
+<td>RAM</td>
+<td>CPU executes arithmetic instructions; information must be accessible</td>
+</tr>
+<tr>
+<td>Repeated image operations</td>
+<td>GPU, if supported</td>
+<td>RAM or GPU memory</td>
+<td>Many similar operations may benefit from parallel computation</td>
+</tr>
+<tr>
+<td>Opening many documents</td>
+<td>RAM</td>
+<td>Storage</td>
+<td>Documents require active working memory and must be retrieved</td>
+</tr>
+<tr>
+<td>Saving large files</td>
+<td>Storage</td>
+<td>RAM or CPU</td>
+<td>Persistent writing, buffering and data preparation are involved</td>
+</tr>
+<tr>
+<td>Transferring a file</td>
+<td>Network</td>
+<td>Storage</td>
+<td>Data travels over the network and may be read or written locally</td>
+</tr>
+<tr>
+<td>Displaying graphics</td>
+<td>GPU or graphics subsystem</td>
+<td>RAM or GPU memory</td>
+<td>Graphics rendering requires computing and memory resources</td>
+</tr>
+</tbody>
+</table></div>
+<p>The primary resource is the resource most directly associated with the operation. It is not automatically the actual bottleneck.</p>
+<h3 id="heading-78">10.3 Correct two reasoning mistakes</h3>
+<h4 id="heading-79">Mistake A: A large dataset loads slowly, so a faster GPU is required</h4>
+<p>A dataset can load slowly because of storage read performance, network transfer, CPU parsing, insufficient working memory or other constraints.</p>
+<p>The GPU may not even participate in the loading operation.</p>
+<h4 id="heading-80">Mistake B: Plenty of free storage means an application cannot run out of RAM</h4>
+<p>Suppose a computer has:</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th style="text-align:right">Capacity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed RAM</td>
+<td style="text-align:right">8 GiB</td>
+</tr>
+<tr>
+<td>Free storage</td>
+<td style="text-align:right">400 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The computer still has only 8 GiB of installed RAM.</p>
+<p>The 400 GB of free storage does not increase the physical RAM capacity, even if the operating system uses storage-backed virtual-memory mechanisms.</p>
+<h2 id="heading-81">11. Guided practical investigation — Read-only resource inventory</h2>
+<h3 id="heading-82">11.1 Objective, prerequisites and environment</h3>
+<p>The objective is to identify the computing resources available on your computer using existing operating-system tools.</p>
+<p>A <strong>resource inventory</strong> is a structured record of the resources available within a particular computing environment.</p>
+<p>You do not need to install software, purchase hardware, run terminal commands, perform stress testing or modify system settings for this exercise.</p>
+<h3 id="heading-83">11.2 Step 1 — Establish scope and safety</h3>
+<p>First, identify which computing environment you are inspecting.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical host</td>
+<td>The actual computer and its operating environment</td>
+</tr>
+<tr>
+<td>Virtual machine (VM)</td>
+<td>A software-defined computing environment</td>
+</tr>
+<tr>
+<td>WSL</td>
+<td>A Windows environment supporting Linux workloads</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>The exact execution boundary has not been verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>A virtual machine may report only the resources allocated or made visible to it, rather than the complete physical host's hardware.</p>
+<h4 id="heading-84">Evidence classification</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Evidence type</th>
+<th>Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Observed</td>
+<td>You personally saw the system report a value</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documented</td>
+<td>An authoritative source establishes the information</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inferred</td>
+<td>A reasoned interpretation rather than direct observation</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Supplied or simulated</td>
+<td>A provided educational example</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Unknown</td>
+<td>Information that cannot currently be verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>Never invent a value for an unavailable resource field. Avoid recording sensitive information such as serial numbers, personal usernames, IP addresses, MAC addresses, private file paths or credentials.</p>
+<h3 id="heading-85">11.3 Step 2 — Choose one platform path</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Windows</th>
+<th>macOS</th>
+<th>Ubuntu desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Settings → System → About; Task Manager → Performance → CPU</td>
+<td>System Settings → General → About; System Report</td>
+<td>Settings → About</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Task Manager → Performance → Memory</td>
+<td>Activity Monitor → Memory; About</td>
+<td>About; System Monitor</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Task Manager → Performance → GPU</td>
+<td>About; System Report</td>
+<td>About; existing hardware information</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Settings → System → Storage; File Explorer → This PC</td>
+<td>System Settings → General → Storage</td>
+<td>Files drive properties; Disks information view</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Settings → Network &amp; internet; Task Manager</td>
+<td>System Settings → Network</td>
+<td>Settings → Network or Wi-Fi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exact menu names and available information may vary by operating-system release and hardware configuration.</p>
+<h3 id="heading-86">11.4 Steps 3–7 — Inspect each resource</h3>
+<h4 id="heading-87">Step 3 — Inspect CPU</h4>
+<figure class="panel visual"><svg aria-label="Windows Task Manager · Performance schematic interface" class="diagram" role="img" viewbox="0 0 550 250" xmlns="http://www.w3.org/2000/svg"><title>Windows Task Manager · Performance schematic interface</title><defs><marker id="arrow-37" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="240" rx="8" width="540" x="5" y="5"></rect><rect class="metal" height="31" rx="7" width="540" x="5" y="5"></rect><text font-size="14" font-weight="600" text-anchor="start" x="20" y="25">Windows Task Manager · Performance</text><rect class="neutral" height="185" rx="8" width="116" x="15" y="47"></rect><rect class="blue" height="27" rx="3" width="102" x="22" y="55"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="73">CPU</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="87"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="105">Memory</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="119"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="137">Disk</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="151"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="169">Ethernet</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="183"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="201">GPU</text><text font-size="14" font-weight="600" text-anchor="start" x="146" y="68">CPU — selected view</text><rect class="neutral" height="72" rx="8" width="375" x="147" y="82"></rect><path class="wire" d="M147 100L522 100"></path><path class="wire" d="M147 118L522 118"></path><path class="wire" d="M147 136L522 136"></path><path class="wire" d="M150 143L190 137L220 140L250 120L285 126L315 101L345 129L380 121L425 140L460 117L520 132"></path><text font-size="11" font-weight="500" text-anchor="start" x="148" y="174">Model: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="174">Architecture: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="194">Cores: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="194">Logical processors: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="214">Frequency: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="214">Utilization: —</text></svg><figcaption>Schematic interface reference, not a screenshot or actual system reading.</figcaption></figure>
+<p>Record the CPU model, architecture, physical core count, logical processor count and clock frequency if displayed.</p>
+<p>Do not calculate physical core counts from logical processor counts without supporting evidence.</p>
+<h4 id="heading-88">Step 4 — Inspect GPU</h4>
+<figure class="panel visual"><svg aria-label="Windows Task Manager · Performance schematic interface" class="diagram" role="img" viewbox="0 0 550 250" xmlns="http://www.w3.org/2000/svg"><title>Windows Task Manager · Performance schematic interface</title><defs><marker id="arrow-38" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="240" rx="8" width="540" x="5" y="5"></rect><rect class="metal" height="31" rx="7" width="540" x="5" y="5"></rect><text font-size="14" font-weight="600" text-anchor="start" x="20" y="25">Windows Task Manager · Performance</text><rect class="neutral" height="185" rx="8" width="116" x="15" y="47"></rect><rect class="neutral" height="27" rx="3" width="102" x="22" y="55"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="73">CPU</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="87"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="105">Memory</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="119"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="137">Disk</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="151"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="169">Ethernet</text><rect class="blue" height="27" rx="3" width="102" x="22" y="183"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="201">GPU</text><text font-size="14" font-weight="600" text-anchor="start" x="146" y="68">GPU — selected view</text><rect class="neutral" height="72" rx="8" width="375" x="147" y="82"></rect><path class="wire" d="M147 100L522 100"></path><path class="wire" d="M147 118L522 118"></path><path class="wire" d="M147 136L522 136"></path><path class="wire" d="M150 143L190 137L220 140L250 120L285 126L315 101L345 129L380 121L425 140L460 117L520 132"></path><text font-size="11" font-weight="500" text-anchor="start" x="148" y="174">GPU model: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="174">Dedicated memory: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="194">Shared memory: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="194">Utilization: —</text></svg><figcaption>Schematic interface reference, not a screenshot or actual system reading.</figcaption></figure>
+<p>Record the GPU model, integrated or discrete classification, dedicated memory, shared memory and utilization if available.</p>
+<p>If multiple GPUs are reported, identify them separately.</p>
+<h4 id="heading-89">Step 5 — Inspect RAM</h4>
+<figure class="panel visual"><svg aria-label="Windows Task Manager · Performance schematic interface" class="diagram" role="img" viewbox="0 0 550 250" xmlns="http://www.w3.org/2000/svg"><title>Windows Task Manager · Performance schematic interface</title><defs><marker id="arrow-39" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="240" rx="8" width="540" x="5" y="5"></rect><rect class="metal" height="31" rx="7" width="540" x="5" y="5"></rect><text font-size="14" font-weight="600" text-anchor="start" x="20" y="25">Windows Task Manager · Performance</text><rect class="neutral" height="185" rx="8" width="116" x="15" y="47"></rect><rect class="neutral" height="27" rx="3" width="102" x="22" y="55"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="73">CPU</text><rect class="blue" height="27" rx="3" width="102" x="22" y="87"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="105">Memory</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="119"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="137">Disk</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="151"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="169">Ethernet</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="183"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="201">GPU</text><text font-size="14" font-weight="600" text-anchor="start" x="146" y="68">Memory — selected view</text><rect class="neutral" height="72" rx="8" width="375" x="147" y="82"></rect><path class="wire" d="M147 100L522 100"></path><path class="wire" d="M147 118L522 118"></path><path class="wire" d="M147 136L522 136"></path><path class="wire" d="M150 143L190 137L220 140L250 120L285 126L315 101L345 129L380 121L425 140L460 117L520 132"></path><text font-size="11" font-weight="500" text-anchor="start" x="148" y="174">Installed: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="174">Usable: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="194">In use: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="194">Available: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="214">Cached: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="214">Free: —</text></svg><figcaption>Schematic interface reference, not a screenshot or actual system reading.</figcaption></figure>
+<p>Record installed RAM, usable RAM, used memory and available or free memory using their original labels.</p>
+<p>Do not assume every displayed memory category can be added together.</p>
+<h4 id="heading-90">Step 6 — Inspect storage</h4>
+<figure class="panel visual"><svg aria-label="Windows File Explorer · This PC schematic interface" class="diagram" role="img" viewbox="0 0 550 250" xmlns="http://www.w3.org/2000/svg"><title>Windows File Explorer · This PC schematic interface</title><defs><marker id="arrow-40" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="240" rx="8" width="540" x="5" y="5"></rect><rect class="metal" height="31" rx="7" width="540" x="5" y="5"></rect><text font-size="14" font-weight="600" text-anchor="start" x="20" y="25">Windows File Explorer · This PC</text><rect class="neutral" height="185" rx="8" width="116" x="15" y="47"></rect><rect class="neutral" height="27" rx="3" width="102" x="22" y="55"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="73">CPU</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="87"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="105">Memory</text><rect class="blue" height="27" rx="3" width="102" x="22" y="119"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="137">Disk</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="151"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="169">Ethernet</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="183"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="201">GPU</text><text font-size="14" font-weight="600" text-anchor="start" x="146" y="68">Disk — selected view</text><rect class="blue" height="39" rx="8" width="375" x="147" y="82"></rect><text font-size="12" font-weight="500" text-anchor="start" x="158" y="105">Volume: total / free capacity</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="174">Storage type: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="174">Total: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="194">Free: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="194">Volume: —</text></svg><figcaption>Schematic interface reference, not a screenshot or actual system reading.</figcaption></figure>
+<p>Record the storage type if verified, total capacity, free space and the relevant drive or volume.</p>
+<p>Do not assume a volume report represents the entire physical storage device.</p>
+<h4 id="heading-91">Step 7 — Inspect the network adapter</h4>
+<figure class="panel visual"><svg aria-label="Windows Task Manager · Performance schematic interface" class="diagram" role="img" viewbox="0 0 550 250" xmlns="http://www.w3.org/2000/svg"><title>Windows Task Manager · Performance schematic interface</title><defs><marker id="arrow-41" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="backdrop" height="240" rx="8" width="540" x="5" y="5"></rect><rect class="metal" height="31" rx="7" width="540" x="5" y="5"></rect><text font-size="14" font-weight="600" text-anchor="start" x="20" y="25">Windows Task Manager · Performance</text><rect class="neutral" height="185" rx="8" width="116" x="15" y="47"></rect><rect class="neutral" height="27" rx="3" width="102" x="22" y="55"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="73">CPU</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="87"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="105">Memory</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="119"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="137">Disk</text><rect class="blue" height="27" rx="3" width="102" x="22" y="151"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="169">Ethernet</text><rect class="neutral" height="27" rx="3" width="102" x="22" y="183"></rect><text font-size="12" font-weight="500" text-anchor="start" x="31" y="201">GPU</text><text font-size="14" font-weight="600" text-anchor="start" x="146" y="68">Ethernet — selected view</text><rect class="neutral" height="72" rx="8" width="375" x="147" y="82"></rect><path class="wire" d="M147 100L522 100"></path><path class="wire" d="M147 118L522 118"></path><path class="wire" d="M147 136L522 136"></path><path class="wire" d="M150 143L190 137L220 140L250 120L285 126L315 101L345 129L380 121L425 140L460 117L520 132"></path><text font-size="11" font-weight="500" text-anchor="start" x="148" y="174">Adapter type: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="174">Connection status: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="194">Send rate: —</text><text font-size="11" font-weight="500" text-anchor="start" x="336" y="194">Receive rate: —</text><text font-size="11" font-weight="500" text-anchor="start" x="148" y="214">Link rate: —</text></svg><figcaption>Schematic interface reference, not a screenshot or actual system reading.</figcaption></figure>
+<p>Record the adapter type, connection status and link rate if safely available.</p>
+<p>A connected interface does not establish actual internet throughput.</p>
+<p><em>The illustrations above are schematic interface references, not actual screenshots or observations of your computer.</em></p>
+<h3 id="heading-92">11.5 Step 8 — Briefly observe ordinary activity</h3>
+<p>Open your computer's resource monitor and observe normal resource usage.</p>
+<p>For example, you can open an existing text editor and create a disposable document.</p>
+<p>Record the CPU, GPU, RAM, storage and network activity before or during the ordinary task if those measurements are available.</p>
+<p>There is no requirement that resource activity must visibly change. A small note-editing task may consume too few resources to produce a noticeable change in the displayed metrics.</p>
+<p>Do not terminate processes, fill memory or storage, or deliberately overload the machine.</p>
+<h3 id="heading-93">11.6 Step 9 — Record and verify the inventory</h3>
+<p>The following is a simplified interactive version of the original resource inventory worksheet.</p>
+<div class="panel interactive" id="inventory"><div class="eyebrow">Interactive worksheet</div><h4>Computer resource inventory</h4><p class="muted">Enter actual reported values and units. Leave unverified information unknown. Avoid sensitive identifiers. Entries stay in this page until you copy or export them.</p><fieldset data-field="CPU model / architecture"><legend>CPU model / architecture</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Physical cores / logical processors"><legend>Physical cores / logical processors</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="GPU model / type"><legend>GPU model / type</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="GPU memory label / value"><legend>GPU memory label / value</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Installed / usable RAM"><legend>Installed / usable RAM</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="RAM used / free / available"><legend>RAM used / free / available</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Storage type"><legend>Storage type</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Storage total"><legend>Storage total</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Storage free / available"><legend>Storage free / available</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Network adapter type / status"><legend>Network adapter type / status</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><fieldset data-field="Link rate (optional)"><legend>Link rate (optional)</legend><div class="formgrid"><label>Reported value and unit<input data-key="value" placeholder="Reported value and unit"/></label><label>Evidence class<select data-key="evidence"><option>O</option><option>D</option><option>I</option><option>S</option><option selected="">U</option></select></label><label>Scope<input data-key="scope" placeholder="Scope"/></label><label>Tool/source and date<input data-key="source" placeholder="Tool/source and date"/></label></div><label>Interpretation or limitation<input data-key="limit" placeholder="Interpretation or limitation"/></label></fieldset><div class="actions"><button id="copyInventory">Copy inventory</button><button class="secondary" id="reviewInventory">Review my inventory</button><button class="secondary" id="downloadInventory">Export text</button></div><p class="muted" id="inventoryStatus" role="status"></p><div aria-live="polite" class="review" hidden="" id="reviewResult"></div><textarea aria-label="Copy inventory text manually" hidden="" id="copyFallback" readonly=""></textarea></div>
+<h4 id="heading-95">Resource snapshot worksheet</h4>
+<div class="table-wrap"><table class="worksheet"><thead><tr><th>Snapshot time</th><th>Resource / metric</th><th>Value and unit</th><th>Scope / source</th><th>Evidence</th><th>Limitation</th></tr></thead><tbody><tr><td><input aria-label="CPU utilization Time" placeholder="—"/></td><td>CPU utilization</td><td><input aria-label="CPU utilization Value" placeholder="—"/></td><td><input aria-label="CPU utilization Scope" placeholder="—"/></td><td><select aria-label="CPU utilization evidence"><option>—</option><option>O</option><option>D</option><option>I</option><option>S</option><option>U</option></select></td><td><input aria-label="CPU utilization Limitation" placeholder="—"/></td></tr><tr><td><input aria-label="RAM usage Time" placeholder="—"/></td><td>RAM usage</td><td><input aria-label="RAM usage Value" placeholder="—"/></td><td><input aria-label="RAM usage Scope" placeholder="—"/></td><td><select aria-label="RAM usage evidence"><option>—</option><option>O</option><option>D</option><option>I</option><option>S</option><option>U</option></select></td><td><input aria-label="RAM usage Limitation" placeholder="—"/></td></tr><tr><td><input aria-label="GPU utilization Time" placeholder="—"/></td><td>GPU utilization</td><td><input aria-label="GPU utilization Value" placeholder="—"/></td><td><input aria-label="GPU utilization Scope" placeholder="—"/></td><td><select aria-label="GPU utilization evidence"><option>—</option><option>O</option><option>D</option><option>I</option><option>S</option><option>U</option></select></td><td><input aria-label="GPU utilization Limitation" placeholder="—"/></td></tr><tr><td><input aria-label="Storage activity Time" placeholder="—"/></td><td>Storage activity</td><td><input aria-label="Storage activity Value" placeholder="—"/></td><td><input aria-label="Storage activity Scope" placeholder="—"/></td><td><select aria-label="Storage activity evidence"><option>—</option><option>O</option><option>D</option><option>I</option><option>S</option><option>U</option></select></td><td><input aria-label="Storage activity Limitation" placeholder="—"/></td></tr><tr><td><input aria-label="Network activity Time" placeholder="—"/></td><td>Network activity</td><td><input aria-label="Network activity Value" placeholder="—"/></td><td><input aria-label="Network activity Scope" placeholder="—"/></td><td><select aria-label="Network activity evidence"><option>—</option><option>O</option><option>D</option><option>I</option><option>S</option><option>U</option></select></td><td><input aria-label="Network activity Limitation" placeholder="—"/></td></tr></tbody></table></div>
+<p>The values must come from your actual observations. No fixed CPU utilization, memory usage or network activity is expected.</p>
+<h3 id="heading-96">11.7 Troubleshooting and safe alternatives</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Appropriate action</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU panel is missing</td>
+<td>Check another authorized view or record unknown</td>
+<td>Installing drivers unnecessarily</td>
+</tr>
+<tr>
+<td>RAM values differ</td>
+<td>Compare the labels, units, scope and observation time</td>
+<td>Arbitrarily changing values</td>
+</tr>
+<tr>
+<td>Storage type is unclear</td>
+<td>Consult exact-model documentation or record unknown</td>
+<td>Opening the machine</td>
+</tr>
+<tr>
+<td>Virtual adapter is displayed</td>
+<td>Record it as virtual or uncertain</td>
+<td>Assuming it is physical</td>
+</tr>
+<tr>
+<td>Resource monitor is inaccessible</td>
+<td>Document the limitation</td>
+<td>Elevating privileges</td>
+</tr>
+<tr>
+<td>Sensitive information is displayed</td>
+<td>Record only necessary sanitized fields</td>
+<td>Sharing the complete system report</td>
+</tr>
+<tr>
+<td>Usage changes frequently</td>
+<td>Record separate times and exact metric labels</td>
+<td>Calling the observations a benchmark</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="heading-97">12. Independent practice and competency transfer</h2>
+<h3 id="heading-98">12.1 Four fresh workload interpretations</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A text-processing application categorizes thousands of local records without established accelerator support.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>A supported GPU application performs the same operation on many image pixels.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>A user opens several large documents while saving a large export to a nearly full storage volume.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>A client downloads a large file from a remote service.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-99">Simplified answer explanation</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Primary relevant resource</th>
+<th>Other possible constraints</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>CPU</td>
+<td>RAM and storage</td>
+<td>Processing time, memory requirements and storage behavior</td>
+</tr>
+<tr>
+<td>B</td>
+<td>GPU</td>
+<td>GPU memory and data transfer</td>
+<td>Software support, GPU activity and memory availability</td>
+</tr>
+<tr>
+<td>C</td>
+<td>RAM and storage</td>
+<td>CPU and buffering</td>
+<td>Memory usage and free storage on the relevant volume</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Network</td>
+<td>Local or remote storage and remote processing</td>
+<td>Actual transfer throughput and endpoint behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these scenarios establishes a measured bottleneck. They identify resources that are relevant to the workload.</p>
+<h3 id="heading-100">12.2 Interpret supplied inventory without inventing facts</h3>
+<p>Consider the original supplied virtual-machine inventory.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Supplied specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Virtual guest</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>4 logical processors</td>
+</tr>
+<tr>
+<td>Physical CPU cores</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Not reported</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>8 GiB guest-visible memory</td>
+</tr>
+<tr>
+<td>RAM used</td>
+<td>3 GiB</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>100 GB guest volume</td>
+</tr>
+<tr>
+<td>Free storage</td>
+<td>35 GB</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Connected virtual network interface</td>
+</tr>
+<tr>
+<td>Link rate</td>
+<td>Not reported</td>
+</tr>
+</tbody>
+</table></div>
+<div class="panel"><p class="muted">Supplied virtual-machine resource view</p><div class="stats four"><div>Logical processors<strong>4</strong></div><div>Guest-visible RAM<strong>8 GiB</strong></div><div>Memory used<strong>3 GiB</strong></div><div>Free storage<strong>35 GB</strong></div></div><figure class="panel"><h4>Guest storage capacity</h4><div class="stack"><div style="flex:65;background:#697787" title="65 GB remainder"><span>65 GB remainder</span></div><div style="flex:35;background:#287c69" title="35 GB free"><span>35 GB free</span></div></div><div class="legend"><span><i style="background:#697787"></i>65 GB remainder</span><span><i style="background:#287c69"></i>35 GB free</span></div><figcaption>Physical host specifications and GPU status remain unknown.</figcaption></figure></div>
+<h4 id="heading-102">What can and cannot be concluded</h4>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Verdict</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The guest reports four logical processors</td>
+<td>Correct</td>
+<td>Explicitly supplied</td>
+</tr>
+<tr>
+<td>The physical host contains four CPU cores</td>
+<td>Unknown</td>
+<td>Physical core count is not provided</td>
+</tr>
+<tr>
+<td>The guest has 8 GiB visible memory</td>
+<td>Correct</td>
+<td>Explicitly supplied</td>
+</tr>
+<tr>
+<td>The host contains exactly 8 GiB RAM</td>
+<td>Unknown</td>
+<td>Host capacity may differ</td>
+</tr>
+<tr>
+<td>The GPU is absent</td>
+<td>Unknown</td>
+<td>It is not reported</td>
+</tr>
+<tr>
+<td>The guest has 35 GB free storage</td>
+<td>Correct</td>
+<td>Explicitly supplied</td>
+</tr>
+<tr>
+<td>The guest has 35 GB additional RAM</td>
+<td>Incorrect</td>
+<td>Storage is not RAM</td>
+</tr>
+<tr>
+<td>The guest can definitely access the internet</td>
+<td>Unknown</td>
+<td>Interface connection does not prove end-to-end reachability</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-103">12.3 Independently repeat the inventory</h3>
+<p>Repeat the resource investigation independently using a fresh observation session.</p>
+<p>Record the CPU, GPU, RAM, storage and network adapter, including their actual values, original units, evidence sources and any limitations.</p>
+<p>The purpose is to understand the resources yourself rather than copy a previously supplied inventory.</p>
+<h2 id="heading-104">13. Engineering applications, trade-offs and misconceptions</h2>
+<h3 id="heading-105">13.1 Cross-discipline relevance</h3>
+<p>The five-resource mental model forms a foundation for several engineering disciplines.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Why these concepts matter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Understand how programs execute and use memory and storage</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Understand data retrieval, transformation, memory consumption and output storage</td>
+</tr>
+<tr>
+<td>DevOps/SRE</td>
+<td>Monitor infrastructure resources and investigate operational problems</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Understand request execution, resource sharing and persistence</td>
+</tr>
+<tr>
+<td>Machine Learning Engineering</td>
+<td>Understand data preparation, model computation, memory requirements and checkpoints</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Understand accelerators, GPU memory, communication and infrastructure limitations</td>
+</tr>
+<tr>
+<td>Full-Stack AI Engineering</td>
+<td>Distinguish local application resources from remote AI service resources</td>
+</tr>
+<tr>
+<td>Cloud AI Services</td>
+<td>Understand allocated virtual resources versus physical host resources</td>
+</tr>
+<tr>
+<td>Solution Architecture</td>
+<td>Match computing resources to workload requirements</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-106">13.2 Trade-offs: More is not automatically better</h3>
+<p>A common engineering mistake is assuming that purchasing more powerful hardware automatically improves every workload.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource improvement</th>
+<th>Potential benefit</th>
+<th>Limitation or trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faster CPU</td>
+<td>Faster supported general-purpose computations</td>
+<td>May not help a network-bound workload</td>
+</tr>
+<tr>
+<td>More powerful GPU</td>
+<td>Greater supported parallel computation</td>
+<td>Requires compatible software and suitable operations</td>
+</tr>
+<tr>
+<td>More RAM</td>
+<td>More working-memory capacity</td>
+<td>May not help when existing memory is sufficient</td>
+</tr>
+<tr>
+<td>Larger storage</td>
+<td>Retains more information</td>
+<td>Does not guarantee faster reading or writing</td>
+</tr>
+<tr>
+<td>Higher network bandwidth</td>
+<td>Greater potential transfer capacity</td>
+<td>Remote services and other links may remain limiting</td>
+</tr>
+<tr>
+<td>Greater hardware integration</td>
+<td>May reduce certain communication costs</td>
+<td>Can introduce shared-resource constraints</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-107">Example: Hosted AI document-processing application</h4>
+<p>Suppose an application performs the following operations:</p>
+<figure class="panel visual"><svg aria-label="Conceptual flow" class="diagram" role="img" viewbox="0 0 550 398" xmlns="http://www.w3.org/2000/svg"><title>Conceptual flow</title><defs><marker id="arrow-42" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#778696"></path></marker></defs><rect class="neutral" height="58" rx="8" width="390" x="80" y="8"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="34.0">Read document</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="54.0">Storage</text><path class="wire" d="M275 66L275 85" marker-end="url(#arrow-42)"></path><rect class="blue" height="58" rx="8" width="390" x="80" y="86"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="112.0">Prepare and transform text</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="132.0">CPU + RAM</text><path class="wire" d="M275 144L275 163" marker-end="url(#arrow-42)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="164"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="190.0">Send AI request</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="210.0">Network adapter</text><path class="wire" d="M275 222L275 241" marker-end="url(#arrow-42)"></path><rect class="green" height="58" rx="8" width="390" x="80" y="242"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="268.0">Execute model inference</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="288.0">Remote compute resources</text><path class="wire" d="M275 300L275 319" marker-end="url(#arrow-42)"></path><rect class="neutral" height="58" rx="8" width="390" x="80" y="320"></rect><text font-size="15" font-weight="600" text-anchor="middle" x="275.0" y="346.0">Display or save result</text><text font-size="12" font-weight="400" text-anchor="middle" x="275.0" y="366.0">Local CPU / display / storage</text></svg></figure>
+<p>In this architecture, a powerful local GPU is not automatically necessary because model inference occurs remotely.</p>
+<p>If the model executes locally instead, the local compute and memory requirements may be substantially different.</p>
+<p>An engineer must identify the actual workload, its execution location, compatibility requirements and measured limitations before deciding which resources need improvement.</p>
+<h3 id="heading-108">13.3 Misconception correction</h3>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Incorrect understanding</th>
+<th>Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU means the entire computer</td>
+<td>CPU is one processing resource within the system</td>
+</tr>
+<tr>
+<td>GPU is only used for gaming</td>
+<td>GPUs also support suitable non-graphics parallel computation</td>
+</tr>
+<tr>
+<td>GPU is always faster than CPU</td>
+<td>Performance depends on the workload and software</td>
+</tr>
+<tr>
+<td>Logical processors equal physical cores</td>
+<td>Multiple logical contexts may share physical cores</td>
+</tr>
+<tr>
+<td>Higher GHz always means faster CPU</td>
+<td>Clock frequency alone cannot establish performance</td>
+</tr>
+<tr>
+<td>Shared GPU memory increases installed RAM</td>
+<td>Shared GPU memory uses existing system RAM</td>
+</tr>
+<tr>
+<td>Free storage equals available RAM</td>
+<td>Storage and RAM serve different purposes</td>
+</tr>
+<tr>
+<td>Larger storage means faster storage</td>
+<td>Capacity and throughput are separate properties</td>
+</tr>
+<tr>
+<td>Network link rate equals internet speed</td>
+<td>Actual performance depends on the complete communication path</td>
+</tr>
+<tr>
+<td>High resource usage means something is faulty</td>
+<td>High usage may be normal for the workload</td>
+</tr>
+<tr>
+<td>A single snapshot is a benchmark</td>
+<td>Benchmarking requires a defined workload and repeatable measurement</td>
+</tr>
+<tr>
+<td>A missing specification means hardware is absent</td>
+<td>Missing information establishes uncertainty, not absence</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="heading-109">14. Knowledge assessment and answer guidance</h2>
+<p>The following 15 questions preserve the original lesson's assessment objectives, with simplified answer explanations.</p>
+<p>Try answering each question before revealing the answer.</p>
+<div class="panel interactive" id="quiz"><div class="comparelabel"><strong>Knowledge assessment</strong><span aria-live="polite" id="quizCount">0/15 revealed</span></div><progress id="quizProgress" max="15" value="0"></progress><details><summary>1. What is the primary role of the CPU?</summary><div class="answer"><span class="eyebrow">Answer</span><p>The CPU executes general-purpose instructions, performs operations and coordinates many computing tasks. It is one component of the computer, not the entire system.</p></div></details><details><summary>2. Why can a GPU help repeated image operations but not every program?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Repeated independent operations may benefit from parallel computation. Other tasks may lack parallelism, compatible software or sufficient work to justify GPU coordination and data-access overhead.</p></div></details><details><summary>3. What is the difference between a physical core and a logical processor?</summary><div class="answer"><span class="eyebrow">Answer</span><p>A physical core is an actual hardware processing core. A logical processor is an execution context visible to the operating system, which may share a physical core or be virtualized.</p></div></details><details><summary>4. Why does a higher CPU clock frequency not guarantee better performance?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Performance also depends on useful work per cycle, processor architecture, memory access, software behavior, power and thermal constraints.</p></div></details><details><summary>5. A computer has 16 GiB RAM and 8 GiB maximum shared GPU memory. Does it have 24 GiB installed RAM?</summary><div class="answer"><span class="eyebrow">Answer</span><p>No. Shared GPU memory can use the existing system memory. Installed physical RAM remains 16 GiB.</p></div></details><details><summary>6. Explain RAM versus storage using document editing.</summary><div class="answer"><span class="eyebrow">Answer</span><p>RAM supports the document’s active working state. Storage retains the saved document so that it can be retrieved later.</p></div></details><details><summary>7. Why might usable RAM be lower than installed RAM?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Some memory may be reserved for hardware or system purposes. A virtual environment may also expose only a limited resource allocation.</p></div></details><details><summary>8. Why should available memory not always be calculated as total minus used?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Operating systems may use different accounting rules involving caches, reclaimable memory, overlapping categories and rounding.</p></div></details><details><summary>9. What does a large storage drive establish?</summary><div class="answer"><span class="eyebrow">Answer</span><p>It establishes a stated capacity when its scope is known. It does not establish free space, actual read/write performance or reliability.</p></div></details><details><summary>10. Why is a volume’s free space different from the entire physical drive’s free space?</summary><div class="answer"><span class="eyebrow">Answer</span><p>A volume may represent only part of a physical drive, span resources or belong to a virtual environment.</p></div></details><details><summary>11. Does a connected network adapter guarantee access to internet services?</summary><div class="answer"><span class="eyebrow">Answer</span><p>No. Other network links, software, permissions and the remote service must also function correctly.</p></div></details><details><summary>12. Convert 80 Mb/s into MB/s. Does this prove actual download speed?</summary><div class="answer"><span class="eyebrow">Answer</span><p>80 ÷ 8 = 10 MB/s nominal. Actual download throughput requires measurement.</p></div></details><details><summary>13. Why is a resource-monitor snapshot not a benchmark?</summary><div class="answer"><span class="eyebrow">Answer</span><p>A snapshot describes activity around a particular time. A benchmark measures a specified workload using defined and repeatable conditions.</p></div></details><details><summary>14. Which resources can affect loading a large dataset?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Storage, RAM, CPU and network resources may all matter depending on the input source and processing behavior. Relevant workload evidence is needed to identify the limiting resource.</p></div></details><details><summary>15. What should you do when an inventory tool requests administrator privileges or displays sensitive information?</summary><div class="answer"><span class="eyebrow">Answer</span><p>Cancel elevation, use an authorized read-only alternative or mark the field unknown. Retain only necessary sanitized information.</p></div></details><button class="secondary" id="quizAll">Reveal all answers</button></div>
+<h2 id="heading-110">Final conceptual understanding</h2>
+<p>The most important concept of this entire lesson is understanding the distinct responsibilities of the five computing resources.</p>
+<div aria-label="Scrollable reference table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Remember it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU</strong></td>
+<td>General-purpose instruction execution</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Suitable graphics and parallel computation</td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>Temporary working information</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>Persistent information retention</td>
+</tr>
+<tr>
+<td><strong>Network adapter</strong></td>
+<td>Communication with other systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>A computing workload may depend on all five resources, but each resource contributes differently. Understanding these relationships is fundamental to designing, operating and troubleshooting software, data pipelines, machine learning workloads and AI infrastructure.</p>
+<p><strong>Source and scope:</strong> This explanation is based on <code>06-cpu-gpu-ram-storage-and-network-adapters-overview.md</code>, Sections 1–14. Additional illustrative diagrams and simplified examples have been included for understanding. Section 15, mastery verification, learning notes, remediation records and next learning action have been intentionally excluded as requested. No source files were modified. In this offline edition, hardware photographs are replaced with embedded vector illustrations and screenshots with labeled schematic interface references. The inventory review runs locally and does not send a chat message or transmit data.</p>
+<footer>Self-contained offline learning note · All illustrations are embedded. No external libraries, fonts, network requests or account access required.</footer></main></div><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rate=$('rate');function calc(){const n=Number(rate.value),b=n/8; $('rateLabel').textContent=n+' Mb/s';$('byteRate').textContent=b+' MB/s';$('rateFormula').textContent=n+' ÷ 8 = '+b+' MB/s';}rate.addEventListener('input',calc);calc();
+$('revealGuided').addEventListener('click',()=>{const h=$('workedAnswers');h.hidden=!h.hidden;$('revealGuided').textContent=h.hidden?'Reveal worked answers':'Hide worked answers';$('revealGuided').setAttribute('aria-expanded',String(!h.hidden));});
+$('resetGuided').addEventListener('click',()=>{document.querySelectorAll('#guided select').forEach(s=>s.selectedIndex=0);$('workedAnswers').hidden=true;$('revealGuided').textContent='Reveal worked answers';$('revealGuided').setAttribute('aria-expanded','false');});
+const quiz=[...document.querySelectorAll('#quiz details')];function updateQuiz(){let n=quiz.filter(d=>d.open).length;$('quizCount').textContent=n+'/15 revealed';$('quizProgress').value=n;$('quizAll').textContent=n===15?'Hide all answers':'Reveal all answers';}quiz.forEach(d=>d.addEventListener('toggle',updateQuiz));$('quizAll').addEventListener('click',()=>{const open=!quiz.every(d=>d.open);quiz.forEach(d=>d.open=open);updateQuiz();});
+function rows(){return [...document.querySelectorAll('#inventory fieldset')].map(f=>{const r={field:f.dataset.field};f.querySelectorAll('[data-key]').forEach(x=>r[x.dataset.key]=x.value.trim());return r;});}
+function inventoryText(){return rows().map(r=>`${r.field}: ${r.value||'Unknown'} | Evidence: ${r.evidence} | Scope: ${r.scope||'Unknown'} | Source/date: ${r.source||'Unrecorded'} | Limitation: ${r.limit||'Unrecorded'}`).join('\n');}
+$('copyInventory').addEventListener('click',async()=>{const data=inventoryText();try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(data);$('inventoryStatus').textContent='Inventory copied.';$('copyFallback').hidden=true;}catch(err){const el=$('copyFallback');el.hidden=false;el.value=data;el.focus();el.select();try{if(document.execCommand('copy')){$('inventoryStatus').textContent='Inventory copied.';el.hidden=true;return;}}catch(_){}$('inventoryStatus').textContent='Clipboard access unavailable. Select and copy the text below manually.';}});
+$('downloadInventory').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([inventoryText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='lesson-06-resource-inventory.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('inventoryStatus').textContent='Inventory text export requested.';});
+$('reviewInventory').addEventListener('click',()=>{const rr=rows(),el=$('reviewResult');el.replaceChildren();el.hidden=false;const title=document.createElement('h4');title.textContent='Offline inventory review';el.append(title);const p=document.createElement('p');p.textContent=`${rr.filter(r=>r.value&&r.evidence!=='U').length} of ${rr.length} fields have a value and a non-unknown evidence label. This checks documentation completeness only, not the truth of a specification or hardware compatibility.`;el.append(p);const ul=document.createElement('ul');rr.forEach(r=>{const gaps=[];if(!r.value||r.evidence==='U')gaps.push('unknown or unverified value');if(!r.scope)gaps.push('scope missing');if(!r.source)gaps.push('source/date missing');if(!r.limit)gaps.push('limitation missing');if(r.value&&r.evidence==='U')gaps.push('value supplied but evidence still unknown');if(gaps.length){const li=document.createElement('li');li.textContent=r.field+': '+gaps.join('; ')+'.';ul.append(li);}});if(ul.children.length)el.append(ul);else{const p=document.createElement('p');p.textContent='All worksheet entries contain a value, evidence label, scope, source/date and limitation. Verify them against the actual source before drawing conclusions.';el.append(p);}const note=document.createElement('p');note.textContent='Remember: logical processors are not necessarily physical cores; shared GPU memory is not additional installed RAM; volume capacity is not physical drive capacity; link rate is not measured throughput. This local review cannot verify your system or provide AI-generated analysis.';el.append(note);$('inventoryStatus').textContent='Local review completed. No information was sent externally.';});
+const theme=$('themeToggle');theme.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';theme.textContent=dark?'Light mode':'Dark mode';theme.setAttribute('aria-pressed',String(dark));});$('print').addEventListener('click',()=>window.print());$('mobileNav').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('mobileNav').setAttribute('aria-expanded',String(open));});document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('sidebar').classList.remove('open');$('mobileNav').setAttribute('aria-expanded','false');}));
+function scrollProgress(){const max=document.documentElement.scrollHeight-innerHeight;$('readingProgress').style.width=(max>0?Math.min(100,100*scrollY/max):100)+'%';}window.addEventListener('scroll',scrollProgress,{passive:true});window.addEventListener('resize',scrollProgress);scrollProgress();
+</script></body></html>

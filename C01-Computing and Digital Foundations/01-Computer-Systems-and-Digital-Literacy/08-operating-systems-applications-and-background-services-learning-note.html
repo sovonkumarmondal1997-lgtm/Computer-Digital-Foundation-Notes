@@ -1,0 +1,1676 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Self-contained interactive beginner learning note: operating systems, applications and background services."><title>08 — Operating Systems, Applications and Background Services</title><style>
+:root{color-scheme:light;--bg:#fff;--text:#21262b;--muted:#64717e;--line:#e0e5ea;--soft:#f7f8fa;--panel:#fff;--accent:#166c55;--blue:#e9f1fa;--green:#e7f4ed;--neutral:#f2f4f6;--metal:#dce3e9;--dark:#293e4d;--board:#407d63;--gold:#c59f52;--shadow:0 2px 10px #26374608;--nav:#fafbfc}
+html[data-theme="dark"]{color-scheme:dark;--bg:#212121;--text:#ececec;--muted:#b4bfc8;--line:#464b50;--soft:#2b2d30;--panel:#26282a;--accent:#93d8bb;--blue:#263d55;--green:#274638;--neutral:#32383f;--metal:#485563;--dark:#26313b;--board:#386c57;--gold:#a8884e;--shadow:none;--nav:#242627}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:20;height:62px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;gap:14px}header .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14px}header .mark{width:29px;height:29px;border:1px solid var(--line);background:var(--soft);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--accent)}header .actions{margin:0;flex-wrap:nowrap}header button{font-size:13px;padding:6px 12px}#readingProgress{position:fixed;top:61px;left:0;height:2px;background:var(--accent);width:0;z-index:25}.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;padding:32px 34px 70px}aside{min-width:0}nav{position:sticky;top:86px;max-height:calc(100vh - 110px);overflow:auto;padding:4px 12px 20px 0;border-right:1px solid var(--line)}nav a{display:block;font-size:13px;line-height:1.5;color:var(--muted);text-decoration:none;border-radius:8px;padding:8px 10px;margin:2px 0}nav a:hover,nav a.active{color:var(--text);background:var(--soft)}nav .eyebrow{padding:8px 10px}main{min-width:0;width:100%;max-width:900px;margin:0 auto}h1{font-size:clamp(28px,4vw,40px);line-height:1.22;font-weight:700;letter-spacing:-.035em;margin:5px 0 26px}h2{font-size:25px;letter-spacing:-.025em;line-height:1.35;margin:55px 0 20px;border-top:1px solid var(--line);padding-top:25px}h3{font-size:20px;line-height:1.4;letter-spacing:-.018em;margin:32px 0 14px}h4{font-size:16px;line-height:1.45;margin:25px 0 12px}p{margin:12px 0 17px}ul,ol{padding-left:24px;margin:12px 0 20px}li{padding:2px 0}a{color:var(--accent)}code{background:var(--soft);padding:2px 5px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere}strong{font-weight:650}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:700}.muted,figcaption,small{color:var(--muted);font-size:13px;line-height:1.55}.panel{margin:20px 0 25px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow);min-width:0}.panel h4:first-child{margin:0 0 14px}.visual svg{max-height:450px;margin:auto;display:block;width:100%;max-width:650px}.diagram text{fill:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.diagram .wire{stroke:#778696;stroke-width:1.6;fill:none}.diagram .neutral{fill:var(--neutral);stroke:#99a6b3}.diagram .blue{fill:var(--blue);stroke:#7997b6}.diagram .green{fill:var(--green);stroke:#72a48f}.diagram .backdrop{fill:var(--soft);stroke:var(--line)}.diagram .metal{fill:var(--metal);stroke:#8797a5}.diagram .dark{fill:var(--dark);stroke:#718391}.diagram .board{fill:var(--board);stroke:#28604e}.diagram .gold{fill:var(--gold);stroke:#aa843c}.diagram{display:block;width:100%;height:auto}.tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;margin:20px 0}.tiles .panel{margin:0}.tile svg{max-height:160px;margin-bottom:12px}.tile strong{display:block}.tile figcaption{margin-top:4px}.resource-list>div{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.resource-list>div:last-child{border:0}.resource-list p{margin:3px 0}.resource-list>div:first-child{padding-top:0}.resource-list>div:last-child{padding-bottom:0}figcaption{margin-top:12px}.stack{display:flex;height:46px;overflow:hidden;border-radius:7px;margin:13px 0}.stack>div{display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;color:#fff;overflow:hidden;padding:3px;font-size:12px;line-height:1.15;font-weight:650}.legend{display:flex;gap:10px 16px;flex-wrap:wrap;margin:10px 0;font-size:13px}.legend span{display:flex;align-items:center;gap:7px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;flex-shrink:0}.track{background:var(--soft);border:1px solid var(--line);height:13px;border-radius:6px;overflow:hidden}.track div{height:100%;border-radius:5px}.comparelabel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin:12px 0 6px}.equation{padding:14px 20px;margin:18px 0;border-radius:10px;background:var(--soft);text-align:center;font:600 17px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.table-wrap{overflow:auto;margin:18px 0 26px;max-width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:3px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;text-align:left}th,td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:650;background:var(--soft)}tr:last-child td{border:0}td:first-child{font-weight:500}td,th{overflow-wrap:break-word}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.stats>div{background:var(--soft);padding:14px;border-radius:9px;font-size:13px;color:var(--muted)}.stats strong{display:block;color:var(--text);font-size:25px;line-height:1.5}.four{grid-template-columns:repeat(2,1fr)}button,input,select,textarea{font:inherit;color:inherit}button{background:var(--text);color:var(--bg);border:1px solid var(--text);padding:9px 16px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1.4;font-weight:550}button.secondary{background:var(--panel);color:var(--text);border-color:var(--line)}button:hover{filter:brightness(.93)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #6f9fc9;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}input:not([type=range]),select,textarea{width:100%;min-width:0;display:block;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:14px}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:15px 0 2px}label{display:block;font-size:13px;color:var(--muted);font-weight:500}label input,label select{margin:4px 0 8px;color:var(--text)}label output{float:right;color:var(--text);font-size:16px;font-weight:600}.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.big{font-size:32px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid var(--line);margin:20px 0}fieldset{border:0;border-bottom:1px solid var(--line);margin:0 0 14px;padding:0 0 14px;min-width:0}legend{font-size:15px;font-weight:650;padding:0;margin-bottom:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.review{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.review p{margin:6px 0}.worksheet input,.worksheet select{min-width:100px;font-size:12px;padding:6px}.worksheet{min-width:760px}textarea{min-height:180px;resize:vertical}.answer{margin:8px 0 16px;padding:12px 16px;border-radius:10px;background:var(--soft)}.answer p{margin:5px 0}.answer .eyebrow{display:block}details{border-bottom:1px solid var(--line)}details summary{cursor:pointer;padding:14px 0;font-weight:550;line-height:1.5}details summary:hover{color:var(--accent)}progress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:10px 0 12px}#quizAll{margin-top:18px;width:100%}#workedAnswers{margin-top:18px;border-top:1px solid var(--line);padding-top:7px}footer{border-top:1px solid var(--line);margin-top:35px;padding:22px 0;color:var(--muted);font-size:13px}[hidden]{display:none!important}#mobileNav{display:none}.source-note{font-size:13px;color:var(--muted);padding:12px 0}.skip{position:absolute;top:-100px;left:10px}.skip:focus{top:10px;z-index:100;background:var(--bg);padding:10px}.noscript{padding:12px;background:var(--soft);border:1px solid var(--line)}
+@media(max-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr);gap:25px;padding:25px 22px}.tiles{gap:10px}.panel{padding:16px}}@media(max-width:760px){header{padding:0 13px}.layout{display:block;padding:22px 16px 50px}aside{display:none}aside.open{display:block;position:sticky;top:62px;z-index:19;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:10px;box-shadow:var(--shadow)}aside.open nav{position:static;max-height:55vh;border:0}#mobileNav{display:inline-block}header .brand{font-size:12px}header .mark{display:none}header button{padding:6px 8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-list>div{grid-template-columns:86px 1fr;gap:12px}h2{font-size:22px}h3{font-size:18px}table{font-size:13px}th,td{padding:9px 8px}.table-wrap table{min-width:420px}.table-wrap table:has(th:nth-child(4)){min-width:610px}.stack>div{font-size:10px}.formgrid{gap:7px 10px}.panel{padding:14px}.visual svg{max-height:360px}}@media(max-width:400px){header .brand span:last-child{display:none}.formgrid{grid-template-columns:1fr}.resource-list>div{grid-template-columns:72px 1fr}.tiles{grid-template-columns:1fr 1fr}.tile{padding:9px}}@media print{header,aside,#readingProgress,.actions,button,input[type=range],.skip{display:none!important}.layout{display:block;padding:0}main{max-width:none}body{font-size:11pt;background:white;color:black}.panel{box-shadow:none;break-inside:avoid}h2{break-before:page}h2,h3,h4{break-after:avoid}.table-wrap{overflow:visible}table{font-size:9pt}.visual svg{max-height:330px}.answer{background:#f5f5f5}details:not([open])>.answer{display:block!important}#workedAnswers[hidden]{display:block!important}.worksheet{min-width:0}nav{display:none}}
+
+textarea{min-height:66px}#workingText{min-height:115px}.checkrow{display:flex;align-items:flex-start;gap:12px;margin:12px 0;font-size:14px;color:var(--text);cursor:pointer}.checkrow input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--accent);margin:4px 0!important}.formfield{margin:14px 0}.formfield label{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}button:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:var(--muted);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.status.good{color:var(--accent);font-weight:600}.status.warn{color:#a05b17;font-weight:600}html[data-theme=dark] .status.warn{color:#f1ba82}.simstate{border:1px solid var(--line);padding:14px;border-radius:10px;background:var(--soft);margin:13px 0}.simstate pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;margin:6px 0}.panel .bar-title{font-weight:650;margin-bottom:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair>div{min-width:0}.panel .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel .headrow h4{margin:0}.diagram text{font-size:12px}.diagram .small{font-size:10px}.diagram .bold{font-weight:650}.diagram .amber{fill:#fbefd7;stroke:#c28c46}html[data-theme=dark] .diagram .amber{fill:#51402b;stroke:#c28c46}.diagram .screen{fill:#dce5f0;stroke:#8797a5}.diagram .screenline{stroke:#8e9aa9;fill:none;stroke-width:1}.diagram .white{fill:#fff}.diagram .darktext{fill:#263646}.diagram .accenttext{fill:var(--accent)}.diagram .whiteText{fill:#fff}.diagram .ruler{stroke:var(--text);stroke-dasharray:4 3}.diagram .barfg{fill:#2563eb}.diagram .barbg{fill:#0d9488}.diagram .outline{fill:none;stroke:var(--line)}.diagram .panelFill{fill:var(--panel);stroke:var(--line)}.diagram .wire{stroke-width:1.3}.diagram .windowTitle{fill:#263646;font-weight:650;font-size:10px}.screenshot-grid .tile svg{max-height:220px}.screenshot-grid .tile figcaption{font-size:12px}.panel table{font-size:13px}.quiz summary{list-style-position:outside;margin-left:18px}.quiz summary::marker{color:var(--muted)}.quiz details:last-of-type{border-bottom:0}.sim-grid button{width:100%}.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.copy-status{min-height:1.3em}.panel h4{font-size:16px}#toc a.sub{padding:4px 10px 4px 20px;font-size:12px}#toc a.top{font-weight:600;margin-top:5px}#quizAll{width:auto}.wide-diagram svg{max-height:none!important}#evidenceForm label{display:block}#classification .answer{margin:8px 0 0}.legend-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:13px}.legend-row span{display:flex;align-items:center;gap:8px}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px}.panel .status{margin:10px 0 0}#savedValue{min-height:32px}.card-label{font-weight:650;font-size:14px}.plain{white-space:pre-wrap;overflow-wrap:anywhere}.panel p:last-child{margin-bottom:0}@media(max-width:480px){.pair{grid-template-columns:1fr}.tiles.screenshot-grid{grid-template-columns:1fr}.sim-grid button{font-size:12px;padding:8px}.panel .headrow{flex-wrap:wrap}.stats strong{font-size:23px}.stack>div{font-size:9px}}@media print{.quiz details:not([open])>.answer{display:block!important}.panel{break-inside:auto}}
+@media(max-width:760px){.table-wrap table:not(:has(th:nth-child(3))){min-width:0;table-layout:fixed}.table-wrap table:not(:has(th:nth-child(3))) th:first-child{width:40%}.table-wrap table:not(:has(th:nth-child(3))) td,.table-wrap table:not(:has(th:nth-child(3))) th{overflow-wrap:anywhere}header .brand span:last-child{display:inline;font-size:11px}header .brand{min-width:0}header .actions{flex-shrink:0}}@media(max-width:400px){header .brand span:last-child{max-width:150px;line-height:1.25}}</style></head><body><a class="skip" href="#content">Skip to lesson</a><header><div class="brand"><span class="mark">08</span><span>Computer Fundamentals · Learning note</span></div><div class="actions"><button id="mobileNav" class="secondary" aria-controls="sidebar" aria-expanded="false">Contents</button><button id="themeToggle" class="secondary" aria-pressed="false">Dark mode</button></div></header><div id="readingProgress" aria-hidden="true"></div><div class="layout"><aside id="sidebar"><nav id="toc" aria-label="Lesson table of contents"><div class="eyebrow">Contents · Lesson 08</div><a class="top" href="#heading-0">1. Introduction, prerequisites and learning objectives</a><a class="sub" href="#heading-1">1.1 Entry readiness</a><a class="sub" href="#heading-4">1.2 Learning objectives</a><a class="sub" href="#heading-5">1.3 Depth and safety contract</a><a class="top" href="#heading-6">2. The operating system: Why it exists</a><a class="sub" href="#heading-7">2.1 A simple definition</a><a class="sub" href="#heading-10">2.2 The resource-management problem</a><a class="sub" href="#heading-13">2.3 Four essential reasons to learn the OS</a><a class="top" href="#heading-14">3. Core responsibilities of an operating system</a><a class="sub" href="#heading-15">3.1 Program execution and processing time</a><a class="sub" href="#heading-18">3.2 Working memory</a><a class="sub" href="#heading-20">3.3 Files and storage</a><a class="sub" href="#heading-22">3.4 Device access</a><a class="sub" href="#heading-23">3.5 Communication and protection</a><a class="sub" href="#heading-26">3.6 Review through one ordinary task</a><a class="top" href="#heading-27">4. Applications, stored programs and processes</a><a class="sub" href="#heading-28">4.1 What is an application?</a><a class="sub" href="#heading-29">4.2 What is a process?</a><a class="sub" href="#heading-32">4.3 Program, application, process and document are not synonyms</a><a class="sub" href="#heading-34">4.4 Foreground and background</a><a class="top" href="#heading-35">5. Background services and helper processes</a><a class="sub" href="#heading-36">5.1 What is a background service?</a><a class="sub" href="#heading-38">5.2 Why background services exist</a><a class="sub" href="#heading-40">5.3 A service is not every background process</a><a class="sub" href="#heading-41">5.4 Resource and security trade-offs</a><a class="top" href="#heading-42">6. Kernel, user space and device drivers — Awareness depth</a><a class="sub" href="#heading-43">6.1 Kernel</a><a class="sub" href="#heading-44">6.2 User space</a><a class="sub" href="#heading-45">6.3 Drivers and firmware</a><a class="top" href="#heading-47">7. How opening and saving a note works</a><a class="sub" href="#heading-48">7.1 Opening the application</a><a class="sub" href="#heading-49">7.2 Typing and editing</a><a class="sub" href="#heading-50">7.3 Saving the note</a><a class="sub" href="#heading-51">7.4 Closing and reopening</a><a class="sub" href="#heading-52">7.5 Expected versus observed versus inferred</a><a class="top" href="#heading-54">8. Guided practice — Observe a running application safely</a><a class="sub" href="#heading-55">8.1 Preflight</a><a class="sub" href="#heading-57">8.2 Step 1 — Establish environment scope</a><a class="sub" href="#heading-61">8.3 Step 2 — Observe the application</a><a class="sub" href="#heading-63">8.4 Step 3 — Create, save and reopen a disposable note</a><a class="sub" href="#heading-66">8.5 Step 4 — Record a documented background service</a><a class="sub" href="#heading-67">8.6 Step 5 — Write the evidence record</a><a class="sub" href="#heading-69">8.7 Step 6 — Explain what you verified</a><a class="top" href="#heading-70">9. Independent practice — Apply the mental model without copying</a><a class="sub" href="#heading-71">9.1 Four responsibilities in a fresh context</a><a class="sub" href="#heading-72">9.2 Classify a supplied process-view fixture</a><a class="sub" href="#heading-76">9.3 Independently repeat the observation</a><a class="sub" href="#heading-77">9.4 Reason through a possible failure</a><a class="top" href="#heading-78">10. Trade-offs, common misconceptions and engineering applications</a><a class="sub" href="#heading-79">10.1 Resource sharing and contention</a><a class="sub" href="#heading-82">10.2 Safe troubleshooting patterns</a><a class="sub" href="#heading-84">10.3 Common misconceptions</a><a class="sub" href="#heading-85">10.4 Downstream engineering relevance</a><a class="top" href="#heading-87">11. Knowledge assessment and answer guidance</a><a class="sub" href="#heading-88">11.1 Questions</a><a class="sub" href="#heading-89">11.2 Answer guidance</a><a class="top" href="#heading-91">Final conceptual understanding</a></nav></aside><main id="content"><div class="eyebrow">Computer &amp; Digital Foundation · Lesson 08</div><noscript><p class="noscript">JavaScript is disabled. Lesson text, diagrams, tables and expandable answers remain readable; interactive simulations and controls require JavaScript.</p></noscript><h1>08 — Operating Systems, Applications and Background Services</h1>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Curriculum information</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Discipline</td>
+  <td>01-Computer Fundamentals</td>
+</tr>
+<tr>
+  <td>Stage</td>
+  <td>01-Computer &amp; Digital Foundation</td>
+</tr>
+<tr>
+  <td>Category</td>
+  <td>C01-Computing and Digital Foundations</td>
+</tr>
+<tr>
+  <td>Module</td>
+  <td>01-Computer-Systems-and-Digital-Literacy</td>
+</tr>
+<tr>
+  <td>Difficulty</td>
+  <td>Beginner</td>
+</tr>
+<tr>
+  <td>Learning approach</td>
+  <td>Local-first</td>
+</tr>
+<tr>
+  <td>Version</td>
+  <td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>This lesson explains how operating systems manage computer resources, how applications execute, how processes work and why background services are necessary.</p>
+<h2 id="heading-0">1. Introduction, prerequisites and learning objectives</h2>
+<p>Imagine you are using your computer to write a document while listening to music, downloading a file and browsing the internet. All these activities share the same physical computer resources.</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Multiple applications sharing resources" viewBox="0 0 340 253"><title>Multiple applications sharing resources</title><rect x="5.0" y="8" width="106.0" height="49" rx="5" class="neutral"/><text x="58.0" y="29.5" text-anchor="middle" class="bold" style="font-size:10px">Text editor</text><text x="58.0" y="43.5" text-anchor="middle" class="small" style="font-size:9.5px">Editing documents</text><path d="M58.0 57 V76 H170 V92" class="wire" fill="none"/><rect x="117.0" y="8" width="106.0" height="49" rx="5" class="neutral"/><text x="170.0" y="29.5" text-anchor="middle" class="bold" style="font-size:10px">Music player</text><text x="170.0" y="43.5" text-anchor="middle" class="small" style="font-size:9.5px">Playing audio</text><path d="M170.0 57 V76 H170 V92" class="wire" fill="none"/><rect x="229.0" y="8" width="106.0" height="49" rx="5" class="neutral"/><text x="282.0" y="29.5" text-anchor="middle" class="bold" style="font-size:10px">Browser</text><text x="282.0" y="43.5" text-anchor="middle" class="small" style="font-size:9.5px">Browsing websites</text><path d="M282.0 57 V76 H170 V92" class="wire" fill="none"/><rect x="34" y="92" width="272" height="61" rx="5" class="blue"/><text x="170.0" y="119.5" text-anchor="middle" class="bold" style="font-size:13px">Operating system</text><text x="170.0" y="133.5" text-anchor="middle" class="small" style="font-size:9.5px">Manages execution and shared resources</text><path d="M170 153 V183 H35 V200" class="wire" fill="none"/><rect x="4" y="200" width="62" height="41" rx="5" class="neutral"/><text x="35.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">CPU</text><path d="M170 153 V183 H102 V200" class="wire" fill="none"/><rect x="71" y="200" width="62" height="41" rx="5" class="neutral"/><text x="102.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">RAM</text><path d="M170 153 V183 H169 V200" class="wire" fill="none"/><rect x="138" y="200" width="62" height="41" rx="5" class="neutral"/><text x="169.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Storage</text><path d="M170 153 V183 H236 V200" class="wire" fill="none"/><rect x="205" y="200" width="62" height="41" rx="5" class="neutral"/><text x="236.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Devices</text><path d="M170 153 V183 H303 V200" class="wire" fill="none"/><rect x="272" y="200" width="62" height="41" rx="5" class="neutral"/><text x="303.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Network</text></svg><figcaption>Multiple applications sharing computing resources through operating-system facilities.</figcaption></figure>
+<p>How does the computer manage these activities without allowing every application to interfere with other applications? The operating system provides the necessary resource-management facilities and access rules.</p>
+<p>There are four fundamental concepts in this lesson.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Simple meaning</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Operating system</td>
+  <td>System software that manages computing resources</td>
+  <td>Windows</td>
+</tr>
+<tr>
+  <td>Application</td>
+  <td>Software that performs a particular task</td>
+  <td>Notepad</td>
+</tr>
+<tr>
+  <td>Process</td>
+  <td>An instance of a program in execution</td>
+  <td>A running instance of Notepad</td>
+</tr>
+<tr>
+  <td>Background service</td>
+  <td>Software providing a function without requiring a foreground window</td>
+  <td>Printing service</td>
+</tr>
+</tbody>
+</table></div>
+<p>These concepts describe different aspects of software behavior. They are not necessarily mutually exclusive categories.</p>
+<h3 id="heading-1">1.1 Entry readiness</h3>
+<p>Before studying this lesson, you should understand the following concepts from previous lessons.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Previous concept</th>
+  <th>Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Computation</td>
+  <td>Performing operations on information</td>
+</tr>
+<tr>
+  <td>Input and output</td>
+  <td>Information entering and leaving a system</td>
+</tr>
+<tr>
+  <td>Hardware</td>
+  <td>Physical computer components</td>
+</tr>
+<tr>
+  <td>Software</td>
+  <td>Instructions that direct computing behavior</td>
+</tr>
+<tr>
+  <td>Firmware</td>
+  <td>Software closely associated with hardware control</td>
+</tr>
+<tr>
+  <td>CPU</td>
+  <td>Executes general-purpose instructions</td>
+</tr>
+<tr>
+  <td>RAM</td>
+  <td>Holds active working information</td>
+</tr>
+<tr>
+  <td>Storage</td>
+  <td>Retains programs and files</td>
+</tr>
+<tr>
+  <td>Network adapter</td>
+  <td>Enables network communication</td>
+</tr>
+<tr>
+  <td>Peripheral</td>
+  <td>A device providing additional system functionality</td>
+</tr>
+<tr>
+  <td>Device driver</td>
+  <td>Software supporting communication with a device</td>
+</tr>
+<tr>
+  <td>Observation</td>
+  <td>Something directly observed</td>
+</tr>
+<tr>
+  <td>Inference</td>
+  <td>A conclusion drawn from available evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-2">Quick diagnostic</h4>
+<p>Suppose you open Notepad and write a sentence.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>What it represents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Notepad</td>
+  <td>Application software</td>
+</tr>
+<tr>
+  <td>Sentence</td>
+  <td>Data</td>
+</tr>
+<tr>
+  <td>CPU</td>
+  <td>Processing hardware</td>
+</tr>
+<tr>
+  <td>RAM</td>
+  <td>Temporary working memory</td>
+</tr>
+<tr>
+  <td>Saved <code>.txt</code> file</td>
+  <td>Persistently stored information</td>
+</tr>
+<tr>
+  <td>Windows</td>
+  <td>Operating system</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of the first five components individually represents the entire operating system.</p>
+<h4 id="heading-3">Required tools</h4>
+<p>For the practical portion, you need only an authorized Windows, macOS or Linux computer, an existing text editor, system settings and a built-in process monitor if available. No software installation or administrator access is required.</p>
+<h3 id="heading-4">1.2 Learning objectives</h3>
+<p>After understanding this lesson, you should be able to:</p>
+<ul>
+<li>Explain the operating system and its major responsibilities.</li>
+<li>Distinguish an application, stored program, process and background service.</li>
+<li>Understand kernels, user space and device drivers at an introductory level.</li>
+<li>Explain what happens when you open, edit and save a document.</li>
+<li>Understand how applications share resources and why contention occurs.</li>
+<li>Identify an operating system and a running application.</li>
+<li>Understand background services and safe resource investigation.</li>
+</ul>
+<h3 id="heading-5">1.3 Depth and safety contract</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Learning depth</th>
+  <th>Concepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M — Master now</td>
+  <td>OS responsibilities, applications, processes, services and opening/saving files</td>
+</tr>
+<tr>
+  <td>A — Awareness now</td>
+  <td>Kernel, user space, device drivers and process identifiers</td>
+</tr>
+<tr>
+  <td>D — Defer</td>
+  <td>Process lifecycle, thread scheduling, virtual memory, privileges and service administration</td>
+</tr>
+</tbody>
+</table></div>
+<p>At this stage, the objective is functional understanding rather than detailed operating-system internals. Use existing read-only system tools. Do not terminate system processes, disable services or change system configuration.</p>
+<h2 id="heading-6">2. The operating system: Why it exists</h2>
+<h3 id="heading-7">2.1 A simple definition</h3>
+<p>An <strong>operating system (OS)</strong> is system software that manages computing resources and provides facilities that allow programs to execute and interact with the computer. It enables applications to use CPU resources, memory, files, devices and networking without implementing every low-level hardware-control mechanism themselves.</p>
+<h4 id="heading-8">Examples of operating systems</h4>
+<div class="tiles screenshot-grid" style="--cols:3"><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Windows desktop schematic" viewBox="0 0 300 185"><title>Windows desktop schematic</title><rect x="2" y="2" width="296" height="180" rx="7" fill="#436ab0"/><path d="M0 133 Q90 16 186 65 T300 38 V182 H0Z" fill="#648ed2"/><path d="M0 166 Q140 56 300 101 V182 H0Z" fill="#244f99"/><rect x="2" y="2" width="296" height="16" rx="3" fill="#202b3b" opacity=".7"/><text x="12" y="13" text-anchor="start" class="whiteText" style="font-size:9px">Windows</text><text x="289" y="13" text-anchor="end" class="whiteText" style="font-size:8px">10:30</text><rect x="90" y="42" width="162" height="100" rx="5" fill="#f8fafc" stroke="#8797a5"/><text x="100" y="57" text-anchor="start" class="darktext" style="font-size:10px">Files</text><path d="M90 63 H252" stroke="#cbd5e1"/><rect x="91" y="64" width="44" height="77" fill="#e2e8f0"/><rect x="144" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="155" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Notes</text><rect x="176" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="187" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Photos</text><rect x="208" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="219" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Music</text><rect x="82" y="159" width="136" height="17" rx="5" fill="#f3f4f6" opacity=".85"/><rect x="91" y="162" width="13" height="12" rx="3" fill="#3576ce"/><rect x="111" y="162" width="13" height="12" rx="3" fill="#eab75f"/><rect x="131" y="162" width="13" height="12" rx="3" fill="#0c9b90"/><rect x="151" y="162" width="13" height="12" rx="3" fill="#7c8fbc"/><rect x="171" y="162" width="13" height="12" rx="3" fill="#c56855"/><rect x="191" y="162" width="13" height="12" rx="3" fill="#6a7280"/></svg><strong>Windows</strong><figcaption>Microsoft operating system · illustrative desktop schematic</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="macOS desktop schematic" viewBox="0 0 300 185"><title>macOS desktop schematic</title><rect x="2" y="2" width="296" height="180" rx="7" fill="#576786"/><path d="M0 151 L72 76 L134 121 L217 46 L300 117 V182 H0Z" fill="#9d94b3"/><path d="M0 159 L98 124 L179 156 L300 95 V182 H0Z" fill="#394963"/><rect x="2" y="2" width="296" height="16" rx="3" fill="#202b3b" opacity=".7"/><text x="12" y="13" text-anchor="start" class="whiteText" style="font-size:9px">macOS</text><text x="289" y="13" text-anchor="end" class="whiteText" style="font-size:8px">10:30</text><rect x="90" y="42" width="162" height="100" rx="5" fill="#f8fafc" stroke="#8797a5"/><text x="100" y="57" text-anchor="start" class="darktext" style="font-size:10px">Files</text><path d="M90 63 H252" stroke="#cbd5e1"/><rect x="91" y="64" width="44" height="77" fill="#e2e8f0"/><rect x="144" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="155" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Notes</text><rect x="176" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="187" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Photos</text><rect x="208" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="219" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Music</text><rect x="82" y="159" width="136" height="17" rx="5" fill="#f3f4f6" opacity=".85"/><rect x="91" y="162" width="13" height="12" rx="3" fill="#3576ce"/><rect x="111" y="162" width="13" height="12" rx="3" fill="#eab75f"/><rect x="131" y="162" width="13" height="12" rx="3" fill="#0c9b90"/><rect x="151" y="162" width="13" height="12" rx="3" fill="#7c8fbc"/><rect x="171" y="162" width="13" height="12" rx="3" fill="#c56855"/><rect x="191" y="162" width="13" height="12" rx="3" fill="#6a7280"/></svg><strong>macOS</strong><figcaption>Apple operating system · illustrative desktop schematic</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Ubuntu desktop schematic" viewBox="0 0 300 185"><title>Ubuntu desktop schematic</title><rect x="2" y="2" width="296" height="180" rx="7" fill="#644567"/><path d="M0 32 L300 182 L300 22 L112 2Z" fill="#925a66" opacity=".7"/><path d="M0 182 L169 32 L300 182Z" fill="#4a325d"/><rect x="2" y="2" width="296" height="16" rx="3" fill="#202b3b" opacity=".7"/><text x="12" y="13" text-anchor="start" class="whiteText" style="font-size:9px">Ubuntu</text><text x="289" y="13" text-anchor="end" class="whiteText" style="font-size:8px">10:30</text><rect x="90" y="42" width="162" height="100" rx="5" fill="#f8fafc" stroke="#8797a5"/><text x="100" y="57" text-anchor="start" class="darktext" style="font-size:10px">Files</text><path d="M90 63 H252" stroke="#cbd5e1"/><rect x="91" y="64" width="44" height="77" fill="#e2e8f0"/><rect x="144" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="155" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Notes</text><rect x="176" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="187" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Photos</text><rect x="208" y="76" width="23" height="17" rx="2" fill="#e5b95b"/><text x="219" y="105" text-anchor="middle" class="darktext" style="font-size:7px">Music</text><rect x="82" y="159" width="136" height="17" rx="5" fill="#f3f4f6" opacity=".85"/><rect x="91" y="162" width="13" height="12" rx="3" fill="#3576ce"/><rect x="111" y="162" width="13" height="12" rx="3" fill="#eab75f"/><rect x="131" y="162" width="13" height="12" rx="3" fill="#0c9b90"/><rect x="151" y="162" width="13" height="12" rx="3" fill="#7c8fbc"/><rect x="171" y="162" width="13" height="12" rx="3" fill="#c56855"/><rect x="191" y="162" width="13" height="12" rx="3" fill="#6a7280"/></svg><strong>Ubuntu</strong><figcaption>Linux-based operating system distribution · illustrative desktop schematic</figcaption></figure></div>
+<h4 id="heading-9">Linux versus Linux distribution</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Linux kernel</td>
+  <td>The central kernel used by Linux-based operating systems</td>
+</tr>
+<tr>
+  <td>Linux distribution</td>
+  <td>A usable operating environment containing the Linux kernel, system software, libraries and tools</td>
+</tr>
+<tr>
+  <td>Ubuntu</td>
+  <td>An example of a Linux distribution</td>
+</tr>
+</tbody>
+</table></div>
+<p>People commonly refer to Ubuntu as Linux. Technically, Linux is the kernel, while Ubuntu is a complete distribution. An operating system is not the CPU, monitor, desktop wallpaper or a single application. An operating system also does not necessarily require a graphical user interface. Many servers perform useful work without a visible desktop.</p>
+<h3 id="heading-10">2.2 The resource-management problem</h3>
+<p>Suppose three applications are open simultaneously.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Application</th>
+  <th>Resources it may require</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Text editor</td>
+  <td>CPU, RAM, keyboard, display and storage</td>
+</tr>
+<tr>
+  <td>Music player</td>
+  <td>CPU, RAM, storage and audio device</td>
+</tr>
+<tr>
+  <td>Browser</td>
+  <td>CPU, RAM, network adapter, storage and display</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three applications may need access to the CPU and RAM at overlapping times. Without suitable coordination, applications could interfere with one another, access unauthorized information or compete for the same resources. The OS provides common facilities and rules to manage these requirements.</p>
+<h4 id="heading-11">Real-life analogy: Office resource manager</h4>
+<p>Imagine an office with multiple employees sharing computers, workspaces, printers and filing cabinets. A manager coordinates the employees' access to these resources.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Office analogy</th>
+  <th>Computer equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Employees</td>
+  <td>Applications</td>
+</tr>
+<tr>
+  <td>Manager</td>
+  <td>Operating system</td>
+</tr>
+<tr>
+  <td>Workers performing calculations</td>
+  <td>CPU resources</td>
+</tr>
+<tr>
+  <td>Working desks</td>
+  <td>RAM</td>
+</tr>
+<tr>
+  <td>Filing cabinets</td>
+  <td>Storage</td>
+</tr>
+<tr>
+  <td>Shared printer</td>
+  <td>Peripheral device</td>
+</tr>
+<tr>
+  <td>Access rules</td>
+  <td>Permissions</td>
+</tr>
+</tbody>
+</table></div>
+<p>The analogy helps explain resource management, although an actual operating system operates through software and hardware mechanisms rather than human decisions.</p>
+<h4 id="heading-12">Important limitation</h4>
+<p>The operating system cannot make a physically limited resource unlimited. For example, if a computer has insufficient RAM for a particular workload, its OS cannot simply create more physical RAM.</p>
+<h3 id="heading-13">2.3 Four essential reasons to learn the OS</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Reason</th>
+  <th>Practical importance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Applications depend on their execution environment</td>
+  <td>A file-opening failure may involve permissions or storage rather than the CPU</td>
+</tr>
+<tr>
+  <td>Workloads have resource requirements</td>
+  <td>A large application may require more RAM than is available</td>
+</tr>
+<tr>
+  <td>Software can operate without a visible window</td>
+  <td>Background services can support printing and remote requests</td>
+</tr>
+<tr>
+  <td>Engineering investigations require context</td>
+  <td>Engineers need the OS, application, action and observed result to diagnose problems</td>
+</tr>
+</tbody>
+</table></div>
+<p>Understanding the OS helps you determine which part of a computing system may be responsible for a problem rather than making unsupported assumptions.</p>
+<h2 id="heading-14">3. Core responsibilities of an operating system</h2>
+<p>The operating system performs several major responsibilities.</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Seven responsibilities of an operating system" viewBox="0 0 340 275"><title>Seven responsibilities of an operating system</title><path d="M170 171 L78 28" class="wire" fill="none"/><rect x="3" y="5" width="150" height="46" rx="5" class="neutral"/><text x="78.0" y="32.0" text-anchor="middle" class="bold" style="font-size:11px">Program execution</text><path d="M170 171 L262 28" class="wire" fill="none"/><rect x="187" y="5" width="150" height="46" rx="5" class="neutral"/><text x="262.0" y="32.0" text-anchor="middle" class="bold" style="font-size:11px">CPU management</text><path d="M170 171 L78 100" class="wire" fill="none"/><rect x="3" y="77" width="150" height="46" rx="5" class="neutral"/><text x="78.0" y="104.0" text-anchor="middle" class="bold" style="font-size:11px">Memory management</text><path d="M170 171 L262 100" class="wire" fill="none"/><rect x="187" y="77" width="150" height="46" rx="5" class="neutral"/><text x="262.0" y="104.0" text-anchor="middle" class="bold" style="font-size:11px">File management</text><path d="M170 171 L78 244" class="wire" fill="none"/><rect x="3" y="221" width="150" height="46" rx="5" class="neutral"/><text x="78.0" y="248.0" text-anchor="middle" class="bold" style="font-size:11px">Device management</text><path d="M170 171 L262 244" class="wire" fill="none"/><rect x="187" y="221" width="150" height="46" rx="5" class="neutral"/><text x="262.0" y="248.0" text-anchor="middle" class="bold" style="font-size:11px">Networking</text><rect x="88" y="138" width="164" height="66" rx="5" class="blue"/><text x="170.0" y="168.0" text-anchor="middle" class="bold" style="font-size:13px">Operating system</text><text x="170.0" y="182.0" text-anchor="middle" class="small" style="font-size:9.5px">Resource coordination</text><text x="170" y="193" text-anchor="middle" class="small">Protection and access control</text></svg></figure>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Responsibility</th>
+  <th>What the OS provides</th>
+  <th>Familiar example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Program execution</td>
+  <td>Facilities for establishing and managing running programs</td>
+  <td>Opening Notepad</td>
+</tr>
+<tr>
+  <td>CPU resource management</td>
+  <td>Coordination of processing time</td>
+  <td>Listening to music while editing a document</td>
+</tr>
+<tr>
+  <td>Memory management</td>
+  <td>Facilities for allocating and protecting working memory</td>
+  <td>Keeping applications' working states separate</td>
+</tr>
+<tr>
+  <td>File and storage management</td>
+  <td>Files, folders, access rules and read/write operations</td>
+  <td>Saving a document</td>
+</tr>
+<tr>
+  <td>Device management</td>
+  <td>Interfaces for supported hardware devices</td>
+  <td>Receiving keyboard input</td>
+</tr>
+<tr>
+  <td>Networking</td>
+  <td>Communication facilities</td>
+  <td>Loading a webpage</td>
+</tr>
+<tr>
+  <td>Protection and access control</td>
+  <td>Enforcement of applicable access boundaries</td>
+  <td>Preventing unauthorized file access</td>
+</tr>
+</tbody>
+</table></div>
+<p>Different operating systems implement these responsibilities differently.</p>
+<h3 id="heading-15">3.1 Program execution and processing time</h3>
+<p>A program stored on an SSD or HDD is not necessarily performing any work. When you request that the program execute, the operating system normally establishes an execution context or directs the request to an existing running instance.</p>
+<p>An <strong>execution context</strong> includes information and resources needed for a program's execution. A <strong>process</strong> represents a running program instance together with its associated state and resources.</p>
+<h4 id="heading-16">Stored versus running program</h4>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Stored versus running program" viewBox="0 0 340 224"><title>Stored versus running program</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Stored program</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Instructions retained in storage</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">Operating system</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Arranges execution</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Process</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Execution instance and state</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">CPU</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Executes instructions when scheduled</text></svg></figure>
+<h4 id="heading-17">How multiple applications share CPU resources</h4>
+<p>Consider an illustrative system with one CPU core and three applications requiring execution time.</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Illustrative CPU execution timeline" viewBox="0 0 340 110"><title>Illustrative CPU execution timeline</title><rect x="5" y="15" width="52" height="42" rx="4" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/><text x="31" y="40" text-anchor="middle" class="" style="font-size:9px">Editor</text><rect x="60" y="15" width="52" height="42" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488"/><text x="86" y="40" text-anchor="middle" class="" style="font-size:9px">Music</text><rect x="115" y="15" width="52" height="42" rx="4" fill="#b45309" fill-opacity=".15" stroke="#b45309"/><text x="141" y="40" text-anchor="middle" class="" style="font-size:9px">Browser</text><rect x="170" y="15" width="52" height="42" rx="4" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/><text x="196" y="40" text-anchor="middle" class="" style="font-size:9px">Editor</text><rect x="225" y="15" width="52" height="42" rx="4" fill="#b45309" fill-opacity=".15" stroke="#b45309"/><text x="251" y="40" text-anchor="middle" class="" style="font-size:9px">Browser</text><rect x="280" y="15" width="52" height="42" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488"/><text x="306" y="40" text-anchor="middle" class="" style="font-size:9px">Music</text><path d="M5 76 H333 M325 71 L333 76 L325 81" class="wire" fill="none"/><text x="170" y="96" text-anchor="middle" class="">Time</text></svg><figcaption>Simplified example of sharing one execution resource over time. Actual scheduling operates differently depending on the system.</figcaption></figure>
+<p>Applications do not necessarily execute continuously. For example, an editor may wait while you read a document. When you type something, the application can respond to that input. A multicore CPU may execute multiple suitable workloads concurrently. Having five open applications does not mean the computer requires five separate CPUs or five dedicated physical cores.</p>
+<h3 id="heading-18">3.2 Working memory</h3>
+<p>Applications need working memory to hold active instructions, data and intermediate results. The operating system and hardware cooperate to make memory available while maintaining appropriate access boundaries.</p>
+<div class="panel"><div class="bar-title">16 GiB RAM — Illustrative allocation</div><div class="stack"><div style="width:25.0%;background:#64748b;">4 GiB</div><div style="width:12.5%;background:#2563eb;">2 GiB</div><div style="width:25.0%;background:#0d9488;">4 GiB</div><div style="width:12.5%;background:#b45309;">2 GiB</div><div style="width:25.0%;background:#dbe3ec;color:#334155;">4 GiB</div></div><div class="legend-row"><span><i class="swatch" style="background:#64748b"></i>Operating system and other system use</span><span>4 GiB</span></div><div class="legend-row"><span><i class="swatch" style="background:#2563eb"></i>Text editor</span><span>2 GiB</span></div><div class="legend-row"><span><i class="swatch" style="background:#0d9488"></i>Browser</span><span>4 GiB</span></div><div class="legend-row"><span><i class="swatch" style="background:#b45309"></i>Music application</span><span>2 GiB</span></div><div class="legend-row"><span><i class="swatch" style="background:#dbe3ec"></i>Remaining memory</span><span>4 GiB</span></div><figcaption>Hypothetical, non-overlapping allocation for teaching purposes. These are not typical application requirements or actual system measurements.</figcaption></div>
+<p>RAM is a finite resource shared by multiple workloads. An application cannot ordinarily access every physical memory location without restrictions. Actual memory accounting can also include shared memory, reserved memory, caching and other system categories.</p>
+<h4 id="heading-19">Example</h4>
+<p>When you type an unsaved sentence in an editor, its active state is maintained using working memory. When you save the sentence, the application requests that the information be retained through the OS's file facilities.</p>
+<h3 id="heading-20">3.3 Files and storage</h3>
+<p>Applications use operating-system facilities to access stored information. For example, when Notepad saves <code>practice.txt</code>, it normally does not determine which individual physical storage cells will contain the file. Instead, it requests the appropriate file operations through system interfaces.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>File</td>
+  <td>A named unit of information</td>
+</tr>
+<tr>
+  <td>Folder</td>
+  <td>A mechanism for organizing file names and paths</td>
+</tr>
+<tr>
+  <td>Filesystem</td>
+  <td>Mechanisms for organizing and accessing stored files</td>
+</tr>
+<tr>
+  <td>Permission</td>
+  <td>A rule defining whether an operation is allowed</td>
+</tr>
+<tr>
+  <td>Buffering</td>
+  <td>Temporarily retaining information while coordinating an operation</td>
+</tr>
+<tr>
+  <td>Backup</td>
+  <td>An additional recoverable copy or representation of information</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-21">Saving versus backing up</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Saving</th>
+  <th>Backing up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Retains information for later access</td>
+  <td>Maintains recoverable information for recovery</td>
+</tr>
+<tr>
+  <td>May update the only existing copy</td>
+  <td>Provides an additional recovery mechanism</td>
+</tr>
+<tr>
+  <td>Does not guarantee recovery after failure</td>
+  <td>Intended to support recovery</td>
+</tr>
+</tbody>
+</table></div>
+<p>A successful save and reopen establishes that the information is retrievable under the observed conditions. It does not prove recovery after a crash or power failure.</p>
+<h3 id="heading-22">3.4 Device access</h3>
+<p>The operating system provides facilities for applications to interact with devices. A <strong>device driver</strong> is software that supports communication and interaction with a device.</p>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Device interaction" viewBox="0 0 340 224"><title>Device interaction</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Application</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Text editor</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">Operating system</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Input and device facilities</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Driver and device mechanisms</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Platform-specific coordination</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">Physical device</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Keyboard</text></svg><figcaption>Conceptual device interaction. Driver placement and exact communication paths vary.</figcaption></figure>
+<p>When you press a keyboard key, the device and OS input mechanisms deliver information to the editor. The editor then decides how that input changes the document. This arrangement allows applications to reuse common hardware-access facilities.</p>
+<h3 id="heading-23">3.5 Communication and protection</h3>
+<h4 id="heading-24">Communication</h4>
+<p>The operating system supplies networking facilities that enable applications to communicate with other systems. For example, a browser decides which webpage to request and uses operating-system networking facilities to send that request. The network adapter supports communication at the hardware level.</p>
+<h4 id="heading-25">Protection</h4>
+<p>Operating systems help enforce access boundaries between programs and resources. Suppose an ordinary application attempts to write into a protected system directory. The OS may deny that operation. A denied operation is not necessarily a system fault. It may represent correct enforcement of an access rule.</p>
+<h3 id="heading-26">3.6 Review through one ordinary task</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Action</th>
+  <th>Operating-system responsibility</th>
+  <th>Application responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Launch an editor</td>
+  <td>Arrange program execution</td>
+  <td>Initialize editing functionality</td>
+</tr>
+<tr>
+  <td>Type a sentence</td>
+  <td>Provide input facilities</td>
+  <td>Interpret input as text</td>
+</tr>
+<tr>
+  <td>Keep a note open</td>
+  <td>Manage execution and memory</td>
+  <td>Maintain document state</td>
+</tr>
+<tr>
+  <td>Save a note</td>
+  <td>Provide file facilities and enforce access rules</td>
+  <td>Decide content, filename and format</td>
+</tr>
+<tr>
+  <td>Display the note</td>
+  <td>Provide display facilities</td>
+  <td>Decide what information to present</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key distinction:</strong> The application decides what task to perform. The operating system provides many of the facilities and resource-management mechanisms needed to perform that task.</p>
+<h2 id="heading-27">4. Applications, stored programs and processes</h2>
+<h3 id="heading-28">4.1 What is an application?</h3>
+<p>An <strong>application</strong> is software intended to perform a user or business task.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Application</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Text editor</td>
+  <td>Create and edit documents</td>
+</tr>
+<tr>
+  <td>Browser</td>
+  <td>Access and present web information</td>
+</tr>
+<tr>
+  <td>Music player</td>
+  <td>Play audio</td>
+</tr>
+<tr>
+  <td>Business application</td>
+  <td>Process business information and requests</td>
+</tr>
+<tr>
+  <td>Command-line application</td>
+  <td>Perform tasks through a command-line interface</td>
+</tr>
+</tbody>
+</table></div>
+<p>Applications do not necessarily require graphical windows. A <strong>stored program</strong> contains instructions represented in a form that can be executed with appropriate support. A <strong>runtime</strong> provides facilities required to execute certain kinds of programs.</p>
+<h3 id="heading-29">4.2 What is a process?</h3>
+<p>A process is an instance of a program in execution together with its associated resources and state.</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Stored program with two processes" viewBox="0 0 340 180"><title>Stored program with two processes</title><rect x="95" y="5" width="150" height="43" rx="5" class="neutral"/><text x="170.0" y="23.5" text-anchor="middle" class="bold" style="font-size:11px">Stored program</text><text x="170.0" y="37.5" text-anchor="middle" class="small" style="font-size:9.5px">Editor instructions</text><path d="M170 48 V65 H85 V86 M170 65 H255 V86" class="wire" fill="none"/><rect x="8" y="86" width="154" height="83" rx="5" class="blue"/><text x="85" y="107" text-anchor="middle" class="bold">Process 1</text><text x="85" y="125" text-anchor="middle" class="small">Example PID: 1040</text><text x="85" y="141" text-anchor="middle" class="small">Associated working state</text><text x="85" y="155" text-anchor="middle" class="small">Allocated resources</text><rect x="178" y="86" width="154" height="83" rx="5" class="blue"/><text x="255" y="107" text-anchor="middle" class="bold">Process 2</text><text x="255" y="125" text-anchor="middle" class="small">Example PID: 1060</text><text x="255" y="141" text-anchor="middle" class="small">Associated working state</text><text x="255" y="155" text-anchor="middle" class="small">Allocated resources</text></svg><figcaption>One stored program can have multiple execution instances. Actual application architectures vary.</figcaption></figure>
+<h4 id="heading-30">Process identifier (PID)</h4>
+<p>A PID is an identifier assigned by the operating system to distinguish a process within the relevant environment. For example:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Process</th>
+  <th style="text-align:right">Illustrative PID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Editor process</td>
+  <td style="text-align:right">1040</td>
+</tr>
+<tr>
+  <td>Browser process</td>
+  <td style="text-align:right">1060</td>
+</tr>
+<tr>
+  <td>Music player process</td>
+  <td style="text-align:right">1080</td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers are supplied examples, not actual observations. A PID is not a permanent identifier. When a process ends, its identifier may eventually be reused.</p>
+<h4 id="heading-31">Does a running process always use the CPU?</h4>
+<p>No. A process may be executing instructions, waiting for input or ready to execute when resources become available. A process appearing in a process monitor does not prove that it is executing a CPU instruction at that exact moment.</p>
+<h3 id="heading-32">4.3 Program, application, process and document are not synonyms</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>What it identifies</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Program</td>
+  <td>Instructions for execution</td>
+  <td>Stored editor executable</td>
+</tr>
+<tr>
+  <td>Application</td>
+  <td>Software functionality for a particular task</td>
+  <td>Text editor</td>
+</tr>
+<tr>
+  <td>Process</td>
+  <td>Execution instance and associated state</td>
+  <td>Running editor process</td>
+</tr>
+<tr>
+  <td>Document</td>
+  <td>Information used by software</td>
+  <td>A text file</td>
+</tr>
+<tr>
+  <td>Window</td>
+  <td>Graphical interaction or presentation element</td>
+  <td>Visible editor window</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-33">Worked example: Opening two documents</h4>
+<div class="tiles screenshot-grid" style="--cols:2"><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="One process with two documents" viewBox="0 0 150 128"><title>One process with two documents</title><rect x="5" y="3" width="140" height="25" rx="5" class="neutral"/><text x="75.0" y="19.5" text-anchor="middle" class="bold" style="font-size:10px">One process</text><path d="M75 28 V41 H38 V53 M75 41 H112 V53" class="wire" fill="none"/><rect x="4" y="53" width="70" height="68" rx="5" class="blue"/><text x="39.0" y="91.0" text-anchor="middle" class="bold" style="font-size:9px">Document 1</text><rect x="79" y="53" width="70" height="68" rx="5" class="blue"/><text x="114.0" y="91.0" text-anchor="middle" class="bold" style="font-size:9px">Document 2</text></svg><strong>Possible design A</strong><figcaption>One process manages two documents.</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Two separate processes with one document each" viewBox="0 0 150 128"><title>Two separate processes with one document each</title><rect x="4" y="3" width="70" height="25" rx="5" class="neutral"/><text x="39.0" y="19.5" text-anchor="middle" class="bold" style="font-size:10px">Process 1</text><path d="M39 28 V53" class="wire" fill="none"/><rect x="4" y="53" width="70" height="68" rx="5" class="blue"/><text x="39.0" y="91.0" text-anchor="middle" class="bold" style="font-size:9px">Document 1</text><rect x="79" y="3" width="70" height="25" rx="5" class="neutral"/><text x="114.0" y="19.5" text-anchor="middle" class="bold" style="font-size:10px">Process 2</text><path d="M114 28 V53" class="wire" fill="none"/><rect x="79" y="53" width="70" height="68" rx="5" class="blue"/><text x="114.0" y="91.0" text-anchor="middle" class="bold" style="font-size:9px">Document 2</text></svg><strong>Possible design B</strong><figcaption>Separate processes manage the documents.</figcaption></figure></div>
+<p>Both arrangements are possible. You cannot determine the number of processes simply by counting open documents, windows or tabs.</p>
+<h3 id="heading-34">4.4 Foreground and background</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Meaning</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Foreground application</td>
+  <td>Application currently receiving active user interaction</td>
+  <td>Editor you are typing in</td>
+</tr>
+<tr>
+  <td>Background activity</td>
+  <td>Work occurring without requiring active foreground interaction</td>
+  <td>Music continuing to play</td>
+</tr>
+<tr>
+  <td>Helper process</td>
+  <td>Process supporting another application's functionality</td>
+  <td>A browser-associated helper</td>
+</tr>
+</tbody>
+</table></div>
+<p>An application can contain both foreground and background activities. For example, a browser may display a visible webpage while additional processes perform internal supporting work. Background activity is not automatically suspicious or harmful.</p>
+<h2 id="heading-35">5. Background services and helper processes</h2>
+<h3 id="heading-36">5.1 What is a background service?</h3>
+<p>A <strong>background service</strong> is software that provides a function without requiring a foreground window.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Service example</th>
+  <th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Printing service</td>
+  <td>Coordinates printing requests</td>
+</tr>
+<tr>
+  <td>Synchronization service</td>
+  <td>Coordinates permitted information updates</td>
+</tr>
+<tr>
+  <td>Server application</td>
+  <td>Receives and processes requests</td>
+</tr>
+<tr>
+  <td>Maintenance activity</td>
+  <td>Performs configured maintenance operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are conceptual examples, not evidence that such services are running on your computer.</p>
+<h4 id="heading-37">Windows service versus Linux daemon</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Windows service</td>
+  <td>Service managed through Windows service facilities</td>
+</tr>
+<tr>
+  <td>Daemon</td>
+  <td>Common term in Unix-like environments for a program providing background functionality</td>
+</tr>
+<tr>
+  <td>Background process</td>
+  <td>General term for an execution instance operating without foreground interaction</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every background process is a daemon or managed service.</p>
+<h3 id="heading-38">5.2 Why background services exist</h3>
+<p>Certain computing functions need to be available even when you are not directly interacting with them. For example, a printing function should not necessarily require a separate print-management window to remain open.</p>
+<h4 id="heading-39">Conceptual printing process</h4>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Conceptual printing process" viewBox="0 0 340 281"><title>Conceptual printing process</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Text editor</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">User requests printing</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">System print facilities</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Accept the request</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Printing service</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Coordinates the print job</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">Driver / device path</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Supports device communication</text><path d="M170.0 217 V234 M165.0 228 L170.0 234 L175.0 228" class="wire" fill="none"/><rect x="35.0" y="234" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="251.0" text-anchor="middle" class="bold" style="font-size:11px">Printer</text><text x="170.0" y="265.0" text-anchor="middle" class="small" style="font-size:9.5px">Produces physical output</text></svg><figcaption>One possible functional arrangement. Actual printing implementations depend on the system and device.</figcaption></figure>
+<p>The service separates the availability of printing functionality from the existence of a visible print-management window. This is a conceptual example; you do not need to submit a real print job.</p>
+<h3 id="heading-40">5.3 A service is not every background process</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Example</th>
+  <th>Possible functional category</th>
+  <th>What cannot be concluded from its name alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Editor with visible document</td>
+  <td>Foreground application</td>
+  <td>Exact process count</td>
+</tr>
+<tr>
+  <td>Editor helper without a window</td>
+  <td>Application-associated background process</td>
+  <td>That it is a managed OS service</td>
+</tr>
+<tr>
+  <td>Documented print coordinator</td>
+  <td>Service function</td>
+  <td>Whether it is running locally</td>
+</tr>
+<tr>
+  <td>Scheduled maintenance work</td>
+  <td>Background activity</td>
+  <td>That it runs continuously</td>
+</tr>
+<tr>
+  <td>Unknown process using high CPU</td>
+  <td>Process with measured activity, if actually observed</td>
+  <td>That it is malicious, faulty or safe to terminate</td>
+</tr>
+</tbody>
+</table></div>
+<p>A process describes an execution instance. A service describes a function provided to consumers. One process may support multiple services. An installed service may also be stopped, meaning its installation does not prove that it is currently active.</p>
+<h3 id="heading-41">5.4 Resource and security trade-offs</h3>
+<p>Background services may consume computing resources even when they do not display a window.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Potential benefit</th>
+  <th>Potential cost or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Function available when needed</td>
+  <td>May retain memory</td>
+</tr>
+<tr>
+  <td>Faster response to certain requests</td>
+  <td>May consume CPU resources</td>
+</tr>
+<tr>
+  <td>Automated background activity</td>
+  <td>May use storage or network capacity</td>
+</tr>
+<tr>
+  <td>Continuous system support</td>
+  <td>Requires appropriate configuration and access control</td>
+</tr>
+</tbody>
+</table></div>
+<p>High CPU usage does not automatically prove that a service is harmful. Similarly, a low-usage service can still perform important functionality. Do not terminate unknown processes or stop services merely to investigate their purpose.</p>
+<h2 id="heading-42">6. Kernel, user space and device drivers — Awareness depth</h2>
+<h3 id="heading-43">6.1 Kernel</h3>
+<p>The <strong>kernel</strong> is the central part of a conventional operating system that provides fundamental resource-management and protection mechanisms. It coordinates important aspects of execution, memory management and hardware access. The kernel is not necessarily the complete operating system. For example, an operating-system distribution can contain a kernel, libraries, utilities, supporting programs and user interfaces.</p>
+<h3 id="heading-44">6.2 User space</h3>
+<p>User space is an execution environment where ordinary applications and many supporting programs operate with restrictions on direct access to protected resources. Applications can request operations through controlled operating-system interfaces.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>User space</td>
+  <td>Restricted execution environment for ordinary programs and many services</td>
+</tr>
+<tr>
+  <td>Privileged operation</td>
+  <td>An operation requiring particular authorization or execution privileges</td>
+</tr>
+<tr>
+  <td>Administrator</td>
+  <td>A user or account with certain administrative permissions</td>
+</tr>
+<tr>
+  <td>Kernel</td>
+  <td>Central OS component providing fundamental mechanisms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Having administrator access and executing in kernel mode are not the same concept.</p>
+<h3 id="heading-45">6.3 Drivers and firmware</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Role</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Application</td>
+  <td>Performs user or business tasks</td>
+  <td>Text editor</td>
+</tr>
+<tr>
+  <td>Kernel</td>
+  <td>Provides core OS mechanisms</td>
+  <td>Linux kernel</td>
+</tr>
+<tr>
+  <td>Device driver</td>
+  <td>Supports interaction with a device</td>
+  <td>Graphics driver</td>
+</tr>
+<tr>
+  <td>Firmware</td>
+  <td>Software closely associated with device or platform control</td>
+  <td>Device-controller firmware</td>
+</tr>
+<tr>
+  <td>Hardware</td>
+  <td>Physical computing equipment</td>
+  <td>CPU, RAM, SSD</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-46">Conceptual operating-system architecture</h4>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Conceptual operating-system architecture" viewBox="0 0 340 295"><title>Conceptual operating-system architecture</title><rect x="5" y="5" width="330" height="78" rx="5" class="green"/><text x="170" y="23" text-anchor="middle" class="bold">User-space programs</text><rect x="13" y="37" width="74" height="32" rx="5" class="green"/><text x="50.0" y="57.0" text-anchor="middle" class="bold" style="font-size:10px">Editor</text><rect x="93" y="37" width="74" height="32" rx="5" class="green"/><text x="130.0" y="57.0" text-anchor="middle" class="bold" style="font-size:10px">Browser</text><rect x="173" y="37" width="74" height="32" rx="5" class="green"/><text x="210.0" y="57.0" text-anchor="middle" class="bold" style="font-size:10px">Helper</text><rect x="253" y="37" width="74" height="32" rx="5" class="green"/><text x="290.0" y="57.0" text-anchor="middle" class="bold" style="font-size:10px">Service</text><path d="M162 83 V115 M178 115 V83" class="wire" fill="none"/><text x="188" y="103" text-anchor="start" class="small">Requests / results</text><rect x="5" y="115" width="330" height="74" rx="5" class="blue"/><text x="170" y="135" text-anchor="middle" class="bold" style="font-size:12px">OS facilities and core kernel mechanisms</text><rect x="12" y="147" width="60" height="28" rx="5" class="blue"/><text x="42.0" y="165.0" text-anchor="middle" class="bold" style="font-size:9px">Execution</text><rect x="76" y="147" width="60" height="28" rx="5" class="blue"/><text x="106.0" y="165.0" text-anchor="middle" class="bold" style="font-size:9px">Memory</text><rect x="140" y="147" width="60" height="28" rx="5" class="blue"/><text x="170.0" y="165.0" text-anchor="middle" class="bold" style="font-size:9px">Files</text><rect x="204" y="147" width="60" height="28" rx="5" class="blue"/><text x="234.0" y="165.0" text-anchor="middle" class="bold" style="font-size:9px">Protection</text><rect x="268" y="147" width="60" height="28" rx="5" class="blue"/><text x="298.0" y="165.0" text-anchor="middle" class="bold" style="font-size:9px">I/O</text><path d="M170 189 V222" class="wire" fill="none"/><text x="181" y="207" text-anchor="start" class="small">Platform mechanisms</text><rect x="5" y="222" width="330" height="63" rx="5" class="neutral"/><text x="170" y="241" text-anchor="middle" class="bold">Hardware</text><rect x="12" y="252" width="60" height="23" rx="5" class="neutral"/><text x="42.0" y="267.5" text-anchor="middle" class="bold" style="font-size:9px">CPU</text><rect x="76" y="252" width="60" height="23" rx="5" class="neutral"/><text x="106.0" y="267.5" text-anchor="middle" class="bold" style="font-size:9px">RAM</text><rect x="140" y="252" width="60" height="23" rx="5" class="neutral"/><text x="170.0" y="267.5" text-anchor="middle" class="bold" style="font-size:9px">Storage</text><rect x="204" y="252" width="60" height="23" rx="5" class="neutral"/><text x="234.0" y="267.5" text-anchor="middle" class="bold" style="font-size:9px">Devices</text><rect x="268" y="252" width="60" height="23" rx="5" class="neutral"/><text x="298.0" y="267.5" text-anchor="middle" class="bold" style="font-size:9px">Network</text></svg><figcaption>Drivers can participate at different points. Firmware interacts with platform or device hardware. This diagram is not a universal implementation.</figcaption></figure>
+<p>The architecture does not mean every device driver operates inside the kernel or that every application instruction requires a kernel request. Detailed execution modes, privilege mechanisms and driver architecture are beyond this lesson's required depth.</p>
+<h2 id="heading-47">7. How opening and saving a note works</h2>
+<p>Let us understand how the different concepts cooperate when you create a simple text document.</p>
+<h3 id="heading-48">7.1 Opening the application</h3>
+<p>When you select a text editor:</p>
+<ol>
+<li>The system receives the application-launch request.</li>
+<li>The OS establishes or reuses an execution context.</li>
+<li>Program instructions and working information become accessible for execution.</li>
+<li>CPU resources execute instructions.</li>
+<li>The application's interface is presented using display facilities.</li>
+</ol>
+<p>You may observe the visible editor window or a corresponding entry in a process monitor. However, you cannot directly observe every internal CPU instruction or memory operation merely by looking at that window.</p>
+<h3 id="heading-49">7.2 Typing and editing</h3>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Typing and editing" viewBox="0 0 340 281"><title>Typing and editing</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Keyboard</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Receives physical input</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">OS input facilities</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Deliver input information</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Editor application</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Interprets the input</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">Working state in memory</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Document content is updated</text><path d="M170.0 217 V234 M165.0 228 L170.0 234 L175.0 228" class="wire" fill="none"/><rect x="35.0" y="234" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="251.0" text-anchor="middle" class="bold" style="font-size:11px">Display</text><text x="170.0" y="265.0" text-anchor="middle" class="small" style="font-size:9.5px">Presents the updated text</text></svg></figure>
+<p>Typing a sentence changes the application's working state. Seeing it on the screen does not by itself establish that the information has been saved persistently. Some applications have autosave functionality, so it is also incorrect to assume that no information has been stored merely because you have not manually selected Save.</p>
+<h3 id="heading-50">7.3 Saving the note</h3>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Saving the note" viewBox="0 0 340 338"><title>Saving the note</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">User requests Save</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Selects Save or Save As</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">Editor application</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Determines content and filename</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">File operations</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Application requests a write</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">OS and filesystem</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Apply naming and access rules</text><path d="M170.0 217 V234 M165.0 228 L170.0 234 L175.0 228" class="wire" fill="none"/><rect x="35.0" y="234" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="251.0" text-anchor="middle" class="bold" style="font-size:11px">Buffering and device mechanisms</text><text x="170.0" y="265.0" text-anchor="middle" class="small" style="font-size:9.5px">Coordinate storage operations</text><path d="M170.0 274 V291 M165.0 285 L170.0 291 L175.0 285" class="wire" fill="none"/><rect x="35.0" y="291" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="308.0" text-anchor="middle" class="bold" style="font-size:11px">Persistent storage</text><text x="170.0" y="322.0" text-anchor="middle" class="small" style="font-size:9.5px">Retains the represented information</text></svg><figcaption>Conceptual file-saving sequence, not a measured physical write trace.</figcaption></figure>
+<p>The application determines what information should be saved and where it should be saved. The OS and filesystem provide mechanisms to perform the requested operation, subject to access rules and storage conditions. Some applications use temporary files, buffering or different file-replacement strategies. The exact implementation depends on the application and platform.</p>
+<h3 id="heading-51">7.4 Closing and reopening</h3>
+<p>After saving the practice document, close it normally and reopen the same file.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Action</th>
+  <th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Closing the document</td>
+  <td>The document was closed through its ordinary interface</td>
+</tr>
+<tr>
+  <td>Closing the window</td>
+  <td>That particular window is no longer displayed</td>
+</tr>
+<tr>
+  <td>Quitting the application</td>
+  <td>The application received a request to exit</td>
+</tr>
+<tr>
+  <td>Reopening the saved file</td>
+  <td>The saved information is retrievable through the tested path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Closing a window does not necessarily terminate every associated process or background helper. Reopening a saved file does not prove that its contents would survive every possible system failure.</p>
+<h3 id="heading-52">7.5 Expected versus observed versus inferred</h3>
+<p>An important engineering skill is distinguishing what you expect to happen, what actually happened and what you believe happened internally.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Statement</th>
+  <th>Evidence classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>The note should contain a particular sentence after reopening</td>
+  <td>Expected result</td>
+</tr>
+<tr>
+  <td>I reopened the note and verified the sentence</td>
+  <td>O — Observed</td>
+</tr>
+<tr>
+  <td>The editor used OS file facilities to save the document</td>
+  <td>I — Inferred mechanism</td>
+</tr>
+<tr>
+  <td>Official documentation describes the file facility</td>
+  <td>D — Documented</td>
+</tr>
+<tr>
+  <td>A worksheet contains an example editor process</td>
+  <td>S — Supplied or simulated</td>
+</tr>
+<tr>
+  <td>I cannot identify the exact physical storage operation</td>
+  <td>U — Unknown</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-53">Example of engineering reasoning</h4>
+<p>Suppose you save a document and successfully reopen it.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Was the expected content retrieved?</td>
+  <td>Yes, if you actually verified it</td>
+</tr>
+<tr>
+  <td>Did the application use OS file facilities?</td>
+  <td>A reasonable conceptual inference</td>
+</tr>
+<tr>
+  <td>Which exact physical storage cells were updated?</td>
+  <td>Unknown</td>
+</tr>
+<tr>
+  <td>Will the file survive every possible power failure?</td>
+  <td>Not established</td>
+</tr>
+<tr>
+  <td>Did saving create a backup?</td>
+  <td>Not established</td>
+</tr>
+</tbody>
+</table></div>
+<p>An engineer must not present an inferred internal mechanism as a directly observed fact.</p>
+<h2 id="heading-54">8. Guided practice — Observe a running application safely</h2>
+<p>The purpose of this exercise is to connect your theoretical understanding of applications, processes and operating systems with an actual computer.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Exercise information</th>
+  <th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Objective</td>
+  <td>Identify the OS and observe a running application</td>
+</tr>
+<tr>
+  <td>Additional task</td>
+  <td>Save and reopen a disposable note</td>
+</tr>
+<tr>
+  <td>Background service</td>
+  <td>Understand one documented service</td>
+</tr>
+<tr>
+  <td>Estimated duration</td>
+  <td>20–30 minutes</td>
+</tr>
+<tr>
+  <td>Tools</td>
+  <td>Existing system settings, text editor and process monitor</td>
+</tr>
+<tr>
+  <td>Environment</td>
+  <td>Authorized local computer</td>
+</tr>
+<tr>
+  <td>Administrator access</td>
+  <td>Not required</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-55">8.1 Preflight</h3>
+<p>Complete these safety checks before beginning the exercise.</p>
+<div class="panel" id="safety"><div class="headrow"><h4 id="heading-56">Practical safety checklist</h4><span id="safetyCount" class="muted">0/6</span></div><progress id="safetyProgress" value="0" max="6" aria-label="Safety conditions checked"></progress><label class="checkrow"><input type="checkbox" class="safety-check">I have authorization to inspect this computer.</label><label class="checkrow"><input type="checkbox" class="safety-check">I have a private local practice folder and an existing text editor.</label><label class="checkrow"><input type="checkbox" class="safety-check">I will use my normal account and cancel elevation requests.</label><label class="checkrow"><input type="checkbox" class="safety-check">I will not terminate, suspend or change the priority of processes.</label><label class="checkrow"><input type="checkbox" class="safety-check">I will not disable services, change startup settings or install software.</label><label class="checkrow"><input type="checkbox" class="safety-check">I will not expose personal information or share complete system reports.</label><p class="status" id="safetyMessage" aria-live="polite">Check each condition before performing the practical exercise.</p></div>
+<p>Read-only inspection means you do not deliberately change system configuration or manage processes through administrative controls. Ordinary activities such as opening an editor, creating a practice document, saving it and closing it normally are permitted within your authorized workspace.</p>
+<h3 id="heading-57">8.2 Step 1 — Establish environment scope</h3>
+<p>First, identify which computing environment you are investigating.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Environment</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Physical host</td>
+  <td>The actual computer and its operating environment</td>
+</tr>
+<tr>
+  <td>Virtual machine (VM)</td>
+  <td>A software-defined computing environment</td>
+</tr>
+<tr>
+  <td>WSL</td>
+  <td>A Windows environment supporting Linux workloads</td>
+</tr>
+<tr>
+  <td>Remote environment</td>
+  <td>A computing environment located on another system</td>
+</tr>
+<tr>
+  <td>Unknown</td>
+  <td>The environment has not been confidently established</td>
+</tr>
+</tbody>
+</table></div>
+<p>A process monitor inside a virtual machine reports activity within that environment. It does not necessarily display every process running on the physical host.</p>
+<h4 id="heading-58">Operating-system inspection paths</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Platform</th>
+  <th>OS name and version</th>
+  <th>Read-only process view</th>
+  <th>Normal application closure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Windows</td>
+  <td>Settings → System → About</td>
+  <td>Task Manager → Processes</td>
+  <td>Save and close the practice window normally</td>
+</tr>
+<tr>
+  <td>macOS</td>
+  <td>Apple menu → About This Mac</td>
+  <td>Activity Monitor</td>
+  <td>Save and close or quit the practice application normally</td>
+</tr>
+<tr>
+  <td>Linux desktop</td>
+  <td>Settings → About</td>
+  <td>System Monitor or existing equivalent</td>
+  <td>Save and use the application's normal close or quit action</td>
+</tr>
+</tbody>
+</table></div>
+<p>These paths are examples. Actual menu names may vary by operating-system version and configuration.</p>
+<h4 id="heading-59">Windows example</h4>
+<div class="tiles screenshot-grid" style="--cols:2"><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Settings &gt; System &gt; About schematic" viewBox="0 0 340 196"><title>Settings &gt; System &gt; About schematic</title><rect x="3" y="3" width="334" height="190" rx="7" fill="#f8fafc" stroke="#8fa2b5"/><rect x="4" y="4" width="332" height="22" rx="6" fill="#dce5f0"/><text x="14" y="18" text-anchor="start" class="windowTitle" style="font-size:10px">Settings &gt; System &gt; About</text><text x="323" y="18" text-anchor="end" class="darktext" style="font-size:9px">—  □  ×</text><rect x="4" y="26" width="86" height="166" fill="#e9edf3"/><text x="13" y="44" text-anchor="start" class="darktext" style="font-size:9px">System</text><text x="13" y="68" text-anchor="start" class="darktext" style="font-size:9px">Display</text><text x="13" y="92" text-anchor="start" class="darktext" style="font-size:9px">Sound</text><text x="13" y="116" text-anchor="start" class="darktext" style="font-size:9px">Storage</text><text x="13" y="140" text-anchor="start" class="darktext" style="font-size:9px">About</text><rect x="8" y="126" width="77" height="17" rx="3" fill="#c9dbf6"/><text x="13" y="138" text-anchor="start" class="darktext" style="font-size:9px">About</text><text x="103" y="48" text-anchor="start" class="windowTitle" style="font-size:11px">Windows specifications</text><text x="103" y="74" text-anchor="start" class="darktext" style="font-size:9px">Edition</text><text x="218" y="74" text-anchor="start" class="darktext" style="font-size:9px">Example edition</text><text x="103" y="100" text-anchor="start" class="darktext" style="font-size:9px">Version</text><text x="218" y="100" text-anchor="start" class="darktext" style="font-size:9px">As displayed</text><text x="103" y="126" text-anchor="start" class="darktext" style="font-size:9px">OS build</text><text x="218" y="126" text-anchor="start" class="darktext" style="font-size:9px">As displayed</text></svg><strong>System information</strong><figcaption>Identify the OS name and version. Schematic only.</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Task Manager schematic" viewBox="0 0 340 196"><title>Task Manager schematic</title><rect x="3" y="3" width="334" height="190" rx="7" fill="#f8fafc" stroke="#8fa2b5"/><rect x="4" y="4" width="332" height="22" rx="6" fill="#dce5f0"/><text x="14" y="18" text-anchor="start" class="windowTitle" style="font-size:10px">Task Manager</text><text x="323" y="18" text-anchor="end" class="darktext" style="font-size:9px">—  □  ×</text><text x="14" y="43" text-anchor="start" class="darktext" style="font-size:10px">Processes   •   Read-only example</text><rect x="12" y="51" width="316" height="19" rx="3" fill="#e2e8f0"/><text x="18" y="64" text-anchor="start" class="darktext" style="font-size:9px">Name</text><text x="190" y="64" text-anchor="start" class="darktext" style="font-size:9px">CPU</text><text x="260" y="64" text-anchor="start" class="darktext" style="font-size:9px">Memory</text><rect x="12" y="70" width="316" height="23" fill="#edf2f8"/><text x="18" y="85" text-anchor="start" class="darktext" style="font-size:9px">Text editor</text><text x="190" y="85" text-anchor="start" class="darktext" style="font-size:9px">0.2%</text><text x="260" y="85" text-anchor="start" class="darktext" style="font-size:9px">45 MB</text><text x="18" y="108" text-anchor="start" class="darktext" style="font-size:9px">Web browser</text><text x="190" y="108" text-anchor="start" class="darktext" style="font-size:9px">3.4%</text><text x="260" y="108" text-anchor="start" class="darktext" style="font-size:9px">820 MB</text><rect x="12" y="116" width="316" height="23" fill="#edf2f8"/><text x="18" y="131" text-anchor="start" class="darktext" style="font-size:9px">Music player</text><text x="190" y="131" text-anchor="start" class="darktext" style="font-size:9px">1.1%</text><text x="260" y="131" text-anchor="start" class="darktext" style="font-size:9px">120 MB</text><text x="18" y="154" text-anchor="start" class="darktext" style="font-size:9px">Background helper</text><text x="190" y="154" text-anchor="start" class="darktext" style="font-size:9px">0.3%</text><text x="260" y="154" text-anchor="start" class="darktext" style="font-size:9px">35 MB</text><text x="14" y="181" text-anchor="start" class="darktext" style="font-size:8px">Illustrative values / not an actual system reading</text></svg><strong>Task Manager</strong><figcaption>Observe running applications. Schematic only.</figcaption></figure></div>
+<h4 id="heading-60">macOS and Linux alternatives</h4>
+<div class="tiles screenshot-grid" style="--cols:2"><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Activity Monitor schematic" viewBox="0 0 340 196"><title>Activity Monitor schematic</title><rect x="3" y="3" width="334" height="190" rx="7" fill="#f8fafc" stroke="#8fa2b5"/><rect x="4" y="4" width="332" height="22" rx="6" fill="#dce5f0"/><text x="14" y="18" text-anchor="start" class="windowTitle" style="font-size:10px">Activity Monitor</text><text x="323" y="18" text-anchor="end" class="darktext" style="font-size:9px">—  □  ×</text><text x="14" y="43" text-anchor="start" class="darktext" style="font-size:10px">Processes   •   Read-only example</text><rect x="12" y="51" width="316" height="19" rx="3" fill="#e2e8f0"/><text x="18" y="64" text-anchor="start" class="darktext" style="font-size:9px">Name</text><text x="190" y="64" text-anchor="start" class="darktext" style="font-size:9px">CPU</text><text x="260" y="64" text-anchor="start" class="darktext" style="font-size:9px">Memory</text><rect x="12" y="70" width="316" height="23" fill="#edf2f8"/><text x="18" y="85" text-anchor="start" class="darktext" style="font-size:9px">Text editor</text><text x="190" y="85" text-anchor="start" class="darktext" style="font-size:9px">0.2%</text><text x="260" y="85" text-anchor="start" class="darktext" style="font-size:9px">45 MB</text><text x="18" y="108" text-anchor="start" class="darktext" style="font-size:9px">Web browser</text><text x="190" y="108" text-anchor="start" class="darktext" style="font-size:9px">3.4%</text><text x="260" y="108" text-anchor="start" class="darktext" style="font-size:9px">820 MB</text><rect x="12" y="116" width="316" height="23" fill="#edf2f8"/><text x="18" y="131" text-anchor="start" class="darktext" style="font-size:9px">Music player</text><text x="190" y="131" text-anchor="start" class="darktext" style="font-size:9px">1.1%</text><text x="260" y="131" text-anchor="start" class="darktext" style="font-size:9px">120 MB</text><text x="18" y="154" text-anchor="start" class="darktext" style="font-size:9px">Background helper</text><text x="190" y="154" text-anchor="start" class="darktext" style="font-size:9px">0.3%</text><text x="260" y="154" text-anchor="start" class="darktext" style="font-size:9px">35 MB</text><text x="14" y="181" text-anchor="start" class="darktext" style="font-size:8px">Illustrative values / not an actual system reading</text></svg><strong>macOS Activity Monitor</strong><figcaption>Illustrative process-view schematic.</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="System Monitor schematic" viewBox="0 0 340 196"><title>System Monitor schematic</title><rect x="3" y="3" width="334" height="190" rx="7" fill="#f8fafc" stroke="#8fa2b5"/><rect x="4" y="4" width="332" height="22" rx="6" fill="#dce5f0"/><text x="14" y="18" text-anchor="start" class="windowTitle" style="font-size:10px">System Monitor</text><text x="323" y="18" text-anchor="end" class="darktext" style="font-size:9px">—  □  ×</text><text x="14" y="43" text-anchor="start" class="darktext" style="font-size:10px">Processes   •   Read-only example</text><rect x="12" y="51" width="316" height="19" rx="3" fill="#e2e8f0"/><text x="18" y="64" text-anchor="start" class="darktext" style="font-size:9px">Name</text><text x="190" y="64" text-anchor="start" class="darktext" style="font-size:9px">CPU</text><text x="260" y="64" text-anchor="start" class="darktext" style="font-size:9px">Memory</text><rect x="12" y="70" width="316" height="23" fill="#edf2f8"/><text x="18" y="85" text-anchor="start" class="darktext" style="font-size:9px">Text editor</text><text x="190" y="85" text-anchor="start" class="darktext" style="font-size:9px">0.2%</text><text x="260" y="85" text-anchor="start" class="darktext" style="font-size:9px">45 MB</text><text x="18" y="108" text-anchor="start" class="darktext" style="font-size:9px">Web browser</text><text x="190" y="108" text-anchor="start" class="darktext" style="font-size:9px">3.4%</text><text x="260" y="108" text-anchor="start" class="darktext" style="font-size:9px">820 MB</text><rect x="12" y="116" width="316" height="23" fill="#edf2f8"/><text x="18" y="131" text-anchor="start" class="darktext" style="font-size:9px">Music player</text><text x="190" y="131" text-anchor="start" class="darktext" style="font-size:9px">1.1%</text><text x="260" y="131" text-anchor="start" class="darktext" style="font-size:9px">120 MB</text><text x="18" y="154" text-anchor="start" class="darktext" style="font-size:9px">Background helper</text><text x="190" y="154" text-anchor="start" class="darktext" style="font-size:9px">0.3%</text><text x="260" y="154" text-anchor="start" class="darktext" style="font-size:9px">35 MB</text><text x="14" y="181" text-anchor="start" class="darktext" style="font-size:8px">Illustrative values / not an actual system reading</text></svg><strong>Linux System Monitor</strong><figcaption>Illustrative process-view schematic.</figcaption></figure></div>
+<p>These images are illustrative interface references, not observations of your computer.</p>
+<h3 id="heading-61">8.3 Step 2 — Observe the application</h3>
+<p>For example, on Windows, you can open Task Manager using <code>Ctrl + Shift + Esc</code>. Then open an existing text editor and identify its corresponding application entry.</p>
+<div class="panel"><div class="headrow"><h4 id="heading-62">Simulated process monitor</h4><span class="muted">Example only</span></div><div class="table-wrap"><table><thead><tr><th>Application</th><th>CPU</th><th>Memory</th></tr></thead><tbody><tr><td>Text editor</td><td>0.2%</td><td>45 MB</td></tr><tr><td>Web browser</td><td>3.4%</td><td>820 MB</td></tr><tr><td>Music player</td><td>1.1%</td><td>120 MB</td></tr><tr><td>Background helper</td><td>0.3%</td><td>35 MB</td></tr></tbody></table></div><figcaption>All values are invented for illustration. They are not expected measurements or typical resource requirements.</figcaption></div>
+<p>Record the application name, process monitor name, time of observation and any relevant metric if available. An application might appear as a grouped entry representing multiple processes. If the application cannot be confidently identified, check the monitor's filter or documented application name. Record it as unknown if uncertainty remains.</p>
+<h3 id="heading-63">8.4 Step 3 — Create, save and reopen a disposable note</h3>
+<p>Open your existing text editor and enter the following sentence:</p>
+<div class="panel"><div class="headrow"><strong>lesson08-guided-note.txt</strong><button type="button" id="copyNote" class="secondary">Copy text</button></div><hr><p id="noteText">Lesson 08: the editor uses operating-system facilities.</p><p id="noteCopyStatus" class="status copy-status" role="status"></p></div>
+<p>Save it within your authorized local practice folder. The complete exercise follows this sequence:</p>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Guided note experiment" viewBox="0 0 340 338"><title>Guided note experiment</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Open text editor</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Observe the application process</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">Create practice note</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">Enter the supplied sentence</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Predict the expected result</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">The same sentence should be retrievable</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">Save the note</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">Use the authorized practice folder</text><path d="M170.0 217 V234 M165.0 228 L170.0 234 L175.0 228" class="wire" fill="none"/><rect x="35.0" y="234" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="251.0" text-anchor="middle" class="bold" style="font-size:11px">Close and reopen</text><text x="170.0" y="265.0" text-anchor="middle" class="small" style="font-size:9.5px">Use normal application controls</text><path d="M170.0 274 V291 M165.0 285 L170.0 291 L175.0 285" class="wire" fill="none"/><rect x="35.0" y="291" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="308.0" text-anchor="middle" class="bold" style="font-size:11px">Compare the result</text><text x="170.0" y="322.0" text-anchor="middle" class="small" style="font-size:9.5px">Verify the exact reopened content</text></svg></figure>
+<h4 id="heading-64">Interactive demonstration: Opening, editing and saving</h4>
+<p>The following simulation demonstrates the conceptual difference between a stored program, an active document and a saved file.</p>
+<div class="panel" id="editorSim"><div class="headrow"><h4 id="heading-65">Simulated text editor</h4><span class="muted" id="editorState">Process closed</span></div><div class="simstate"><label for="workingText">Working document — simulated RAM</label><textarea id="workingText" placeholder="Type your practice sentence here" rows="4" disabled hidden></textarea><p class="status" id="closedEditor">The simulated editor is closed.</p></div><div class="sim-grid"><button type="button" id="openEditor">Open editor</button><button type="button" id="saveEditor" class="secondary" disabled>Save document</button><button type="button" id="closeEditor" class="secondary" disabled>Close editor</button><button type="button" id="reopenEditor" class="secondary" disabled>Reopen saved file</button></div><div class="simstate"><strong>Simulated persistent storage</strong><pre id="savedValue" class="plain">No document has been saved.</pre></div><p class="status" id="editorMessage" role="status">The editor program is stored but no simulated process is active.</p><div class="actions"><button type="button" id="resetEditor" class="secondary">Reset simulation</button></div><p class="muted">This is an educational simulation. It does not create real operating-system processes, access your hardware or write an actual file to persistent storage.</p></div>
+<p>In an actual editor, autosave, save-confirmation dialogs, existing processes and background helpers may change the behavior. Always observe the actual application rather than assume the simulation represents its exact implementation.</p>
+<h3 id="heading-66">8.5 Step 4 — Record a documented background service</h3>
+<p>The original lesson uses the Windows Print Spooler as its documented service example.</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Services — Print Spooler schematic" viewBox="0 0 340 196"><title>Services — Print Spooler schematic</title><rect x="3" y="3" width="334" height="190" rx="7" fill="#f8fafc" stroke="#8fa2b5"/><rect x="4" y="4" width="332" height="22" rx="6" fill="#dce5f0"/><text x="14" y="18" text-anchor="start" class="windowTitle" style="font-size:10px">Services — Print Spooler</text><text x="323" y="18" text-anchor="end" class="darktext" style="font-size:9px">—  □  ×</text><text x="15" y="45" text-anchor="start" class="windowTitle" style="font-size:12px">Print Spooler</text><text x="15" y="64" text-anchor="start" class="darktext" style="font-size:9px">General    Log On    Recovery    Dependencies</text><text x="17" y="86" text-anchor="start" class="darktext" style="font-size:9px">Service name</text><text x="128" y="86" text-anchor="start" class="darktext" style="font-size:9px">Print Spooler</text><text x="17" y="107" text-anchor="start" class="darktext" style="font-size:9px">Function</text><text x="128" y="107" text-anchor="start" class="darktext" style="font-size:9px">Manage print jobs</text><text x="17" y="128" text-anchor="start" class="darktext" style="font-size:9px">Startup type</text><text x="128" y="128" text-anchor="start" class="darktext" style="font-size:9px">Not verified</text><text x="17" y="149" text-anchor="start" class="darktext" style="font-size:9px">Status</text><text x="128" y="149" text-anchor="start" class="darktext" style="font-size:9px">Unknown</text><text x="17" y="178" text-anchor="start" class="darktext" style="font-size:9px">Local state is not established.</text></svg><figcaption>Print Spooler properties — schematic interface reference only. Do not use management controls.</figcaption></figure>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Service information</th>
+  <th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Name</td>
+  <td>Print Spooler</td>
+</tr>
+<tr>
+  <td>Platform</td>
+  <td>Windows</td>
+</tr>
+<tr>
+  <td>Primary function</td>
+  <td>Manages print jobs and coordinates parts of the printing process</td>
+</tr>
+<tr>
+  <td>Visible window required</td>
+  <td>No foreground management window is required</td>
+</tr>
+<tr>
+  <td>Installed on your computer</td>
+  <td>Not established</td>
+</tr>
+<tr>
+  <td>Currently running on your computer</td>
+  <td>Unknown until safely verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Print Spooler example explains the purpose of a background service. It does not prove that this service is installed, enabled or running on your particular machine. No actual print job or service configuration change is required.</p>
+<h3 id="heading-67">8.6 Step 5 — Write the evidence record</h3>
+<p>The following interactive worksheet recreates the original practical evidence-record table.</p>
+<div class="panel" id="evidenceForm"><h4 id="heading-68">Operating-system practical evidence record</h4><p class="muted">Complete using actual observations. Do not include sensitive system information.</p><div class="formfield"><label for="ev0">1. Neutral environment label and scope</label><textarea id="ev0" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev1">2. Date/time and OS name/version</label><textarea id="ev1" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev2">3. Settings view used</label><textarea id="ev2" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev3">4. Editor/application label and monitor</label><textarea id="ev3" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev4">5. Direct evidence of application presence</label><textarea id="ev4" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev5">6. Observed metric, scope and value</label><textarea id="ev5" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev6">7. Practice note name or sanitized relative path</label><textarea id="ev6" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev7">8. Expected content after reopening</label><textarea id="ev7" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev8">9. Actual reopened content/result</label><textarea id="ev8" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev9">10. Process observation after normal closure</label><textarea id="ev9" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev10">11. Background service and documented purpose</label><textarea id="ev10" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev11">12. Local service status, if safely known</label><textarea id="ev11" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev12">13. Evidence classifications, sources and uncertainty</label><textarea id="ev12" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><div class="formfield"><label for="ev13">14. Safety declaration and next action</label><textarea id="ev13" class="evidence-entry" rows="2" placeholder="Enter observation or justified unknown"></textarea></div><hr><div class="headrow"><span id="evidenceCount" class="muted">0/14 fields completed</span><button type="button" id="copyEvidence" class="secondary">Copy record</button></div><p id="evidenceCopyStatus" class="status copy-status" role="status"></p></div>
+<p>The worksheet remains blank until you supply actual evidence. Completing an illustrative simulation is not equivalent to investigating a live operating system.</p>
+<h3 id="heading-69">8.7 Step 6 — Explain what you verified</h3>
+<p>After completing the practical exercise, consider these three questions.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Expected conceptual explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>What did the editor do that differs from an OS responsibility?</td>
+  <td>The editor determined the document's content and editing behavior</td>
+</tr>
+<tr>
+  <td>How did you establish that an application was running?</td>
+  <td>By identifying a corresponding entry in an authorized process-monitoring view</td>
+</tr>
+<tr>
+  <td>What does successful file reopening establish?</td>
+  <td>The information was retrievable through the tested application and file path</td>
+</tr>
+</tbody>
+</table></div>
+<p>The process monitor does not establish every internal application operation. Successful reopening does not reveal the exact internal storage mechanism.</p>
+<h2 id="heading-70">9. Independent practice — Apply the mental model without copying</h2>
+<h3 id="heading-71">9.1 Four responsibilities in a fresh context</h3>
+<p>Suppose you are viewing a locally stored photograph while music is playing.</p>
+<div class="tiles screenshot-grid" style="--cols:2"><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Photo viewer schematic" viewBox="0 0 300 185"><title>Photo viewer schematic</title><rect x="3" y="3" width="294" height="177" rx="6" fill="#e8edf4" stroke="#a2b2c2"/><text x="13" y="16" text-anchor="start" class="darktext" style="font-size:10px">Photo viewer</text><rect x="15" y="25" width="270" height="137" rx="3" fill="#b5d4ea"/><circle cx="237" cy="54" r="14" fill="#f6d08a"/><path d="M15 162 L91 53 L161 148 L220 82 L285 162Z" fill="#647d8e"/><path d="M60 98 L91 53 L121 96 L96 86 L83 96Z" fill="#f1f3f4"/><path d="M15 162 L75 121 L144 154 L215 112 L285 162Z" fill="#567f72"/></svg><strong>Photo application</strong><figcaption>Illustrative photo-viewer interface.</figcaption></figure><figure class="panel tile"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Music player schematic" viewBox="0 0 300 185"><title>Music player schematic</title><rect x="3" y="3" width="294" height="177" rx="6" fill="#e8edf4" stroke="#a2b2c2"/><text x="13" y="17" text-anchor="start" class="darktext" style="font-size:10px">Music player</text><rect x="18" y="35" width="86" height="86" rx="6" fill="#435c77"/><circle cx="61" cy="78" r="28" fill="#b0c4d6"/><circle cx="61" cy="78" r="7" fill="#435c77"/><text x="120" y="55" text-anchor="start" class="darktext" style="font-size:12px">Practice audio</text><text x="120" y="73" text-anchor="start" class="darktext" style="font-size:10px">Local track</text><rect x="120" y="92" width="151" height="5" rx="2" fill="#b5c1cd"/><rect x="120" y="92" width="52" height="5" rx="2" fill="#0d9488"/><text x="120" y="111" text-anchor="start" class="darktext" style="font-size:9px">0:42</text><text x="271" y="111" text-anchor="end" class="darktext" style="font-size:9px">2:05</text><circle cx="150" cy="144" r="16" fill="#435c77"/><path d="M146 136 L157 144 L146 152Z" fill="#fff"/></svg><strong>Music application</strong><figcaption>Illustrative music-player interface.</figcaption></figure></div>
+<p>Identify the responsibilities of the OS and each application.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>OS responsibility</th>
+  <th>Application responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>File access</td>
+  <td>Select which photograph or audio file to open</td>
+</tr>
+<tr>
+  <td>Memory management</td>
+  <td>Maintain the active information needed for playback or display</td>
+</tr>
+<tr>
+  <td>CPU resource coordination</td>
+  <td>Execute photograph-processing or audio-processing logic</td>
+</tr>
+<tr>
+  <td>Device management</td>
+  <td>Decide what image or sound to present</td>
+</tr>
+<tr>
+  <td>Protection</td>
+  <td>Request operations within the allowed access context</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Photo and music application resource sharing" viewBox="0 0 340 253"><title>Photo and music application resource sharing</title><rect x="5.0" y="8" width="162.0" height="49" rx="5" class="neutral"/><text x="86.0" y="36.5" text-anchor="middle" class="bold" style="font-size:10px">Photo viewer</text><path d="M86.0 57 V76 H170 V92" class="wire" fill="none"/><rect x="173.0" y="8" width="162.0" height="49" rx="5" class="neutral"/><text x="254.0" y="36.5" text-anchor="middle" class="bold" style="font-size:10px">Music player</text><path d="M254.0 57 V76 H170 V92" class="wire" fill="none"/><rect x="34" y="92" width="272" height="61" rx="5" class="blue"/><text x="170.0" y="119.5" text-anchor="middle" class="bold" style="font-size:13px">Operating system</text><text x="170.0" y="133.5" text-anchor="middle" class="small" style="font-size:9.5px">Manages execution and shared resources</text><path d="M170 153 V183 H35 V200" class="wire" fill="none"/><rect x="4" y="200" width="62" height="41" rx="5" class="neutral"/><text x="35.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">CPU</text><path d="M170 153 V183 H102 V200" class="wire" fill="none"/><rect x="71" y="200" width="62" height="41" rx="5" class="neutral"/><text x="102.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">RAM</text><path d="M170 153 V183 H169 V200" class="wire" fill="none"/><rect x="138" y="200" width="62" height="41" rx="5" class="neutral"/><text x="169.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Storage</text><path d="M170 153 V183 H236 V200" class="wire" fill="none"/><rect x="205" y="200" width="62" height="41" rx="5" class="neutral"/><text x="236.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Display</text><path d="M170 153 V183 H303 V200" class="wire" fill="none"/><rect x="272" y="200" width="62" height="41" rx="5" class="neutral"/><text x="303.0" y="224.5" text-anchor="middle" class="bold" style="font-size:10px">Audio</text></svg><figcaption>The OS coordinates execution and resource access.</figcaption></figure>
+<p>The operating system provides resource access and coordination. It does not decide which photograph is artistically appropriate or which song the user wants to play next.</p>
+<h3 id="heading-72">9.2 Classify a supplied process-view fixture</h3>
+<p>The original lesson provides six example entries for independent classification.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Supplied entry</th>
+  <th>Supplied context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Note editor</td>
+  <td>A document window is currently open</td>
+</tr>
+<tr>
+  <td>Editor helper</td>
+  <td>Performs a supporting application task without a window</td>
+</tr>
+<tr>
+  <td>Print coordinator</td>
+  <td>Documented function manages print requests</td>
+</tr>
+<tr>
+  <td>Scheduled maintenance task</td>
+  <td>Runs when scheduled conditions are satisfied</td>
+</tr>
+<tr>
+  <td>Unknown worker</td>
+  <td>One high CPU reading is displayed</td>
+</tr>
+<tr>
+  <td>Saved note file</td>
+  <td>Stored on disk and not being executed</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-73">Interactive classification exercise</h4>
+<div class="panel" id="classification"><h4 id="heading-74">Classify the six supplied entries</h4><fieldset><legend>1. Note editor</legend><label for="class0" class="muted">Classification</label><select id="class0" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer0" hidden></div></fieldset><fieldset><legend>2. Editor helper</legend><label for="class1" class="muted">Classification</label><select id="class1" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer1" hidden></div></fieldset><fieldset><legend>3. Print coordinator</legend><label for="class2" class="muted">Classification</label><select id="class2" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer2" hidden></div></fieldset><fieldset><legend>4. Scheduled maintenance task</legend><label for="class3" class="muted">Classification</label><select id="class3" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer3" hidden></div></fieldset><fieldset><legend>5. Unknown worker</legend><label for="class4" class="muted">Classification</label><select id="class4" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer4" hidden></div></fieldset><fieldset><legend>6. Saved note file</legend><label for="class5" class="muted">Classification</label><select id="class5" class="classification-select"><option value="">Choose a classification</option><option value="Application with associated process">Application with associated process</option><option value="Background helper process">Background helper process</option><option value="Service function">Service function</option><option value="Scheduled background activity">Scheduled background activity</option><option value="Purpose unknown">Purpose unknown</option><option value="Stored data">Stored data</option></select><div class="answer" id="classAnswer5" hidden></div></fieldset><div class="actions"><button type="button" id="checkClass" disabled>Check classifications</button><button type="button" id="resetClass" class="secondary">Reset exercise</button></div><div id="classScore" class="status" role="status" hidden></div></div>
+<h4 id="heading-75">Answer guidance</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Entry</th>
+  <th>Correct interpretation</th>
+  <th>Remaining uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Note editor</td>
+  <td>Application with at least one associated process in this fixture</td>
+  <td>Exact process count</td>
+</tr>
+<tr>
+  <td>Editor helper</td>
+  <td>Background application-associated process</td>
+  <td>Whether it is a managed service</td>
+</tr>
+<tr>
+  <td>Print coordinator</td>
+  <td>Service functionality</td>
+  <td>Actual local installation and running status</td>
+</tr>
+<tr>
+  <td>Scheduled maintenance</td>
+  <td>Background work</td>
+  <td>Whether it runs continuously</td>
+</tr>
+<tr>
+  <td>Unknown worker</td>
+  <td>Unidentified activity</td>
+  <td>Purpose, safety and cause of resource usage</td>
+</tr>
+<tr>
+  <td>Saved note file</td>
+  <td>Stored data</td>
+  <td>Not a running process</td>
+</tr>
+</tbody>
+</table></div>
+<p>All six entries are supplied educational examples, not actual computer observations.</p>
+<h3 id="heading-76">9.3 Independently repeat the observation</h3>
+<p>Repeat the previous investigation with a new practice document. For example, create <code>lesson08-independent-note.txt</code> using a unique sentence of your own.</p>
+<p>Perform the following activities without copying the previous observations:</p>
+<ul>
+<li>Identify your operating environment and OS version.</li>
+<li>Locate your application in an authorized process monitor.</li>
+<li>Create, save and reopen a new practice note.</li>
+<li>Observe what happens to the process listing after normal closure.</li>
+<li>Distinguish application responsibilities, OS facilities and hardware responsibilities.</li>
+<li>Explain the purpose of one documented background service.</li>
+</ul>
+<p>If a suitable computer or process monitor is unavailable, conceptual practice remains possible, but live observation must remain pending.</p>
+<h3 id="heading-77">9.4 Reason through a possible failure</h3>
+<p>Suppose your text editor reports that it cannot save a document. What might be causing the problem?</p>
+<figure class="panel visual"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Potential causes of failed save" viewBox="0 0 340 280"><title>Potential causes of failed save</title><rect x="70" y="5" width="200" height="42" rx="5" class="amber"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Unable to save document</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">Cause not established</text><path d="M170 47 V61 H85 V77" class="wire" fill="none"/><rect x="5" y="77" width="160" height="49" rx="5" class="neutral"/><text x="85.0" y="98.5" text-anchor="middle" class="bold" style="font-size:11px">Application</text><text x="85.0" y="112.5" text-anchor="middle" class="small" style="font-size:9.5px">Invalid filename or defect</text><path d="M170 47 V61 H255 V77" class="wire" fill="none"/><rect x="175" y="77" width="160" height="49" rx="5" class="neutral"/><text x="255.0" y="98.5" text-anchor="middle" class="bold" style="font-size:11px">Access control</text><text x="255.0" y="112.5" text-anchor="middle" class="small" style="font-size:9.5px">Location not authorized</text><path d="M170 47 V61 H85 V153" class="wire" fill="none"/><rect x="5" y="153" width="160" height="49" rx="5" class="neutral"/><text x="85.0" y="174.5" text-anchor="middle" class="bold" style="font-size:11px">Storage</text><text x="85.0" y="188.5" text-anchor="middle" class="small" style="font-size:9.5px">Insufficient free capacity</text><path d="M170 47 V61 H255 V153" class="wire" fill="none"/><rect x="175" y="153" width="160" height="49" rx="5" class="neutral"/><text x="255.0" y="174.5" text-anchor="middle" class="bold" style="font-size:11px">File operation</text><text x="255.0" y="188.5" text-anchor="middle" class="small" style="font-size:9.5px">Incorrect path or format</text><rect x="40" y="226" width="260" height="43" rx="5" class="blue"/><text x="170.0" y="244.5" text-anchor="middle" class="bold" style="font-size:11px">Gather relevant evidence</text><text x="170.0" y="258.5" text-anchor="middle" class="small" style="font-size:9.5px">Error message, authorized path, storage status</text></svg><figcaption>These are possible explanations, not established diagnoses.</figcaption></figure>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Possible cause</th>
+  <th>Functional layer</th>
+  <th>Safe evidence to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Invalid filename</td>
+  <td>Application or file rules</td>
+  <td>Exact filename and displayed error</td>
+</tr>
+<tr>
+  <td>Unauthorized location</td>
+  <td>OS access control</td>
+  <td>Selected practice location and access message</td>
+</tr>
+<tr>
+  <td>Insufficient free space</td>
+  <td>Storage</td>
+  <td>Reported free space on the relevant volume</td>
+</tr>
+<tr>
+  <td>Internal application problem</td>
+  <td>Application software</td>
+  <td>Actual error text and documented behavior</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not change permissions, disable security mechanisms or intentionally fill storage to reproduce the problem. The engineering process begins with evidence and hypotheses rather than unsupported conclusions.</p>
+<h2 id="heading-78">10. Trade-offs, common misconceptions and engineering applications</h2>
+<h3 id="heading-79">10.1 Resource sharing and contention</h3>
+<p><strong>Contention</strong> occurs when multiple activities compete for limited computing resources. For example, a background task and a foreground application may both require CPU processing time. The operating system coordinates these requests, but the underlying physical capacity remains finite.</p>
+<h4 id="heading-80">Interactive simulation: CPU resource contention</h4>
+<p>Suppose a hypothetical computer has 100 units of processing capacity per interval. A foreground workload and a background workload both request some of that capacity.</p>
+<p>Adjust their requirements to understand resource contention.</p>
+<div class="panel" id="contention"><p class="muted">Illustrative processing capacity: 100 units per interval</p><label for="fgDemand">Foreground workload demand <output id="fgLabel" for="fgDemand">60 units</output></label><input type="range" id="fgDemand" min="0" max="100" step="5" value="60"><label for="bgDemand">Background workload demand <output id="bgLabel" for="bgDemand">25 units</output></label><input type="range" id="bgDemand" min="0" max="100" step="5" value="25"><hr><div class="stats"><div>Combined demand<strong id="totalDemand">85</strong>Processing units</div><div><span id="capacityLabel">Remaining capacity</span><strong id="capacityAmount">15</strong>Processing units</div></div><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Demand bar showing foreground and background demand against capacity of 100 units" viewBox="0 0 340 100"><title>Demand bar showing foreground and background demand against capacity of 100 units</title><rect x="10" y="25" width="320" height="36" rx="5" class="backdrop"/><rect id="fgBar" x="10" y="25" width="96" height="36" class="barfg"/><rect id="bgBar" x="106" y="25" width="40" height="36" class="barbg"/><path d="M170 14 V70" class="ruler" fill="none"/><text x="170" y="11" text-anchor="middle" class="small">Capacity limit</text><text x="10.0" y="83" text-anchor="middle" class="small">0</text><text x="90.0" y="83" text-anchor="middle" class="small">50</text><text x="170.0" y="83" text-anchor="middle" class="small">100</text><text x="250.0" y="83" text-anchor="middle" class="small">150</text><text x="330.0" y="83" text-anchor="middle" class="small">200</text></svg><div class="legend"><span><i style="background:#2563eb"></i>Foreground demand</span><span><i style="background:#0d9488"></i>Background demand</span></div><p id="capacityMessage" class="status good" role="status">Combined demand fits within the assumed processing capacity.</p><p class="muted">This is a simplified capacity model, not a real CPU scheduler, utilization measurement or benchmark.</p></div>
+<h4 id="heading-81">Resource-management trade-offs</h4>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Design consideration</th>
+  <th>Potential benefit</th>
+  <th>Constraint or risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Shared execution resources</td>
+  <td>Multiple programs can coexist</td>
+  <td>Competition can affect response time</td>
+</tr>
+<tr>
+  <td>Memory management and caching</td>
+  <td>Reuses information and supports active workloads</td>
+  <td>Physical memory remains finite</td>
+</tr>
+<tr>
+  <td>Background service availability</td>
+  <td>Functions are available without foreground interaction</td>
+  <td>May consume resources and require protection</td>
+</tr>
+<tr>
+  <td>On-demand background activity</td>
+  <td>Avoids some unnecessary continuous work</td>
+  <td>May require startup time</td>
+</tr>
+<tr>
+  <td>OS interfaces and drivers</td>
+  <td>Applications reuse supported hardware facilities</td>
+  <td>Compatibility differences remain</td>
+</tr>
+<tr>
+  <td>Access restrictions</td>
+  <td>Protects files and system resources</td>
+  <td>Legitimate operations require authorized access</td>
+</tr>
+</tbody>
+</table></div>
+<p>A high resource-utilization reading does not automatically identify a performance problem. Engineers must understand the workload, measurement scope, conditions and actual outcome.</p>
+<h3 id="heading-82">10.2 Safe troubleshooting patterns</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Observation</th>
+  <th>Possible explanation</th>
+  <th>Safe investigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Application window visible but process unidentified</td>
+  <td>Filter, grouping or different process name</td>
+  <td>Check monitor filter and documentation</td>
+</tr>
+<tr>
+  <td>Multiple process rows for one application</td>
+  <td>Multiprocess architecture or helpers</td>
+  <td>Record the displayed grouping</td>
+</tr>
+<tr>
+  <td>Process remains after closing a document</td>
+  <td>Application still active or helper remains</td>
+  <td>Observe normal behavior</td>
+</tr>
+<tr>
+  <td>Busy background process</td>
+  <td>Legitimate work, contention or another cause</td>
+  <td>Record relevant metric, time and scope</td>
+</tr>
+<tr>
+  <td>Service view requires administrator access</td>
+  <td>Restricted access</td>
+  <td>Cancel and use a documented example</td>
+</tr>
+<tr>
+  <td>File cannot be reopened</td>
+  <td>Incorrect location, unsuccessful save or format issue</td>
+  <td>Check authorized folder, exact name and error</td>
+</tr>
+<tr>
+  <td>Personal information appears in a tool</td>
+  <td>Unrelated system data is displayed</td>
+  <td>Record only necessary sanitized information</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-83">How engineers investigate problems</h4>
+<p>A good troubleshooting investigation follows a structured reasoning process.</p>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Troubleshooting reasoning process" viewBox="0 0 340 338"><title>Troubleshooting reasoning process</title><rect x="35.0" y="6" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="23.0" text-anchor="middle" class="bold" style="font-size:11px">Expected behavior</text><text x="170.0" y="37.0" text-anchor="middle" class="small" style="font-size:9.5px">What should happen?</text><path d="M170.0 46 V63 M165.0 57 L170.0 63 L175.0 57" class="wire" fill="none"/><rect x="35.0" y="63" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="80.0" text-anchor="middle" class="bold" style="font-size:11px">Actual observation</text><text x="170.0" y="94.0" text-anchor="middle" class="small" style="font-size:9.5px">What really happened?</text><path d="M170.0 103 V120 M165.0 114 L170.0 120 L175.0 114" class="wire" fill="none"/><rect x="35.0" y="120" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="137.0" text-anchor="middle" class="bold" style="font-size:11px">Environment</text><text x="170.0" y="151.0" text-anchor="middle" class="small" style="font-size:9.5px">Which OS, application and resource scope?</text><path d="M170.0 160 V177 M165.0 171 L170.0 177 L175.0 171" class="wire" fill="none"/><rect x="35.0" y="177" width="270" height="40" rx="5" class="blue"/><text x="170.0" y="194.0" text-anchor="middle" class="bold" style="font-size:11px">Hypothesis</text><text x="170.0" y="208.0" text-anchor="middle" class="small" style="font-size:9.5px">What might explain the difference?</text><path d="M170.0 217 V234 M165.0 228 L170.0 234 L175.0 228" class="wire" fill="none"/><rect x="35.0" y="234" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="251.0" text-anchor="middle" class="bold" style="font-size:11px">Uncertainty</text><text x="170.0" y="265.0" text-anchor="middle" class="small" style="font-size:9.5px">What remains unverified?</text><path d="M170.0 274 V291 M165.0 285 L170.0 291 L175.0 285" class="wire" fill="none"/><rect x="35.0" y="291" width="270" height="40" rx="5" class="neutral"/><text x="170.0" y="308.0" text-anchor="middle" class="bold" style="font-size:11px">Safe next action</text><text x="170.0" y="322.0" text-anchor="middle" class="small" style="font-size:9.5px">Collect relevant authorized evidence</text></svg></figure>
+<p>For example, if an editor fails to save a document, the engineer should record the actual error and investigate possible causes rather than immediately reinstalling the operating system.</p>
+<h3 id="heading-84">10.3 Common misconceptions</h3>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Incorrect understanding</th>
+  <th>Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>The OS is the entire computer</td>
+  <td>The OS is system software; a computer also contains hardware, other programs and data</td>
+</tr>
+<tr>
+  <td>The OS is only the desktop screen</td>
+  <td>The desktop is one interface; an OS can also support non-graphical workloads</td>
+</tr>
+<tr>
+  <td>The kernel is always the entire OS</td>
+  <td>Complete operating environments usually include additional software</td>
+</tr>
+<tr>
+  <td>Every application window represents one process</td>
+  <td>Applications can reuse processes or create multiple processes</td>
+</tr>
+<tr>
+  <td>A process continuously uses the CPU</td>
+  <td>Processes may wait while retaining their execution state</td>
+</tr>
+<tr>
+  <td>All background processes are services</td>
+  <td>Helpers, scheduled tasks and ordinary applications can operate in the background</td>
+</tr>
+<tr>
+  <td>Services must run continuously</td>
+  <td>Some services start when requested or when conditions are satisfied</td>
+</tr>
+<tr>
+  <td>High CPU utilization proves malware</td>
+  <td>Resource usage alone does not establish purpose or safety</td>
+</tr>
+<tr>
+  <td>Drivers and firmware are identical</td>
+  <td>They perform different functional roles</td>
+</tr>
+<tr>
+  <td>Closing a document terminates all associated processes</td>
+  <td>Document, window and application lifecycles may differ</td>
+</tr>
+<tr>
+  <td>Saving proves crash durability</td>
+  <td>Successful reopening only verifies retrievability under tested conditions</td>
+</tr>
+<tr>
+  <td>Administrator access is necessary to inspect a process</td>
+  <td>Authorized read-only tools may provide sufficient information</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="heading-85">10.4 Downstream engineering relevance</h3>
+<p>This lesson establishes foundational concepts used across multiple engineering disciplines.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Engineering discipline</th>
+  <th>Importance of this lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Software Engineering</td>
+  <td>Understand program execution, file operations and environmental dependencies</td>
+</tr>
+<tr>
+  <td>Python Programming and DSA</td>
+  <td>Distinguish stored source code, runtime facilities and executing programs</td>
+</tr>
+<tr>
+  <td>Data Engineering</td>
+  <td>Understand how workloads read, transform and retain information</td>
+</tr>
+<tr>
+  <td>DevOps and SRE</td>
+  <td>Understand workload status, background services and resource observations</td>
+</tr>
+<tr>
+  <td>Backend and Distributed Systems</td>
+  <td>Understand software that processes requests without visible windows</td>
+</tr>
+<tr>
+  <td>Machine Learning Engineering</td>
+  <td>Understand training and inference as computing workloads</td>
+</tr>
+<tr>
+  <td>MLOps and AI Infrastructure Engineering</td>
+  <td>Understand execution environments, process behavior and resource requirements</td>
+</tr>
+<tr>
+  <td>Full-Stack AI Engineering</td>
+  <td>Distinguish visible user interfaces from supporting background functionality</td>
+</tr>
+<tr>
+  <td>Cloud AI and Solution Architecture</td>
+  <td>Distinguish workload roles, computing environments and resource boundaries</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="heading-86">Real-world AI engineering example</h4>
+<p>Suppose you develop an AI application that receives a user's question and generates an answer.</p>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Illustrative AI application architecture" viewBox="0 0 340 400"><title>Illustrative AI application architecture</title><rect x="85" y="5" width="170" height="32" rx="5" class="neutral"/><text x="170.0" y="25.0" text-anchor="middle" class="bold" style="font-size:11px">User request</text><path d="M170 37 V60" class="wire" fill="none"/><rect x="8" y="60" width="324" height="170" rx="5" class="green"/><text x="170" y="78" text-anchor="middle" class="bold">AI application / request-processing service</text><rect x="36" y="88" width="268" height="25" rx="5" class="green"/><text x="170.0" y="104.5" text-anchor="middle" class="bold" style="font-size:10px">Receive and validate request</text><rect x="36" y="120" width="268" height="25" rx="5" class="green"/><text x="170.0" y="136.5" text-anchor="middle" class="bold" style="font-size:10px">Load required model or data</text><rect x="36" y="152" width="268" height="25" rx="5" class="green"/><text x="170.0" y="168.5" text-anchor="middle" class="bold" style="font-size:10px">Perform supported model computation</text><rect x="36" y="184" width="268" height="25" rx="5" class="green"/><text x="170.0" y="200.5" text-anchor="middle" class="bold" style="font-size:10px">Prepare and return response</text><path d="M162 230 V252 M178 252 V230" class="wire" fill="none"/><rect x="8" y="252" width="324" height="61" rx="5" class="blue"/><text x="170.0" y="279.5" text-anchor="middle" class="bold" style="font-size:12px">Operating-system facilities</text><text x="170.0" y="293.5" text-anchor="middle" class="small" style="font-size:9.5px">Execution, memory, files, networking, protection</text><path d="M170 313 V336" class="wire" fill="none"/><rect x="4" y="336" width="62" height="35" rx="5" class="neutral"/><text x="35.0" y="357.5" text-anchor="middle" class="bold" style="font-size:10px">CPU</text><rect x="71" y="336" width="62" height="35" rx="5" class="neutral"/><text x="102.0" y="357.5" text-anchor="middle" class="bold" style="font-size:10px">GPU*</text><rect x="138" y="336" width="62" height="35" rx="5" class="neutral"/><text x="169.0" y="357.5" text-anchor="middle" class="bold" style="font-size:10px">RAM</text><rect x="205" y="336" width="62" height="35" rx="5" class="neutral"/><text x="236.0" y="357.5" text-anchor="middle" class="bold" style="font-size:10px">Storage</text><rect x="272" y="336" width="62" height="35" rx="5" class="neutral"/><text x="303.0" y="357.5" text-anchor="middle" class="bold" style="font-size:10px">Network</text><text x="170" y="390" text-anchor="middle" class="small">*GPU use depends on workload and software support.</text></svg><figcaption>Illustrative AI application architecture based on the lesson’s resource-management model.</figcaption></figure>
+<p>Different parts of the system perform different responsibilities.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AI application</td>
+  <td>Implements the intended model-related behavior</td>
+</tr>
+<tr>
+  <td>Process</td>
+  <td>Represents the executing application instance</td>
+</tr>
+<tr>
+  <td>Request-processing service</td>
+  <td>Provides application functionality to consumers</td>
+</tr>
+<tr>
+  <td>Runtime and libraries</td>
+  <td>Provide supported program-execution and computational facilities</td>
+</tr>
+<tr>
+  <td>Operating system</td>
+  <td>Manages resources and provides execution and interaction facilities</td>
+</tr>
+<tr>
+  <td>CPU</td>
+  <td>Executes general-purpose instructions</td>
+</tr>
+<tr>
+  <td>GPU</td>
+  <td>Performs supported parallel computations where applicable</td>
+</tr>
+<tr>
+  <td>RAM</td>
+  <td>Holds active program and model-related information</td>
+</tr>
+<tr>
+  <td>Storage</td>
+  <td>Retains datasets, application files and model artifacts</td>
+</tr>
+<tr>
+  <td>Network adapter</td>
+  <td>Enables communication with clients and other systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>An AI service does not necessarily need a graphical interface, and it is not automatically an OS-managed service simply because it processes requests in the background. Understanding these distinctions is essential for later AI system architecture and infrastructure engineering.</p>
+<h2 id="heading-87">11. Knowledge assessment and answer guidance</h2>
+<p>The original lesson contains 15 conceptual questions. These test your understanding of the operating system, applications, processes, services and evidence-based engineering reasoning.</p>
+<h3 id="heading-88">11.1 Questions</h3>
+<p>Attempt each question independently before revealing its answer.</p>
+<h3 id="heading-89">11.2 Answer guidance</h3>
+<div class="panel quiz" id="quiz"><div class="headrow"><h4 id="heading-90">Interactive knowledge assessment</h4><span id="quizCount" class="muted">0/15 revealed</span></div><progress id="quizProgress" value="0" max="15" aria-label="Answers revealed"></progress><details class="quiz-question"><summary>1. What is an operating system, and why is it different from the CPU?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>An operating system is system software that manages computing resources and provides facilities for executing programs. A CPU is physical processing hardware that executes instructions.</p></div></details><details class="quiz-question"><summary>2. Name four operating-system responsibilities with familiar examples.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>CPU resource management allows multiple applications to share processing time. Memory management supports active programs. File management allows saving documents. Device management enables keyboard input and display output. Networking and protection are additional valid responsibilities.</p></div></details><details class="quiz-question"><summary>3. Distinguish an installed editor application, its stored executable, its running process and its document.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>The application provides editing functionality. The executable contains instructions. The process represents an execution instance and its associated state. The document contains information being edited.</p></div></details><details class="quiz-question"><summary>4. Can one application have multiple processes? Can two documents share one process?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>Yes to both. Application architecture determines how execution is organized. The number of windows or documents does not reliably establish the number of processes.</p></div></details><details class="quiz-question"><summary>5. What is a background service? Give an example.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>A background service provides a function without requiring a foreground window. The Windows Print Spooler is a documented example of a printing-related service. This does not establish its local running status.</p></div></details><details class="quiz-question"><summary>6. Why is an application helper without a window not necessarily an OS-managed service?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>Background activity describes how software relates to user interaction. A helper may exist only to support its parent application. Its managed-service identity requires separate evidence.</p></div></details><details class="quiz-question"><summary>7. Does high CPU utilization prove that a process is malicious or faulty?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>No. Record the actual resource metric, observation time, tool and scope. Investigate its documented purpose and avoid terminating it without authorization.</p></div></details><details class="quiz-question"><summary>8. What is the kernel, and why is it not necessarily the entire operating system?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>The kernel provides fundamental resource-management and protection mechanisms. A complete operating environment can also include libraries, utilities, interfaces and supporting services.</p></div></details><details class="quiz-question"><summary>9. Explain user space and the role of a device driver.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>User space is an execution environment with restrictions on direct access to protected resources. A driver supports software interaction with a hardware device. Driver implementation and placement vary by platform.</p></div></details><details class="quiz-question"><summary>10. Explain what happens when a user opens a text editor.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>The system receives a launch request, establishes or reuses an execution context, makes instructions and working information accessible, and coordinates execution using CPU, memory and device facilities.</p></div></details><details class="quiz-question"><summary>11. Explain what happens during a Save As operation.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>The application determines the content and target filename, requests file operations, and OS/filesystem and device-control mechanisms coordinate access to storage. Buffering and asynchronous work may occur, so it is not necessarily a direct CPU-to-disk operation.</p></div></details><details class="quiz-question"><summary>12. An editor remains in the process list after its document is closed. What can you conclude?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>If correctly identified, you can conclude that the corresponding entry remains visible at the observation time. The application may still be open, or a helper or shared process may remain. The cause and health of the process are not established.</p></div></details><details class="quiz-question"><summary>13. Why does reopening a saved document not prove crash durability or reveal internal memory operations?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>Successful reopening establishes that the content is retrievable in the tested environment. It does not establish the precise physical write sequence, memory movements or recovery after every possible failure.</p></div></details><details class="quiz-question"><summary>14. What should you do if a process monitor requests administrator privileges or offers an End task control?</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>Cancel the elevation request and avoid process-management controls. Use an authorized read-only alternative or record the unavailable information as unknown.</p></div></details><details class="quiz-question"><summary>15. Explain one benefit and one trade-off of a background service, including a relevant engineering discipline.</summary><div class="answer"><span class="eyebrow">Answer explanation</span><p>A printing or request-processing service can provide functionality without an active window. It may consume memory, CPU or network resources and require appropriate access controls. These concepts are important in DevOps, backend engineering and AI infrastructure.</p></div></details><button type="button" id="quizAll" class="secondary">Reveal all answers</button></div>
+<h2 id="heading-91">Final conceptual understanding</h2>
+<p>The most important objective of this lesson is understanding the relationship between hardware, operating systems, applications, processes and services.</p>
+<figure class="panel visual wide-diagram"><svg xmlns="http://www.w3.org/2000/svg" class="diagram" role="img" aria-label="Relationships among applications processes OS and hardware" viewBox="0 0 340 344"><title>Relationships among applications processes OS and hardware</title><rect x="10" y="5" width="320" height="49" rx="5" class="neutral"/><text x="170.0" y="26.5" text-anchor="middle" class="bold" style="font-size:11px">User or business requirement</text><text x="170.0" y="40.5" text-anchor="middle" class="small" style="font-size:9.5px">What needs to be accomplished?</text><path d="M170 54 V77" class="wire" fill="none"/><rect x="10" y="77" width="320" height="66" rx="5" class="green"/><text x="170" y="95" text-anchor="middle" class="bold">Application software</text><rect x="24" y="106" width="142" height="26" rx="5" class="green"/><text x="95.0" y="123.0" text-anchor="middle" class="bold" style="font-size:10px">Foreground functionality</text><rect x="174" y="106" width="152" height="26" rx="5" class="green"/><text x="250.0" y="123.0" text-anchor="middle" class="bold" style="font-size:10px">Background functionality</text><path d="M170 143 V166" class="wire" fill="none"/><rect x="46" y="166" width="248" height="35" rx="5" class="neutral"/><text x="170.0" y="180.5" text-anchor="middle" class="bold" style="font-size:11px">Execution through process(es)</text><text x="170.0" y="194.5" text-anchor="middle" class="small" style="font-size:9.5px">Running instances and working state</text><path d="M170 201 V224" class="wire" fill="none"/><rect x="10" y="224" width="320" height="49" rx="5" class="blue"/><text x="170.0" y="245.5" text-anchor="middle" class="bold" style="font-size:11px">Operating-system facilities</text><text x="170.0" y="259.5" text-anchor="middle" class="small" style="font-size:9.5px">Resource coordination, interfaces and protection</text><path d="M170 273 V296" class="wire" fill="none"/><rect x="10" y="296" width="320" height="40" rx="5" class="neutral"/><text x="170.0" y="313.0" text-anchor="middle" class="bold" style="font-size:11px">Hardware resources</text><text x="170.0" y="327.0" text-anchor="middle" class="small" style="font-size:9.5px">CPU · RAM · Storage · Devices · Network</text></svg><figcaption>Conceptual relationship, not a universal physical architecture or rigid execution sequence.</figcaption></figure>
+<div class="table-wrap" role="region" aria-label="Scrollable reference table" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Remember it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Hardware</td>
+  <td>Physical equipment that performs or supports computing operations</td>
+</tr>
+<tr>
+  <td>Operating system</td>
+  <td>System software that manages computing resources and provides execution facilities</td>
+</tr>
+<tr>
+  <td>Kernel</td>
+  <td>Fundamental resource-management and protection mechanisms</td>
+</tr>
+<tr>
+  <td>Application</td>
+  <td>Software that performs a user or business task</td>
+</tr>
+<tr>
+  <td>Program</td>
+  <td>Instructions represented for execution</td>
+</tr>
+<tr>
+  <td>Process</td>
+  <td>A program execution instance and its associated state</td>
+</tr>
+<tr>
+  <td>Background service</td>
+  <td>Functionality available without requiring a foreground window</td>
+</tr>
+<tr>
+  <td>Helper process</td>
+  <td>An execution instance supporting another application</td>
+</tr>
+<tr>
+  <td>Device driver</td>
+  <td>Software supporting interaction with hardware</td>
+</tr>
+<tr>
+  <td>User space</td>
+  <td>An environment for programs with restricted direct access to protected resources</td>
+</tr>
+<tr>
+  <td>Firmware</td>
+  <td>Software closely associated with device or platform control</td>
+</tr>
+<tr>
+  <td>Data</td>
+  <td>Information used, processed or retained by software</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The application determines what work needs to be performed. The operating system provides facilities for managing execution and resource access. The hardware performs and supports the underlying operations. A process represents executing software, while a service describes functionality provided to consumers.</strong></p>
+<p>These distinctions form an essential foundation for software engineering, Linux, backend development, DevOps, machine learning engineering, MLOps and AI infrastructure engineering.</p>
+<p><strong>Source and review:</strong> The complete 651-line file <code>08-operating-systems-applications-and-background-services.md</code> was reopened and reviewed for the previous explanation. This learning note retains Sections 1–11, their subsection hierarchy, instructional tables, practical exercises and knowledge assessments. Additional conceptual illustrations, interactive exercises and simulations are included to improve understanding; their example values are not actual system measurements. Section 12 — mastery verification, learning notes, completion requirements and next learning action — has been intentionally excluded as requested. No source files were modified. Web-sourced interface images have been replaced by offline SVG schematic illustrations; these are not genuine screenshots. All exercise data remains local to the page; the editor simulation does not write a real file.</p>
+<footer>Computer Fundamentals · Lesson 08 · Offline HTML learning note</footer></main></div><script>
+(()=>{'use strict'; const $=id=>document.getElementById(id); const all=s=>Array.from(document.querySelectorAll(s));
+const theme=$('themeToggle');function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'Light mode':'Dark mode';theme.setAttribute('aria-pressed',String(t==='dark'));}
+let initial='light';try{initial=localStorage.getItem('lesson08-theme')||'light';}catch(e){}setTheme(initial==='dark'?'dark':'light');theme.addEventListener('click',()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('lesson08-theme',t)}catch(e){}});
+$('mobileNav').addEventListener('click',()=>{let o=$('sidebar').classList.toggle('open');$('mobileNav').setAttribute('aria-expanded',String(o));});all('#toc a').forEach(a=>a.addEventListener('click',()=>{$('sidebar').classList.remove('open');$('mobileNav').setAttribute('aria-expanded','false');}));
+const heads=all('main h2,main h3');function scrollUpdate(){const h=document.documentElement, max=h.scrollHeight-innerHeight;$('readingProgress').style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%';let id=heads[0]?.id;for(const head of heads){if(head.getBoundingClientRect().top<=115)id=head.id;else break;}all('#toc a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}window.addEventListener('scroll',scrollUpdate,{passive:true});window.addEventListener('resize',scrollUpdate);scrollUpdate();
+async function copyText(text,status){let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);ok=true;}}catch(e){}if(!ok){let t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.left='-9999px';document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch(e){}t.remove();}status.textContent=ok?'Copied to clipboard.':'Clipboard unavailable. Select and copy the text manually.';status.className='status copy-status '+(ok?'good':'warn');if(!ok){let t=document.createElement('textarea');t.readOnly=true;t.value=text;t.rows=5;status.append(t);t.select();}}
+$('copyNote').addEventListener('click',()=>copyText($('noteText').textContent,$('noteCopyStatus')));
+const checks=all('.safety-check');function safety(){let n=checks.filter(x=>x.checked).length;$('safetyCount').textContent=n+'/6';$('safetyProgress').value=n;$('safetyMessage').textContent=n===6?'All six safety conditions checked.':'Check each condition before performing the practical exercise.';$('safetyMessage').className='status'+(n===6?' good':'');}checks.forEach(c=>c.addEventListener('change',safety));safety();
+let active=false, saved=null;const work=$('workingText');function editorRender(msg){$('editorState').textContent=active?'Process active':'Process closed';$('editorState').className=active?'status good':'muted';work.disabled=!active;work.hidden=!active;$('closedEditor').hidden=active;$('openEditor').disabled=active;$('saveEditor').disabled=!active;$('closeEditor').disabled=!active;$('reopenEditor').disabled=saved===null;$('savedValue').textContent=saved===null?'No document has been saved.':saved===''?'(Empty saved document)':saved;if(msg)$('editorMessage').textContent=msg;}
+$('openEditor').addEventListener('click',()=>{active=true;work.value='';editorRender('A simulated execution instance has been established.');work.focus();});work.addEventListener('input',()=>editorRender('The working document has changed. Saved storage remains unchanged until Save is selected.'));
+$('saveEditor').addEventListener('click',()=>{if(!active)return;saved=work.value;editorRender('The current document has been copied to simulated persistent storage.');});$('closeEditor').addEventListener('click',()=>{active=false;work.value='';editorRender('The simulated editor has closed. Unsaved working changes are discarded in this simplified model.');});$('reopenEditor').addEventListener('click',()=>{if(saved===null)return;active=true;work.value=saved;editorRender('The saved information has been retrieved into the simulated working document.');});$('resetEditor').addEventListener('click',()=>{active=false;saved=null;work.value='';editorRender('The simulation has been reset.');});editorRender();
+const fields=["Neutral environment label and scope", "Date/time and OS name/version", "Settings view used", "Editor/application label and monitor", "Direct evidence of application presence", "Observed metric, scope and value", "Practice note name or sanitized relative path", "Expected content after reopening", "Actual reopened content/result", "Process observation after normal closure", "Background service and documented purpose", "Local service status, if safely known", "Evidence classifications, sources and uncertainty", "Safety declaration and next action"], entries=all('.evidence-entry');function evidenceUpdate(){$('evidenceCount').textContent=entries.filter(x=>x.value.trim()).length+'/14 fields completed';}entries.forEach(x=>x.addEventListener('input',evidenceUpdate));$('copyEvidence').addEventListener('click',()=>copyText(fields.map((f,i)=>f+': '+(entries[i].value.trim()||'Not recorded')).join('\n'),$('evidenceCopyStatus')));evidenceUpdate();
+const correct=["Application with associated process", "Background helper process", "Service function", "Scheduled background activity", "Purpose unknown", "Stored data"], selects=all('.classification-select');function hideClass(){selects.forEach((x,i)=>{$('classAnswer'+i).hidden=true;$('classAnswer'+i).textContent='';});$('classScore').hidden=true;$('checkClass').disabled=selects.some(x=>!x.value);}selects.forEach(x=>x.addEventListener('change',hideClass));$('checkClass').addEventListener('click',()=>{let count=0;selects.forEach((x,i)=>{let ok=x.value===correct[i];count+=Number(ok);let a=$('classAnswer'+i);a.textContent=(ok?'Correct. ':'Review this classification. ')+'Expected classification: '+correct[i];a.hidden=false;});$('classScore').textContent=count+'/6 correct classifications in this supplied exercise';$('classScore').hidden=false;});$('resetClass').addEventListener('click',()=>{selects.forEach(x=>x.value='');hideClass();});hideClass();
+function capacity(){let f=Number($('fgDemand').value),b=Number($('bgDemand').value),total=f+b;$('fgLabel').textContent=f+' units';$('bgLabel').textContent=b+' units';$('totalDemand').textContent=total;$('capacityLabel').textContent=total>100?'Demand above capacity':'Remaining capacity';$('capacityAmount').textContent=Math.abs(100-total);$('fgBar').setAttribute('width',f*1.6);$('bgBar').setAttribute('x',10+f*1.6);$('bgBar').setAttribute('width',b*1.6);let m=$('capacityMessage');m.className='status '+(total>100?'warn':total<100?'good':'');m.textContent=total>100?'Combined demand exceeds the assumed processing capacity. Some work must wait, be deferred or otherwise be managed.':total===100?'Combined demand equals the assumed processing capacity. No spare capacity remains in this simplified model.':'Combined demand fits within the assumed processing capacity.';}
+$('fgDemand').addEventListener('input',capacity);$('bgDemand').addEventListener('input',capacity);capacity();
+let quiz=all('.quiz-question');function updateQuiz(){let n=quiz.filter(x=>x.open).length;$('quizCount').textContent=n+'/15 revealed';$('quizProgress').value=n;$('quizAll').textContent=n===15?'Hide all answers':'Reveal all answers';}quiz.forEach(x=>x.addEventListener('toggle',updateQuiz));$('quizAll').addEventListener('click',()=>{let show=!quiz.every(x=>x.open);quiz.forEach(x=>x.open=show);updateQuiz();});updateQuiz();
+})();
+</script></body></html>

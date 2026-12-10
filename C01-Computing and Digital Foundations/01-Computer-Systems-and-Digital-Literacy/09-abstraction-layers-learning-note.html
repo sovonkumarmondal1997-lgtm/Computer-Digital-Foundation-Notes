@@ -1,0 +1,1736 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>09 — Abstraction Layers from Hardware to Applications</title><style>:root{color-scheme:light;--bg:#fff;--panel:#f7f7f8;--soft:#f1f2f3;--text:#202123;--muted:#656970;--border:#dedfe3;--accent:#087f6a;--accent-soft:#e9f6f2;--blue:#2563eb;--teal:#0d9488;--shadow:0 2px 10px #1e293b08;--header:64px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#212121;--panel:#292929;--soft:#333;--text:#ececec;--muted:#b4b4b4;--border:#444;--accent:#69d7ba;--accent-soft:#243c34;--blue:#80aaff;--teal:#6ed9ca;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#212121;--panel:#292929;--soft:#333;--text:#ececec;--muted:#b4b4b4;--border:#444;--accent:#69d7ba;--accent-soft:#243c34;--blue:#80aaff;--teal:#6ed9ca;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--text);line-height:1.72;overflow-wrap:break-word}a{color:var(--accent)}button,input,textarea{font:inherit}button{background:var(--accent);border:1px solid var(--accent);color:var(--bg);font-weight:600;font-size:.86rem;padding:.52rem .85rem;border-radius:8px;cursor:pointer;line-height:1.35}button.secondary{background:var(--bg);color:var(--text);border-color:var(--border)}button:hover{filter:brightness(.96)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:active{transform:translateY(1px)}.skip{position:absolute;left:-1000px;top:0;background:var(--bg);z-index:100;padding:10px}.skip:focus{left:10px}.topbar{position:sticky;top:0;z-index:5;height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--border);background:var(--bg);gap:10px}.brand{font-weight:700;letter-spacing:-.02em}.brand span{font-weight:400;color:var(--muted);font-size:.9rem}.toolbar{display:flex;gap:8px;flex-shrink:0}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1510px;margin:auto}aside{position:sticky;top:var(--header);height:calc(100vh - var(--header));align-self:start;padding:28px 20px;overflow:auto;border-right:1px solid var(--border);background:var(--panel)}nav{display:flex;flex-direction:column;gap:3px}nav strong{padding:0 10px 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}nav a{font-size:.83rem;color:var(--text);text-decoration:none;padding:8px 10px;border-radius:7px;line-height:1.45}nav a:hover,nav a.active{background:var(--soft)}nav a.active{color:var(--accent);font-weight:650}main{width:min(100%,920px);padding:42px 52px 72px;margin:0 auto;min-width:0}.eyebrow{font-size:.72rem;letter-spacing:.11em;font-weight:750;color:var(--accent);margin-bottom:10px}h1,h2,h3,h4{line-height:1.3;letter-spacing:-.025em}h1{font-size:clamp(1.85rem,4vw,2.65rem);margin:0 0 20px;font-weight:740}h2{font-size:1.64rem;margin:48px 0 18px;padding-top:26px;border-top:1px solid var(--border);font-weight:720}h3{font-size:1.23rem;margin:30px 0 13px;font-weight:700}h4{font-size:1.03rem;margin:24px 0 11px;font-weight:700}p{margin:12px 0}strong{font-weight:670}ul,ol{padding-left:25px;margin:12px 0 18px}li{padding-left:4px;margin:5px 0}.muted{color:var(--muted)}.small{font-size:.82rem}.source-ref{font-size:.76rem;color:var(--muted);margin-top:22px}code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.86em;background:var(--soft);border-radius:4px;padding:2px 5px}pre{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:17px 20px;overflow:auto;line-height:1.6;margin:18px 0}pre code{background:none;padding:0;font-size:.86rem;white-space:pre}.table-wrap{overflow:auto;max-width:100%;margin:18px 0 24px;border:1px solid var(--border);border-radius:9px}table{border-collapse:collapse;width:100%;text-align:left;font-size:.91rem;line-height:1.55}th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--border)}th{font-weight:700;background:var(--panel);text-align:left}tr:last-child td{border-bottom:none}td:first-child{font-weight:550}td code{overflow-wrap:anywhere}table:has(th:nth-child(4)){min-width:620px}table:has(th:nth-child(5)){min-width:760px}.diagram,.interactive{border:1px solid var(--border);border-radius:14px;padding:20px;margin:22px 0;background:var(--bg);box-shadow:var(--shadow)}.diagram{max-width:700px;margin-left:auto;margin-right:auto}.diagram .node{border:1px solid var(--border);border-radius:9px;padding:11px 14px;text-align:center;background:var(--panel);line-height:1.5;min-width:0}.node strong{display:block;font-size:.94rem}.node span{display:block;font-size:.81rem;color:var(--muted);margin-top:4px}.node.emphasis{background:var(--accent-soft);border-color:var(--accent)}.node.blue{border-color:#7398ec}.node.teal{border-color:#5eaaa0}.node.purple{border-color:#a18ad5}.node.amber{border-color:#c18d4d}.node.slate{border-color:#9299a8}.diagram .node+.node{margin-top:9px}.diagram .diagram-grid+.node{margin-top:10px}.diagram-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:9px}.diagram-grid .node+.node{margin-top:0}.arrow{display:block;height:26px;width:28px;margin:2px auto;color:var(--muted)}.fork{width:100%;height:34px;display:block;color:var(--muted)}.drawing{width:100%;height:auto;display:block;max-height:780px}.drawing text{font-family:system-ui,sans-serif;font-size:15px;fill:var(--text)}.drawing .svg-bold{font-weight:700;font-size:17px}.drawing .svg-small{font-size:12px}.svg-node{fill:var(--panel);stroke:var(--border);stroke-width:1.5}.svg-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}.svg-blue{fill:var(--panel);stroke:var(--blue);stroke-width:1.2}.svg-teal{fill:var(--panel);stroke:var(--teal);stroke-width:1.2}.stroke{fill:none;stroke:var(--muted);stroke-width:1.6}figcaption{font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center;margin-top:12px}hr{border:0;border-top:1px solid var(--border);margin:16px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare>div{border:1px solid var(--border);border-radius:10px;padding:12px}.compare h4{margin:0}.compare p{margin:4px 0 14px;font-size:.8rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar output{font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted)}progress{display:block;width:100%;height:9px;margin:14px 0 12px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--accent);background:var(--soft)}progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.tasks{display:flex;flex-direction:column;gap:3px}.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.5;font-size:.92rem}.task input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent)}.task input:checked+span{text-decoration:line-through;color:var(--muted)}.interactive h3{margin:0 0 14px}.field{display:block;margin:13px 0 5px;font-size:.85rem;font-weight:650}textarea{display:block;width:100%;min-height:46px;resize:vertical;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;line-height:1.5;font-size:.91rem}textarea[hidden]{display:none}.actions{justify-content:flex-start;margin-top:16px}.question{border-top:1px solid var(--border)}.question summary{cursor:pointer;padding:14px 26px 14px 0;list-style:none;position:relative;font-weight:600;font-size:.94rem;line-height:1.5}.question summary::-webkit-details-marker{display:none}.question summary::after{content:'+';position:absolute;right:4px;top:14px;color:var(--muted);font-size:1.1rem}.question[open] summary::after{content:'−'}.qnum{color:var(--muted);font-weight:500;display:inline-block;min-width:1.8em}.answer{background:var(--panel);border-radius:8px;padding:13px 16px;margin:0 0 14px;line-height:1.6;font-size:.92rem}.answer p{margin:5px 0 0}footer{border-top:1px solid var(--border);padding-top:18px;margin-top:35px;font-size:.78rem;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:215px minmax(0,1fr)}main{padding:30px 28px 60px}aside{padding:20px 12px}}
+@media(max-width:680px){.topbar{padding:0 13px;height:58px}.brand{font-size:.9rem}.brand span{display:none}.layout{display:block}aside{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px 18px}nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}nav strong{grid-column:1/-1;padding-bottom:4px}nav a{font-size:.76rem;padding:6px}aside p{display:none}main{padding:26px 18px 50px}h2{font-size:1.42rem}h3{font-size:1.14rem}.diagram,.interactive{padding:13px}.diagram-grid{gap:5px}.node strong{font-size:.83rem}.node span{font-size:.75rem}.diagram .node{padding:8px 6px}.compare{grid-template-columns:1fr}.table-wrap table{min-width:440px}.table-wrap table:has(th:nth-child(4)){min-width:620px}.table-wrap table:has(th:nth-child(5)){min-width:760px}.drawing text{font-weight:550}pre{padding:13px}button{padding:8px 10px}}
+@media print{html{scroll-padding:0}body{background:#fff;color:#111}.topbar,aside,.skip,.toolbar,button,footer{display:none!important}.layout{display:block}main{padding:0;width:100%;max-width:none}h2{break-after:avoid}h3,h4{break-after:avoid}.diagram{break-inside:avoid;box-shadow:none}.table-wrap{overflow:visible}table{min-width:0!important;font-size:9pt}th,td{padding:5px 7px}.interactive{box-shadow:none}details .answer{display:block!important}details summary::after{display:none}.source-ref{font-size:8pt}a{color:#111}:root{--bg:#fff;--panel:#f4f4f4;--soft:#eee;--text:#111;--muted:#555;--border:#ccc;--accent:#087f6a;--accent-soft:#e9f6f2;--blue:#2563eb;--teal:#0d9488}}
+.wide-svg{overflow-x:auto;max-width:100%}.wide-svg .drawing{min-width:540px}@media print{.wide-svg .drawing{min-width:0}.wide-svg{overflow:visible}}
+</style></head><body><a class="skip" href="#main">Skip to learning note</a><header class="topbar"><div class="brand">Computer Fundamentals <span> / Lesson 09</span></div><div class="toolbar"><button class="secondary" id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button><button class="secondary" id="print" type="button">Print</button></div></header><div class="layout"><aside><nav aria-label="Table of contents"><strong>Contents</strong><a href="#section-1">1. Introduction, prerequisites and learning objectives</a><a href="#section-2">2. Abstraction and interface — The foundational mental model</a><a href="#section-3">3. A layer model of the computer system</a><a href="#section-4">4. File abstraction — Saving a note across layers</a><a href="#section-5">5. Webpage abstraction — Layers across separate systems</a><a href="#section-6">6. Engineering trade-offs — Why abstractions matter</a><a href="#section-7">7. Fault-layer reasoning without inducing failures</a><a href="#section-8">8. Guided practical activity — Observe a task and explain its layers</a><a href="#section-9">9. Independent practice and competency transfer</a><a href="#section-10">10. Common mistakes and engineering applications</a><a href="#section-11">11. Knowledge assessment and answer guidance</a><a href="#summary">Final conceptual summary</a></nav><p class="small muted">Offline learning note · Sections 1–11</p></aside><main id="main"><div class="eyebrow">C01 · COMPUTING AND DIGITAL FOUNDATIONS</div><h1 id="top">09 — Abstraction Layers from Hardware to Applications</h1>
+<p><strong>Discipline:</strong> <code>01-Computer Fundamentals/</code><br/>
+<strong>Stage:</strong> <code>01-Computer &amp; Digital Foundation/</code><br/>
+<strong>Category:</strong> <code>C01-Computing and Digital Foundations/</code><br/>
+<strong>Module:</strong> <code>01-Computer-Systems-and-Digital-Literacy/</code><br/>
+<strong>Level:</strong> Beginner</p>
+<p>This explanation follows the original file <code>09-abstraction-layers-from-hardware-to-applications.md</code>, preserving its technical concepts, heading sequence, tables and practical examples while simplifying the language. The final mastery verification, learning notes and next learning action section is excluded.</p>
+<h2 id="section-1">1. Introduction, prerequisites and learning objectives</h2>
+<p>Imagine you open Notepad on your computer, type a sentence and click <strong>Save</strong>.</p>
+<p>From your perspective, you have performed a very simple task. However, behind the scenes, multiple components cooperate:</p>
+<ul>
+<li>The application prepares your text.</li>
+<li>The operating system manages the file operation.</li>
+<li>Device-control software communicates with the storage system.</li>
+<li>The CPU executes instructions.</li>
+<li>RAM holds working information.</li>
+<li>The storage device retains your file.</li>
+</ul>
+<p>You do not need to manually control these components to save your document.</p>
+<p>This engineering principle is called <strong>abstraction</strong>.</p>
+<p>Abstraction allows you to use a complex system without understanding or managing every detail of its internal implementation.</p>
+<figure aria-label="Conceptual responsibility diagram. Hardware participates throughout the operation." class="diagram"><div class="node emphasis"><strong>You</strong><span>Click the Save button</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Application</strong><span>Prepares the document for saving</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Operating system</strong><span>Manages the file operation</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Device-control mechanisms</strong><span>Support storage communication</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="diagram-grid" style="--cols:3"><div class="node"><strong>CPU</strong></div><div class="node"><strong>RAM</strong></div><div class="node"><strong>Storage</strong></div></div><figcaption>Conceptual responsibility diagram. Hardware participates throughout the operation.</figcaption></figure>
+<p>You interact with the simplest exposed operation while the underlying system handles the complexity.</p>
+<h3>1.1 Readiness check</h3>
+<p>Before learning abstraction layers, you should understand these previously studied concepts.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Simple explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>Physical computer components, such as an SSD or CPU.</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Programs and instructions that provide computing functionality.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Specialized software that helps control or initialize hardware.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Information that a computer processes or stores.</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Temporary working memory.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Retains information for later use.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Manages resources and provides facilities to applications.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Software that performs a particular task.</td>
+</tr>
+<tr>
+<td>Device driver</td>
+<td>Software that supports communication with hardware.</td>
+</tr>
+<tr>
+<td>Connector</td>
+<td>A physical connection component.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Rules for communication.</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Something you actually see or measure.</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>An explanation based on available information.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These concepts were introduced in the previous lessons.</p>
+<h3>1.2 Learning objectives</h3>
+<p>After understanding this lesson, you should be able to explain:</p>
+<ol>
+<li>What abstraction and interfaces mean.</li>
+<li>How applications, runtimes, libraries, operating systems, drivers and hardware cooperate.</li>
+<li>What an API is and why software uses it.</li>
+<li>What happens when you save a file.</li>
+<li>What happens when you open a webpage.</li>
+<li>How to identify possible failure layers in a computing system.</li>
+<li>Why abstraction improves portability, maintainability and separation of concerns.</li>
+</ol>
+<h3>1.3 Depth and safety contract</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Classification</th>
+<th>What you need to understand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M — Master now</td>
+<td>Abstraction, interfaces, file-saving diagrams, webpage diagrams and fault-layer reasoning.</td>
+</tr>
+<tr>
+<td>A — Awareness now</td>
+<td>APIs, runtimes, libraries, drivers, kernels, firmware and specialized access paths.</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>System-call internals, kernel internals, runtime implementation, driver development, virtualization and performance profiling.</td>
+</tr>
+</tbody>
+</table></div>
+<p>At this stage, you only need to understand how the components cooperate. You do not need to implement an operating system, write a device driver or install additional software.</p>
+<p>Practical activities should remain safe and read-only where appropriate. Do not intentionally fill your disk, change permissions, disconnect devices, terminate services or modify firmware to investigate failures.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 10–53</p><h2 id="section-2">2. Abstraction and interface — The foundational mental model</h2>
+<h3>2.1 What abstraction means</h3>
+<p><strong>Abstraction is the engineering principle of hiding unnecessary implementation details while exposing the information and operations needed to perform a task.</strong></p>
+<h4>Real-life example: Washing machine</h4>
+<figure aria-label="Washing machine controls: program selector, temperature setting and Start button. Offline vector illustration." class="diagram"><svg aria-label="Washing machine controls: program selector, temperature setting and Start button. Offline vector illustration." class="drawing" role="img" viewbox="0 0 680 260" xmlns="http://www.w3.org/2000/svg"><rect class="svg-node" height="240" rx="16" width="260" x="210" y="8"></rect><rect class="svg-accent" height="55" rx="7" width="228" x="226" y="25"></rect><circle class="svg-node" cx="260" cy="52" r="16"></circle><path class="stroke" d="M260 40v8"></path><rect class="svg-node" height="28" rx="4" width="84" x="292" y="38"></rect><text text-anchor="middle" x="334" y="56">40°C</text><rect class="svg-node" height="28" rx="6" width="50" x="390" y="38"></rect><text text-anchor="middle" x="415" y="56">Start</text><circle class="svg-accent" cx="340" cy="158" r="69"></circle><circle class="svg-node" cx="340" cy="158" r="52"></circle><path class="stroke" d="M300 169q20 -20 40 0t40 0"></path><path class="stroke" d="M260 52H112V98"></path><text text-anchor="middle" x="105" y="116">Program selector</text><path class="stroke" d="M415 65H570V98"></path><text text-anchor="middle" x="575" y="116">Start button</text></svg><figcaption>Washing machine controls: program selector, temperature setting and Start button. Offline vector illustration.</figcaption></figure>
+<p>When you use a washing machine, you select a washing program and press Start.</p>
+<p>You do not need to manually control its motor, sensors, valves or water-management mechanisms.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you interact with</th>
+<th>What the machine handles internally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start button</td>
+<td>Motor control</td>
+</tr>
+<tr>
+<td>Washing program selector</td>
+<td>Timing and control logic</td>
+</tr>
+<tr>
+<td>Temperature selection</td>
+<td>Water temperature management</td>
+</tr>
+<tr>
+<td>Selected washing cycle</td>
+<td>Sensor and mechanical operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>The complicated implementation still exists, but you do not have to manage it.</p>
+<h4>Computer example</h4>
+<p>When you save a file, you typically provide a filename, a location and the content you want to save.</p>
+<p>You do not need to identify physical storage cells, control electrical signals or manually execute CPU instructions.</p>
+<p>The file is an abstraction that allows you to work with organized information without managing its physical representation.</p>
+<p><strong>Important:</strong> Abstraction hides complexity; it does not remove complexity.</p>
+<p>If the storage device lacks sufficient space or you do not have permission to save a file, the operation can still fail.</p>
+<h3>2.2 Interface versus implementation</h3>
+<p>Three fundamental concepts are involved:</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="node emphasis"><strong>Abstraction — What you work with</strong><span>A named document containing text.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Interface — How you interact with it</strong><span>Open, Read, Write, Save and Close.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Implementation — How the operation is performed</strong><span>Operating-system facilities, drivers, controllers, memory and storage mechanisms.</span></div></figure>
+<h4>Essential terminology</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Simple meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction</td>
+<td>The useful view of a complex system</td>
+<td>A named text file</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>The way you interact with a system</td>
+<td>Open, read, write or close a file</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>How the system performs an operation internally</td>
+<td>OS file management and storage-control mechanisms</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>The expected conditions, behavior and results</td>
+<td>A permitted file write succeeds under documented conditions or reports an error</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>Where one component's responsibility ends and another begins</td>
+<td>Application chooses the content; OS manages access</td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td>Something required for an operation to work</td>
+<td>Compatible OS and usable storage</td>
+</tr>
+</tbody>
+</table></div>
+<h4>How a requester and provider communicate</h4>
+<figure aria-label="Requester sends a defined request; provider performs internal work and returns a result or reported failure." class="diagram"><svg aria-label="Requester sends a defined request; provider performs internal work and returns a result or reported failure." class="drawing" role="img" viewbox="0 0 680 260" xmlns="http://www.w3.org/2000/svg"><defs><marker id="rq" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="4"><path d="M0 0L8 4L0 8Z" fill="currentColor"></path></marker></defs><rect class="svg-node" height="66" rx="9" width="210" x="30" y="12"></rect><rect class="svg-accent" height="66" rx="9" width="210" x="440" y="12"></rect><text class="svg-bold" text-anchor="middle" x="135" y="38">Requester</text><text text-anchor="middle" x="135" y="59">Application</text><text class="svg-bold" text-anchor="middle" x="545" y="38">Provider</text><text text-anchor="middle" x="545" y="59">OS file facility</text><path class="stroke" d="M135 78V242M545 78V242" stroke-dasharray="5 5"></path><path class="stroke" d="M135 120H545" marker-end="url(#rq)"></path><text text-anchor="middle" x="340" y="110">Request: Save file</text><rect class="svg-accent" height="32" rx="6" width="140" x="475" y="145"></rect><text text-anchor="middle" x="545" y="166">Internal work</text><path class="stroke" d="M545 217H135" marker-end="url(#rq)"></path><text text-anchor="middle" x="340" y="207">Success or reported failure</text></svg><figcaption>Requester sends a defined request; provider performs internal work and returns a result or reported failure.</figcaption></figure>
+<p>The requester does not need to know every internal detail of the provider. It only needs to understand how to make a valid request and interpret the returned result.</p>
+<p>This principle is widely used in software engineering, backend engineering and AI systems.</p>
+<h3>2.3 What abstraction is not</h3>
+<p>Abstraction does not automatically provide security, unlimited resources, correct results or successful execution.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Incorrect understanding</th>
+<th>Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction eliminates internal complexity.</td>
+<td>It hides selected details from the requester.</td>
+</tr>
+<tr>
+<td>Abstraction means a graphical interface.</td>
+<td>Command-line and programming interfaces can also expose abstractions.</td>
+</tr>
+<tr>
+<td>Abstraction means automation.</td>
+<td>Automation and abstraction are different concepts.</td>
+</tr>
+<tr>
+<td>Abstraction automatically provides security.</td>
+<td>Security requires actual enforcement mechanisms.</td>
+</tr>
+<tr>
+<td>Hardware becomes irrelevant because of abstraction.</td>
+<td>Hardware resources are still necessary.</td>
+</tr>
+<tr>
+<td>An interface guarantees success.</td>
+<td>Operations can fail when conditions are not satisfied.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, a calculator hides its internal computation mechanisms. You interact with its numerical operations through buttons, but you still need to verify that the result matches your intended calculation.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 55–98</p><h2 id="section-3">3. A layer model of the computer system</h2>
+<p>A <strong>layer</strong> is a conceptual grouping of related responsibilities within a system.</p>
+<p>Instead of treating a computer as one complicated machine, engineers divide its functionality into understandable responsibilities.</p>
+<figure aria-label="The arrows represent conceptual dependencies, not a universal execution sequence." class="diagram"><div class="muted small">Higher-level responsibilities</div><div class="node slate"><strong>Person / task</strong><span>What the user wants to accomplish</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node blue"><strong>Application</strong><span>Text editor, browser or service</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node purple"><strong>Optional runtime / libraries</strong><span>Execution support and reusable functionality</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node teal"><strong>OS interfaces and resource management</strong><span>Files, memory, processes and communication</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node amber"><strong>Device-control mechanisms / drivers</strong><span>Supported device interaction</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node slate"><strong>Hardware</strong><span>CPU, RAM, storage and other physical resources</span></div><div class="muted small">Lower-level responsibilities</div><hr/><div class="node"><strong>Firmware</strong><span>Supports platform initialization and device control at implementation-specific points.</span></div><figcaption>The arrows represent conceptual dependencies, not a universal execution sequence.</figcaption></figure>
+<h3>3.1 Responsibilities of the layers</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it provides</th>
+<th>Complexity it handles or hides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Person or task</td>
+<td>Goal, input and expected outcome</td>
+<td>Internal execution details are not required.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>User or business functionality</td>
+<td>Physical storage placement and device signaling</td>
+</tr>
+<tr>
+<td>Runtime and libraries</td>
+<td>Execution support and reusable operations</td>
+<td>Reimplementing common supporting functionality</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Access to CPU, memory, files, devices and networks</td>
+<td>Low-level resource-management details</td>
+</tr>
+<tr>
+<td>Drivers and device-control mechanisms</td>
+<td>Supported hardware control and communication</td>
+<td>Device-specific operations</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Actual computation, memory, storage and communication</td>
+<td>Provides the physical resources.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Startup and device-control functionality</td>
+<td>Internal initialization and control mechanisms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each layer provides certain capabilities to other components while relying on underlying resources.</p>
+<p>However, these layers are not necessarily physically separate. A driver can be part of the operating system, and a library can be packaged inside an application.</p>
+<h3>3.2 Application, runtime and library</h3>
+<p>These are three important software concepts.</p>
+<h4>A. Application</h4>
+<p>An application is software that performs a user or business task.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text editor</td>
+<td>Create and edit documents</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Retrieve and display webpages</td>
+</tr>
+<tr>
+<td>Calculator</td>
+<td>Perform mathematical operations</td>
+</tr>
+<tr>
+<td>Business service</td>
+<td>Respond to business requests</td>
+</tr>
+</tbody>
+</table></div>
+<p>An application decides what operation should be performed according to its purpose.</p>
+<h4>B. Runtime</h4>
+<p>A runtime is supporting software or an environment that helps a program execute.</p>
+<p>For example, the Python interpreter provides execution support for Python programs.</p>
+<pre><code class="language-text">Python program
+      ↓
+Python runtime / interpreter
+      ↓
+Operating-system facilities
+      ↓
+Hardware resources
+</code></pre>
+<p>Different programming environments can have different runtime requirements. Not every application uses the same runtime.</p>
+<h4>C. Library</h4>
+<p>A library provides reusable software functionality.</p>
+<p>Instead of implementing every operation from the beginning, engineers can use existing library functions.</p>
+<p>For example, an application may use a library for text manipulation or file operations.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Main purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Performs the actual user or business task.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Helps execute the program.</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Supplies reusable software operations.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Possible execution paths</h4>
+<pre><code class="language-text">Path A:
+
+Application → Library / Runtime → OS facilities
+
+
+Path B:
+
+Application → OS facilities
+</code></pre>
+<p>Both paths depend on hardware resources and appropriate interfaces.</p>
+<p>Path B is a simplified diagram. It does not prove that the application has no libraries or runtime support.</p>
+<h3>3.3 API — A software-facing interface</h3>
+<p>API stands for <strong>Application Programming Interface</strong>.</p>
+<p>An API defines how one software component can request functionality from another software component.</p>
+<p>You can think of it as an agreed way for software to communicate and request operations.</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="node emphasis"><strong>Application</strong><span>I need to save this information.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>API</strong><span>Defines supported requests, inputs and results.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Providing software component</strong><span>Performs the requested operation or reports failure.</span></div></figure>
+<h4>Example: A file-operation API</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>API request</th>
+<th>Information supplied</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open file</td>
+<td>Filename, location and desired access</td>
+<td>File access or failure</td>
+</tr>
+<tr>
+<td>Read file</td>
+<td>Authorized file reference and requested portion</td>
+<td>File contents or failure</td>
+</tr>
+<tr>
+<td>Save content</td>
+<td>Target location and content</td>
+<td>Operation status</td>
+</tr>
+<tr>
+<td>Close file</td>
+<td>Open-file reference</td>
+<td>Completion or failure</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a fictional teaching API, not a specific real programming interface.</p>
+<h4>Conceptual pseudocode</h4>
+<pre><code class="language-text">Choose a file location
+Prepare the document content
+Request a file-saving operation
+
+IF the operation reports success:
+    Display the appropriate success message
+ELSE:
+    Report the failure
+    Preserve unsaved content when possible
+</code></pre>
+<p>The application does not need to manually control the storage device to request this operation.</p>
+<h4>Does an API always require the internet?</h4>
+<p>No. An API can expose local or remote functionality.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>API type</th>
+<th>Example</th>
+<th>Internet necessarily required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Library API</td>
+<td>Text-manipulation operations</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Operating-system API</td>
+<td>Reading a local file</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Remote service API</td>
+<td>Requesting information from a hosted service</td>
+<td>No; communication is required, but it may use a private network.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also, an API reporting success does not necessarily establish every possible guarantee. A successful save request, for instance, does not automatically prove that information will survive a sudden power failure.</p>
+<h3>3.4 OS, driver, firmware and hardware</h3>
+<h4>Operating system</h4>
+<p>The OS provides facilities through which applications can use computing resources, including files, working memory, processing resources and network communication.</p>
+<h4>Device driver</h4>
+<p>A driver helps the operating system and software interact with supported hardware.</p>
+<p>For example, a storage driver participates in communicating storage-related operations to the relevant device or controller.</p>
+<h4>Firmware</h4>
+<p>Firmware is specialized software associated with device or platform control.</p>
+<p>Platform firmware may participate in starting a computer. Storage-device firmware may help control the storage device while the computer is operating.</p>
+<h4>Hardware</h4>
+<p>Hardware supplies the physical resources required to carry out operations.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Provides resource-management and execution facilities.</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Supports communication with devices.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Supports platform initialization or internal device control.</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Executes instructions.</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Holds active working information.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Retains information.</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>Supports network communication.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Firmware is not a mandatory intermediate layer through which every application operation must pass.</p>
+<h3>3.5 How to read the diagram accurately</h3>
+<p>The abstraction layer diagram is a simplified model for understanding responsibilities.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Correct understanding</th>
+<th>Incorrect understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Arrows show conceptual requests or dependencies.</td>
+<td>Every instruction passes through every layer.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Runtime support depends on implementation.</td>
+<td>Every application uses the same interpreter.</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>A driver may be part of the OS.</td>
+<td>Drivers always form a separate external layer.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Firmware participates where relevant.</td>
+<td>Every operation passes through BIOS or UEFI.</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Hardware supports software execution throughout the task.</td>
+<td>Hardware starts working only after the software layers finish.</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>The diagram explains a selected task.</td>
+<td>The diagram is an exact physical wiring map.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key engineering principle:</strong> A conceptual architecture diagram helps explain a system, but it does not prove how a particular machine implements every internal operation.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 100–201</p><h2 id="section-4">4. File abstraction — Saving a note across layers</h2>
+<h3>4.1 What a file hides and exposes</h3>
+<p>A file is an abstraction that allows users and applications to work with organized information without understanding how that information is physically stored.</p>
+<p>For example, consider a file named <code>notes.txt</code>.</p>
+<p>You can open, read, edit, save, close or delete it without knowing the physical location of its data inside the storage device.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Simple meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>A named unit of information</td>
+<td><code>notes.txt</code></td>
+</tr>
+<tr>
+<td>Directory</td>
+<td>Organizes files and other named entries</td>
+<td><code>Documents</code></td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Identifies a location</td>
+<td><code>Documents/notes.txt</code></td>
+</tr>
+<tr>
+<td>Storage medium</td>
+<td>Physical technology used to retain information</td>
+<td>SSD or HDD</td>
+</tr>
+</tbody>
+</table></div>
+<h4>What does the file abstraction hide?</h4>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="node emphasis"><strong>notes.txt</strong><span>What the user sees</span></div><hr/><div class="muted small">Underlying implementation</div><div class="diagram-grid" style="--cols:2"><div class="node"><strong>Filesystem</strong><span>File organization</span></div><div class="node"><strong>Access control</strong><span>File permissions</span></div><div class="node"><strong>Controllers</strong><span>Storage operations</span></div><div class="node"><strong>Storage medium</strong><span>Physical data retention</span></div></div></figure>
+<p>An SSD and HDD use different physical storage technologies, but both can expose a similar file abstraction to applications.</p>
+<p>That means an ordinary text editor does not necessarily need separate editing logic for an SSD and an HDD.</p>
+<p>However, their performance, capacity and internal mechanisms may differ.</p>
+<h3>4.2 Worked trace: Save a disposable note</h3>
+<p>Suppose you open a text editor and type:</p>
+<pre><code class="language-text">Layer exercise: note A
+</code></pre>
+<p>You save the document with the following filename:</p>
+<pre><code class="language-text">lesson09-note-a.txt
+</code></pre>
+<p>Let us understand how the layers cooperate.</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="muted small">Local computer — Note-saving operation</div><div class="node"><strong>1. Person</strong><span>Types text and requests Save.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>2. Application</strong><span>Manages the document, selects its target and requests saving.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>3. Optional runtime / library</strong><span>Provides supporting execution or file operations.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>4. Operating system</strong><span>Manages file operations and applicable access permissions.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>5. Device-control mechanisms</strong><span>Coordinate supported storage I/O operations.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>6. Hardware resources</strong><span>CPU, RAM and persistent storage cooperate to complete the task.</span></div><div class="node"><strong>Firmware</strong><span>May participate in device-control operations where relevant.</span></div><hr/><div class="node emphasis"><strong>↑ Result returns to the application</strong><span>The application presents an appropriate success or failure status.</span></div></figure>
+<h4>Step-by-step explanation</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Responsibility</th>
+<th>What you can actually observe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Enter content</td>
+<td>Application receives and represents your input.</td>
+<td>Text appearing in the editor.</td>
+</tr>
+<tr>
+<td>2. Request save</td>
+<td>Application chooses a target and requests saving.</td>
+<td>Save dialog and selected filename.</td>
+</tr>
+<tr>
+<td>3. Support execution</td>
+<td>Runtime or library may support the operation.</td>
+<td>Usually not directly visible.</td>
+</tr>
+<tr>
+<td>4. Mediate access</td>
+<td>OS manages file access and applicable permissions.</td>
+<td>Success or error presented by the application.</td>
+</tr>
+<tr>
+<td>5. Handle storage I/O</td>
+<td>Device-control mechanisms coordinate storage operations.</td>
+<td>Usually not directly visible.</td>
+</tr>
+<tr>
+<td>6. Use resources</td>
+<td>CPU, RAM and storage cooperate.</td>
+<td>File appearing in a folder or being reopened.</td>
+</tr>
+<tr>
+<td>7. Verify outcome</td>
+<td>Application retrieves and displays the saved content.</td>
+<td>Whether reopened text matches the original text.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remember that the CPU and RAM participate throughout this operation. They do not wait for the application and operating system to finish before starting their work.</p>
+<h3>4.3 Why saving and reopening is meaningful but limited</h3>
+<p>Suppose you save the document, close it and reopen it.</p>
+<p>If the original text appears correctly, you have evidence that the file can be retrieved through the ordinary file interface under the tested conditions.</p>
+<p>However, that does not prove everything about the underlying storage system.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What reopening verifies</th>
+<th>What reopening does not verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The named file is accessible.</td>
+<td>Exact physical storage location.</td>
+</tr>
+<tr>
+<td>The retrieved content matches the expected content.</td>
+<td>Exact API calls used by the application.</td>
+</tr>
+<tr>
+<td>Ordinary file retrieval works under the tested conditions.</td>
+<td>Exact sequence of driver operations.</td>
+</tr>
+<tr>
+<td>The expected information can be retrieved.</td>
+<td>Survival after a sudden power failure.</td>
+</tr>
+<tr>
+<td>The tested save/reopen workflow succeeded.</td>
+<td>Whether a backup or cloud copy exists.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Operating systems and storage devices can temporarily retain information in caches. Consequently, successful reopening does not necessarily prove that every physical storage operation has completed.</p>
+<p>Similarly, saving a small text file may not produce a visible change in a storage-capacity display because the displayed numbers are rounded.</p>
+<p><strong>Key principle:</strong> Verify only the claim that your evidence actually supports.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 203–264</p><h2 id="section-5">5. Webpage abstraction — Layers across separate systems</h2>
+<h3>5.1 Local and remote responsibilities</h3>
+<p>When you open a website using a browser, multiple computing systems may participate.</p>
+<p>There are two main participants in this example.</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="diagram-grid" style="--cols:2"><div class="node"><strong>Local computer — Client</strong><span>Runs the browser, sends requests, processes responses and displays webpages.</span></div><div class="node"><strong>Remote computer — Server</strong><span>Receives requests and provides the requested content or results.</span></div></div></figure>
+<p>You interact with the browser's interface by entering an address or selecting a link.</p>
+<p>You do not manually manage network signals, server instructions, remote memory, storage devices or the internal implementation of the web service.</p>
+<p>Those details are hidden behind different abstractions and interfaces.</p>
+<h3>5.2 Worked trace: Displaying a webpage</h3>
+<p>Imagine that you open a public documentation website using your browser.</p>
+<p>Assume that the browser makes a new remote request.</p>
+<figure aria-label="Conceptual request and response path. The network joins the two systems; firmware participates at platform-specific points." class="diagram"><div aria-label="Scrollable webpage architecture diagram" class="wide-svg" role="region" tabindex="0"><svg aria-label="Conceptual request and response path. The network joins the two systems; firmware participates at platform-specific points." class="drawing" role="img" viewbox="0 0 680 720" xmlns="http://www.w3.org/2000/svg"><defs><marker id="webarr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="6" refy="3.5"><path d="M0 0L7 3.5L0 7Z" fill="currentColor"></path></marker></defs><rect class="svg-blue" height="710" rx="14" width="282" x="8" y="5"></rect><text class="svg-bold" text-anchor="middle" x="149" y="31">LOCAL SYSTEM</text><text text-anchor="middle" x="149" y="51">Client</text><rect class="svg-teal" height="710" rx="14" width="282" x="390" y="5"></rect><text class="svg-bold" text-anchor="middle" x="531" y="31">REMOTE SYSTEM</text><text text-anchor="middle" x="531" y="51">Server</text><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="67"></rect><text text-anchor="middle" x="149" y="94">User selects webpage</text><path class="stroke" d="M149 111v20" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="132"></rect><text text-anchor="middle" x="149" y="159">Browser application</text><path class="stroke" d="M149 176v20" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="197"></rect><text text-anchor="middle" x="149" y="224">Optional runtime / library</text><path class="stroke" d="M149 241v20" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="262"></rect><text text-anchor="middle" x="149" y="289">OS network facilities</text><path class="stroke" d="M149 306v20" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="327"></rect><text text-anchor="middle" x="149" y="354">Network driver</text><path class="stroke" d="M149 371v20" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="7" width="250" x="24" y="392"></rect><text text-anchor="middle" x="149" y="419">Network adapter</text><rect class="svg-teal" height="44" rx="7" width="250" x="406" y="132"></rect><text text-anchor="middle" x="531" y="159">Web service application</text><path class="stroke" d="M531 176v20" marker-end="url(#webarr)" marker-start="url(#webarr)"></path><rect class="svg-teal" height="44" rx="7" width="250" x="406" y="197"></rect><text text-anchor="middle" x="531" y="224">Optional runtime / library</text><path class="stroke" d="M531 241v20" marker-end="url(#webarr)" marker-start="url(#webarr)"></path><rect class="svg-teal" height="44" rx="7" width="250" x="406" y="262"></rect><text text-anchor="middle" x="531" y="289">OS network facilities</text><path class="stroke" d="M531 306v20" marker-end="url(#webarr)" marker-start="url(#webarr)"></path><rect class="svg-teal" height="44" rx="7" width="250" x="406" y="327"></rect><text text-anchor="middle" x="531" y="354">Network driver</text><path class="stroke" d="M531 371v20" marker-end="url(#webarr)" marker-start="url(#webarr)"></path><rect class="svg-teal" height="44" rx="7" width="250" x="406" y="392"></rect><text text-anchor="middle" x="531" y="419">Network adapter</text><path class="stroke" d="M274 402H406" marker-end="url(#webarr)"></path><text class="svg-small" text-anchor="middle" x="340" y="391">Request</text><path class="stroke" d="M406 424H274" marker-end="url(#webarr)"></path><text class="svg-small" text-anchor="middle" x="340" y="445">Response</text><path class="stroke" d="M149 436V468" marker-end="url(#webarr)"></path><rect class="svg-blue" height="58" rx="8" width="250" x="24" y="470"></rect><text text-anchor="middle" x="149" y="494">Browser processes</text><text text-anchor="middle" x="149" y="513">received content</text><path class="stroke" d="M149 528V550" marker-end="url(#webarr)"></path><rect class="svg-blue" height="44" rx="8" width="250" x="24" y="552"></rect><text text-anchor="middle" x="149" y="579">Display facilities</text><path class="stroke" d="M149 596V617" marker-end="url(#webarr)"></path><text class="svg-bold" text-anchor="middle" x="149" y="641">Webpage displayed</text><text class="svg-small" text-anchor="middle" x="149" y="666">Local resources used throughout</text><rect class="svg-teal" height="126" rx="8" stroke-dasharray="4 4" width="250" x="406" y="470"></rect><text class="svg-bold" text-anchor="middle" x="531" y="496">Server resources</text><text text-anchor="middle" x="531" y="522">CPU, RAM, storage</text><text text-anchor="middle" x="531" y="546">Network hardware</text><text class="svg-small" text-anchor="middle" x="531" y="573">Used throughout</text></svg></div><figcaption>Conceptual request and response path. The network joins the two systems; firmware participates at platform-specific points.</figcaption></figure>
+<h4>Step-by-step internal working</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Local computer</th>
+<th>Remote computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initiation</td>
+<td>Receives the user's navigation choice.</td>
+<td>Waits for incoming requests.</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Uses networking facilities to send a request.</td>
+<td>Receives the request through its networking facilities.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Processes locally available information.</td>
+<td>Retrieves or generates requested information.</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Processes the response and displays the webpage.</td>
+<td>Returns content or an error.</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>Local CPU, RAM, network interface and display.</td>
+<td>Its own compute, memory, network and relevant storage resources.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Why abstraction matters here</h4>
+<p>Your browser does not necessarily need to know:</p>
+<ul>
+<li>Which CPU the remote server uses.</li>
+<li>Which operating system the server runs.</li>
+<li>How the server stores its information.</li>
+<li>How many physical servers participate.</li>
+<li>How the remote service implements its functionality.</li>
+</ul>
+<p>Both systems need compatible communication behavior, but they do not necessarily need identical hardware or operating systems.</p>
+<p><strong>Important:</strong> A displayed webpage does not necessarily prove that a new request was sent to a remote server. A browser might use previously cached information, offline content or an intermediary service.</p>
+<h3>5.3 Compare note saving with webpage display</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Local note saving</th>
+<th>Remote webpage example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main task</td>
+<td>Retain and retrieve information</td>
+<td>Obtain and display information</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Text editor</td>
+<td>Web browser</td>
+</tr>
+<tr>
+<td>Lower-level facilities</td>
+<td>File and storage operations</td>
+<td>Network and display operations</td>
+</tr>
+<tr>
+<td>External dependency</td>
+<td>Not inherently required for a genuinely local file</td>
+<td>Required for an uncached remote request</td>
+</tr>
+<tr>
+<td>Visible success</td>
+<td>Reopened text matches</td>
+<td>Expected webpage content appears</td>
+</tr>
+<tr>
+<td>Evidence limitation</td>
+<td>Does not prove exact physical writes or crash durability</td>
+<td>Does not prove a fresh request or exact remote execution path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both examples demonstrate abstraction.</p>
+<p>The major difference is that the webpage example involves a separate computing-system boundary and additional communication dependencies.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 266–317</p><h2 id="section-6">6. Engineering trade-offs — Why abstractions matter</h2>
+<p>Abstraction is a fundamental engineering principle because it allows developers to build complex systems without repeatedly implementing every underlying mechanism.</p>
+<h3>6.1 Portability, maintainability and separation of concerns</h3>
+<h4>A. Portability</h4>
+<p>Portability describes how easily software can be used or adapted across different computing environments.</p>
+<p>For example, suppose an application uses a common library that supports file operations on Windows, Linux and macOS.</p>
+<figure aria-label="The common interface can support different implementations." class="diagram"><div class="node"><strong>Application</strong></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Common library interface</strong></div><svg aria-hidden="true" class="fork" viewbox="0 0 360 29"><path d="M180 1V13H60.0V26 M56.0 22L60.0 26L64.0 22 M180 1V13H180.0V26 M176.0 22L180.0 26L184.0 22 M180 1V13H300.0V26 M296.0 22L300.0 26L304.0 22 " fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><div class="diagram-grid" style="--cols:3"><div class="node"><strong>Windows</strong></div><div class="node"><strong>Linux</strong></div><div class="node"><strong>macOS</strong></div></div><figcaption>The common interface can support different implementations.</figcaption></figure>
+<p>The application may need fewer platform-specific changes when the library exposes compatible behavior across the operating systems.</p>
+<p>However, differences in OS versions, permissions, supported features and binary compatibility still matter.</p>
+<h4>B. Maintainability</h4>
+<p>Maintainability describes how easily a system can be understood, corrected and improved over time.</p>
+<p>Suppose an application uses a library for file operations.</p>
+<p>If engineers improve the library's internal implementation while preserving its interface contract, the application may continue working without major changes.</p>
+<p>This reduces the amount of code developers need to understand and maintain.</p>
+<p>However, changing a library can still introduce problems if its behavior, compatibility or relevant performance guarantees change.</p>
+<h4>C. Separation of concerns</h4>
+<p>Separation of concerns means dividing a system into components with clearly defined responsibilities.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Primary concern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Implements user or business functionality.</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Provides reusable operations.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Manages system resources and access.</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Supports hardware interaction.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Handles relevant platform or device-control functions.</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Supplies physical computing resources.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, a text editor should primarily focus on editing documents rather than implementing its own SSD-control mechanisms.</p>
+<h4>D. Reuse</h4>
+<p>Reuse allows developers to use existing functionality rather than implement the same functionality repeatedly.</p>
+<p>A reusable library can provide file operations to multiple applications. Those applications do not each need to implement all the supporting mechanisms.</p>
+<h4>E. Testability</h4>
+<p>Testability describes how easily expected system behavior can be checked.</p>
+<p>A well-defined interface allows engineers to verify whether specific inputs produce expected outputs or appropriate errors.</p>
+<p>However, passing an interface test does not prove that every underlying implementation property has been verified.</p>
+<h4>Complete engineering benefits comparison</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>How abstraction helps</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portability</td>
+<td>Enables operations across supported environments.</td>
+<td>Platforms may have different features and versions.</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Reduces the internal details developers need to manage.</td>
+<td>Internal changes can still break interface contracts.</td>
+</tr>
+<tr>
+<td>Separation of concerns</td>
+<td>Assigns responsibilities to different components.</td>
+<td>Cross-layer dependencies still exist.</td>
+</tr>
+<tr>
+<td>Reuse</td>
+<td>Prevents repeated implementation of common operations.</td>
+<td>Library compatibility must be maintained.</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>Enables testing against defined behavior.</td>
+<td>Interface tests cannot prove every underlying property.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 Hidden costs and capabilities</h3>
+<p>Abstraction can hide internal costs.</p>
+<p>Consider saving a small note and saving a large dataset.</p>
+<p>Both operations may expose a similar logical Save interface, but their resource requirements can be very different.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Saving a small note</th>
+<th>Saving a large dataset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU work</td>
+<td>Generally small</td>
+<td>May involve substantial processing</td>
+</tr>
+<tr>
+<td>Memory requirements</td>
+<td>Generally small</td>
+<td>Potentially much larger</td>
+</tr>
+<tr>
+<td>Storage requirements</td>
+<td>Small amount of space</td>
+<td>Potentially large amount of space</td>
+</tr>
+<tr>
+<td>Execution time</td>
+<td>Often short</td>
+<td>May take considerably longer</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are conceptual comparisons, not measured performance results.</p>
+<h4>Application in Machine Learning and AI Engineering</h4>
+<p>Suppose an ML application uses a library to perform image calculations.</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="node"><strong>ML application</strong><span>Defines the computational task</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>ML library / execution support</strong><span>Provides high-level computational operations</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>OS and device mechanisms</strong><span>Support compatible resource access</span></div><svg aria-hidden="true" class="fork" viewbox="0 0 360 29"><path d="M180 1V13H90.0V26 M86.0 22L90.0 26L94.0 22 M180 1V13H270.0V26 M266.0 22L270.0 26L274.0 22 " fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><div class="diagram-grid" style="--cols:2"><div class="node"><strong>CPU</strong><span>General-purpose computation</span></div><div class="node"><strong>Supported GPU</strong><span>Suitable parallel computation</span></div></div><div class="node emphasis"><strong>Memory capacity and data movement still matter.</strong></div></figure>
+<p>The ML developer does not necessarily need to implement the underlying hardware-control mechanisms manually.</p>
+<p>The library provides an abstraction over computational operations.</p>
+<p>However, performance still depends on several factors.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware compatibility</td>
+<td>The required operations must be supported.</td>
+</tr>
+<tr>
+<td>Software compatibility</td>
+<td>Libraries, runtimes and device support must cooperate.</td>
+</tr>
+<tr>
+<td>Memory availability</td>
+<td>Computation requires space for active information.</td>
+</tr>
+<tr>
+<td>Data movement</td>
+<td>Transferring or preparing data can consume time.</td>
+</tr>
+<tr>
+<td>Workload characteristics</td>
+<td>Not every operation benefits from GPU execution.</td>
+</tr>
+<tr>
+<td>Execution configuration</td>
+<td>Software must use an appropriate execution path.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Having an ML library installed and a GPU present does not automatically prove that the library used the GPU.</p>
+<p>This distinction will become particularly important when studying ML Engineering and AI Infrastructure Engineering.</p>
+<h3>6.3 Choosing the right level of reasoning</h3>
+<p>Engineers should investigate a problem at the level necessary to answer the question.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engineering question</th>
+<th>Appropriate level of investigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was my document saved correctly?</td>
+<td>Application and file abstraction</td>
+</tr>
+<tr>
+<td>Why was access to a file denied?</td>
+<td>Application and OS access boundaries</td>
+</tr>
+<tr>
+<td>Why is a storage operation slow?</td>
+<td>Potentially lower-level storage and performance mechanisms</td>
+</tr>
+<tr>
+<td>Did an ML operation use a GPU?</td>
+<td>Runtime and device-execution evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>You do not need to investigate physical storage cells merely to verify whether a text file contains the correct sentence.</p>
+<h4>Example: High-level versus specialized interfaces</h4>
+<p>Suppose a fictional application has two file-export implementations.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Version A</th>
+<th>Version B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>Ordinary file-saving operation</td>
+<td>Specialized storage-specific operations</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Generally simpler</td>
+<td>Generally more complex</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Potentially higher</td>
+<td>Potentially lower</td>
+</tr>
+<tr>
+<td>Hardware-specific control</td>
+<td>Limited</td>
+<td>Potentially greater</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Fewer device-specific obligations</td>
+<td>More compatibility obligations</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither option is always better.</p>
+<p>The correct choice depends on the workload, required features, supported environment and available evidence.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 319–360</p><h2 id="section-7">7. Fault-layer reasoning without inducing failures</h2>
+<p>Fault-layer reasoning means investigating which component or responsibility boundary might be responsible for an observed problem.</p>
+<p>It prevents engineers from immediately blaming the wrong part of a system.</p>
+<h3>7.1 Symptom, hypothesis and evidence</h3>
+<p>Four fundamental troubleshooting terms are important.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Simple meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symptom</td>
+<td>The problem that is reported or observed</td>
+<td>Editor cannot save a file.</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>A possible explanation</td>
+<td>Storage may have insufficient free space.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Information used to evaluate an explanation</td>
+<td>Free-space report for the target volume.</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>A justified conclusion based on investigation</td>
+<td>Evidence establishes insufficient space as the cause.</td>
+</tr>
+</tbody>
+</table></div>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="node"><strong>Symptom</strong><span>What happened?</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Hypotheses</strong><span>What could have caused it?</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Evidence</strong><span>What information distinguishes the possible causes?</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Diagnosis or unresolved conclusion</strong><span>What can the available evidence justify?</span></div></figure>
+<p>A symptom is not a confirmed root cause.</p>
+<h3>7.2 Original supplied case: Editor cannot save</h3>
+<p>Suppose a user reports that their text editor cannot save a document.</p>
+<p>What could be wrong?</p>
+<figure aria-label="Three alternative hypotheses, not three confirmed failures." class="diagram"><div class="node amber"><strong>Editor cannot save the file</strong></div><svg aria-hidden="true" class="fork" viewbox="0 0 360 29"><path d="M180 1V13H60.0V26 M56.0 22L60.0 26L64.0 22 M180 1V13H180.0V26 M176.0 22L180.0 26L184.0 22 M180 1V13H300.0V26 M296.0 22L300.0 26L304.0 22 " fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><div class="diagram-grid" style="--cols:3"><div class="node"><strong>Application</strong><span>Invalid filename or format</span></div><div class="node"><strong>OS access</strong><span>Permission denied</span></div><div class="node"><strong>Storage</strong><span>Insufficient space</span></div></div><figcaption>Three alternative hypotheses, not three confirmed failures.</figcaption></figure>
+<h4>Original fault-layer comparison</h4>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Plausible layer</th>
+<th>Possible cause</th>
+<th>Evidence needed</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application validation</td>
+<td>Filename or format is rejected.</td>
+<td>Exact sanitized error and documented naming or format rules.</td>
+<td>May be an application-level rejection.</td>
+</tr>
+<tr>
+<td>OS access boundary</td>
+<td>User is not permitted to write to the selected location.</td>
+<td>Access-related error and applicable access policy.</td>
+<td>Access denial may be intentional protection.</td>
+</tr>
+<tr>
+<td>Storage capacity</td>
+<td>Target volume lacks sufficient free space.</td>
+<td>Free-space report and required write size.</td>
+<td>Insufficient space may explain the failure.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other causes may also exist.</p>
+<p>The initial report alone does not establish that the SSD, operating system or application is defective.</p>
+<h3>7.3 A safe decision sequence</h3>
+<p>Follow a systematic investigation process.</p>
+<pre><code class="language-text">Observe or receive the reported problem
+                ↓
+Preserve unsaved work if safely possible
+                ↓
+Record the exact non-sensitive error
+                ↓
+Identify possible fault layers
+                ↓
+Collect relevant authorized evidence
+                ↓
+Compare possible explanations
+                ↓
+Reach a supported conclusion
+or mark the cause as unresolved
+                ↓
+Escalate appropriately if necessary
+</code></pre>
+<p>Do not deliberately reproduce failures by filling the disk, modifying permissions, disconnecting devices or changing system configuration.</p>
+<h3>7.4 Worked reasoning: Distinguishing alternatives</h3>
+<h4>Scenario A — Application validation</h4>
+<p>Suppose an editor reports that the selected filename is not allowed.</p>
+<p>This makes application-level validation a reasonable area to investigate.</p>
+<p>However, the actual message and documented naming rules are needed before confirming the cause.</p>
+<h4>Scenario B — Operating-system access</h4>
+<p>Suppose the operating system reports:</p>
+<pre><code class="language-text">Access denied
+</code></pre>
+<p>An access-control boundary may be involved.</p>
+<p>The error does not automatically establish which permission or security policy caused the denial.</p>
+<h4>Scenario C — Storage capacity</h4>
+<p>Suppose a storage screen shows very little remaining space.</p>
+<p>Insufficient storage may be relevant if that volume is the actual destination and the operation requires more space than is available.</p>
+<p>The available space on a different volume does not establish the capacity of the intended destination.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Reasonable investigation</th>
+<th>What remains unknown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filename rejected</td>
+<td>Application validation</td>
+<td>Exact validation rule</td>
+</tr>
+<tr>
+<td>Access denied</td>
+<td>OS permission or policy</td>
+<td>Exact access restriction</td>
+</tr>
+<tr>
+<td>Low storage space</td>
+<td>Capacity of the target volume</td>
+<td>Whether the operation actually requires more space</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Engineering lesson:</strong> Different problems can produce similar symptoms. Investigate the evidence before deciding the root cause.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 362–405</p><h2 id="section-8">8. Guided practical activity — Observe a task and explain its layers</h2>
+<p><strong>Purpose:</strong> Understand abstraction layers through an ordinary file-saving operation.</p>
+<p><strong>Estimated duration from the lesson:</strong> 15–25 minutes.</p>
+<p><strong>Required tools:</strong> An existing text editor, an authorized computer and a private local practice folder. No programming or additional installation is required.</p>
+<h3>8.1 Preparation and evidence rules</h3>
+<p>The curriculum uses five evidence classifications.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O — Observed</td>
+<td>Something you personally observed.</td>
+<td>Reopened text matches the original text.</td>
+</tr>
+<tr>
+<td>D — Documented</td>
+<td>Information supported by authoritative documentation.</td>
+<td>OS documentation describes file operations.</td>
+</tr>
+<tr>
+<td>I — Inferred</td>
+<td>A reasoned explanation based on evidence.</td>
+<td>The editor likely used supported OS file facilities.</td>
+</tr>
+<tr>
+<td>S — Supplied</td>
+<td>A hypothetical or provided example.</td>
+<td>The supplied webpage architecture diagram.</td>
+</tr>
+<tr>
+<td>U — Unknown</td>
+<td>Information that has not been established.</td>
+<td>Exact API calls used by the editor.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not confuse a conceptual diagram with direct observation.</p>
+<p>For example, observing a saved file does not mean you have directly observed every CPU instruction or storage-controller operation.</p>
+<p>Use a new disposable file and avoid collecting personal identifiers, private file paths, credentials or complete system reports.</p>
+<h3>8.2 Activity A — Note save and reopen</h3>
+<section aria-label="Practical activity checklist" class="interactive"><div class="bar"><strong>Practical activity checklist</strong><output aria-live="polite" id="progressText">0/8</output></div><progress aria-label="Checklist completion" id="progress" max="8" value="0"></progress><div class="tasks"><label class="task"><input id="task0" type="checkbox"/><span>Predict that the reopened file will contain the expected text.</span></label><label class="task"><input id="task1" type="checkbox"/><span>Open an existing text editor and create a blank document.</span></label><label class="task"><input id="task2" type="checkbox"/><span>Type: Layer exercise: note A</span></label><label class="task"><input id="task3" type="checkbox"/><span>Save as lesson09-note-a.txt, or another unused filename, in an authorized local folder.</span></label><label class="task"><input id="task4" type="checkbox"/><span>Close the document normally.</span></label><label class="task"><input id="task5" type="checkbox"/><span>Explicitly reopen the named file using the file manager or Open command.</span></label><label class="task"><input id="task6" type="checkbox"/><span>Compare the original and reopened text character by character.</span></label><label class="task"><input id="task7" type="checkbox"/><span>Draw the conceptual abstraction layers and classify your evidence.</span></label></div><p class="muted small">Mark a task complete only after actually performing it.</p></section>
+<h4>Expected content</h4>
+<pre><code class="language-text">Layer exercise: note A
+</code></pre>
+<h4>Expected conceptual explanation</h4>
+<pre><code class="language-text">User
+  ↓
+Text editor
+  ↓
+Optional library / runtime
+  ↓
+OS file facilities
+  ↓
+Device-control mechanisms
+  ↓
+CPU, RAM and persistent storage
+</code></pre>
+<p>Firmware may participate at relevant points. The operation's result returns to the application.</p>
+<h4>What you should understand</h4>
+<p>If the note reopens correctly, you have observed a successful ordinary retrieval.</p>
+<p>The exact application API, physical storage layout and crash-durability behavior remain unverified.</p>
+<h3>8.3 Evidence worksheet</h3>
+<p>Complete this worksheet using your actual observations.</p>
+<section aria-label="Practical evidence worksheet" class="interactive"><h3>Practical evidence worksheet</h3><label class="field" for="field0">Date/time and environment scope</label><textarea id="field0" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field1">Authorized local workspace confirmed</label><textarea id="field1" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field2">Neutral filename</label><textarea id="field2" placeholder="Enter your actual result" rows="2">lesson09-note-a.txt</textarea><label class="field" for="field3">Expected content</label><textarea id="field3" placeholder="Enter your actual result" rows="2">Layer exercise: note A</textarea><label class="field" for="field4">Actual displayed content before save</label><textarea id="field4" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field5">Actual observed save result</label><textarea id="field5" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field6">Actual retrieved content</label><textarea id="field6" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field7">Match / mismatch / incomplete</label><textarea id="field7" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field8">Evidence labels and reasons</label><textarea id="field8" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field9">Inferred layer path and unknown details</label><textarea id="field9" placeholder="Enter your actual result" rows="2"></textarea><label class="field" for="field10">Limitation and next safe step</label><textarea id="field10" placeholder="Enter your actual result" rows="2"></textarea><div class="bar actions"><button id="copy" type="button">Copy worksheet</button><button class="secondary" id="export" type="button">Save worksheet as text</button></div><p class="small muted" id="copyStatus" role="status"></p><textarea aria-label="Worksheet text for manual copy" hidden="" id="manualCopy" readonly=""></textarea></section>
+<p>If you cannot perform the exercise on an authorized computer, you may complete the conceptual portion on paper, but it must be classified as supplied or simulated evidence rather than live observation.</p>
+<h3>8.4 Activity B — Map the supplied webpage case</h3>
+<p>Imagine a local browser requesting a public documentation page from a remote web service.</p>
+<p>You do not need to connect to the internet for this conceptual exercise.</p>
+<p>Draw two separate computing environments.</p>
+<pre><code class="language-text">LOCAL CLIENT                 REMOTE SERVER
+
+Browser                       Web service
+   ↓                               ↑
+OS facilities                 OS facilities
+   ↓                               ↑
+Network interface ─ Request ──→ Network interface
+
+Network interface ← Response ─ Network interface
+   ↓
+Browser processes content
+   ↓
+Display
+</code></pre>
+<p>Include optional runtime/library support, CPU, RAM, relevant storage, device-control mechanisms and firmware responsibilities in your own complete diagram.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Expected understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where does the browser execute?</td>
+<td>Local computer.</td>
+</tr>
+<tr>
+<td>Where does the remote web service execute?</td>
+<td>Remote computing environment.</td>
+</tr>
+<tr>
+<td>Where does the request originate?</td>
+<td>Local client application.</td>
+</tr>
+<tr>
+<td>Where is the response produced?</td>
+<td>Remote service in the supplied example.</td>
+</tr>
+<tr>
+<td>Where is the webpage rendered?</td>
+<td>Local browser in this example.</td>
+</tr>
+<tr>
+<td>Can we identify the exact server hardware?</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Is the supplied diagram live network evidence?</td>
+<td>No. It is classified as S.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>8.5 Activity C — Reason about a supplied save failure</h3>
+<p>Suppose a user reports that a text editor cannot save a document.</p>
+<p>Identify at least two plausible fault layers and the evidence needed to investigate each one.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate layer</th>
+<th>Possible cause</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Invalid filename or unsupported format</td>
+<td>Exact error and supported naming or format rules</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Insufficient access permission</td>
+<td>Access-related error and applicable access policy</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Insufficient space</td>
+<td>Available space on the target volume and operation requirements</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are alternative hypotheses. Do not intentionally create these failures to test them.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 407–486</p><h2 id="section-9">9. Independent practice and competency transfer</h2>
+<p>This section tests whether you can apply the concepts independently rather than simply copy the guided examples.</p>
+<h3>9.1 Independent diagram 1 — Save a new note</h3>
+<p>Create a new document containing:</p>
+<pre><code class="language-text">Independent layer trace: green notebook
+</code></pre>
+<p>Choose a fresh filename, save the note, close it and explicitly reopen it.</p>
+<p>Draw the abstraction layers without copying the earlier diagram.</p>
+<p>Your diagram should include the user, application, optional runtime/library, operating-system file interface, device-control mechanisms, hardware resources, firmware responsibilities and returned status.</p>
+<p>Also explain why the diagram is a conceptual explanation rather than a measured execution trace.</p>
+<h3>9.2 Independent diagram 2 — Display a remote help page</h3>
+<p>Imagine that a learner opens a help article using a browser and a remote service returns the requested content.</p>
+<p>Draw the local and remote computing environments independently.</p>
+<p>Your diagram should identify the request, response, network boundary, software layers, hardware resources and local display path.</p>
+<p>Also explain one exception to the ordinary remote-request process, such as cached or offline content.</p>
+<h3>9.3 Independent fault-layer reasoning</h3>
+<p>A fictional note editor reports:</p>
+<pre><code class="language-text">Export could not be completed.
+</code></pre>
+<p>No other information is available.</p>
+<p>Complete the following table independently before consulting the answer guidance.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate layer</th>
+<th>Plausible mechanism</th>
+<th>Evidence needed</th>
+<th>Why relevant?</th>
+<th>Remaining uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 1</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+</tr>
+<tr>
+<td>Optional layer 3</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+<td>Your answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Possible areas include application format validation, OS access restrictions and storage capacity.</p>
+<p>You must explain why the evidence would help distinguish the possibilities rather than claim that any one is already confirmed.</p>
+<h3>9.4 Independent abstraction and trade-off reasoning</h3>
+<h4>Exercise A — Everyday abstraction</h4>
+<p>Choose an everyday device other than a washing machine or calculator.</p>
+<p>For example, consider a microwave oven.</p>
+<figure aria-label="Microwave interface: time, power and Start controls. Offline vector illustration." class="diagram"><svg aria-label="Microwave interface: time, power and Start controls. Offline vector illustration." class="drawing" role="img" viewbox="0 0 680 260" xmlns="http://www.w3.org/2000/svg"><rect class="svg-node" height="195" rx="15" width="450" x="115" y="32"></rect><rect class="svg-accent" height="155" rx="8" width="280" x="135" y="52"></rect><rect class="svg-node" height="109" rx="5" width="234" x="158" y="75"></rect><rect class="svg-accent" height="35" rx="4" width="109" x="436" y="52"></rect><text text-anchor="middle" x="490" y="74">01:30</text><rect class="svg-node" height="34" rx="5" width="51" x="436" y="103"></rect><rect class="svg-node" height="34" rx="5" width="51" x="494" y="103"></rect><text text-anchor="middle" x="461" y="124">Time</text><text text-anchor="middle" x="519" y="124">Power</text><rect class="svg-accent" height="54" rx="7" width="109" x="436" y="153"></rect><text class="svg-bold" text-anchor="middle" x="490" y="185">Start</text></svg><figcaption>Microwave interface: time, power and Start controls. Offline vector illustration.</figcaption></figure>
+<p>The microwave provides an interface for selecting cooking time, power and starting the operation.</p>
+<p>You do not need to manually manage its electrical-control mechanisms.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Microwave example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction</td>
+<td>Heating food through selected settings</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Time, power and Start controls</td>
+</tr>
+<tr>
+<td>Hidden implementation</td>
+<td>Internal electrical and control mechanisms</td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td>Suitable electrical power and safe operating conditions</td>
+</tr>
+<tr>
+<td>Successful result</td>
+<td>Intended heating under appropriate conditions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try explaining the same concepts with a different device.</p>
+<h4>Exercise B — ML library abstraction</h4>
+<p>Suppose an ML application calls a library to perform image calculations.</p>
+<p>Answer these questions independently.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What benefit does the library provide?</td>
+<td>It reduces the amount of lower-level functionality the developer must implement.</td>
+</tr>
+<tr>
+<td>Why might performance vary?</td>
+<td>Hardware, software, memory and data movement can affect execution.</td>
+</tr>
+<tr>
+<td>Does having a GPU prove that it was used?</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>What evidence would establish GPU execution?</td>
+<td>Appropriate runtime or device-execution evidence from a later authorized profiling exercise.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No ML framework installation, GPU programming or profiling is required for this lesson.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 488–535</p><h2 id="section-10">10. Common mistakes and engineering applications</h2>
+<h3>10.1 Misconceptions and corrections</h3>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Common misconception</th>
+<th>Correct understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction eliminates internal complexity.</td>
+<td>It hides selected details from a particular viewpoint.</td>
+</tr>
+<tr>
+<td>Interface and implementation are identical.</td>
+<td>An interface defines interactions; an implementation provides them.</td>
+</tr>
+<tr>
+<td>APIs are always web services.</td>
+<td>APIs can expose local or remote software functionality.</td>
+</tr>
+<tr>
+<td>Every application has a separate interpreter.</td>
+<td>Runtime requirements and packaging vary.</td>
+</tr>
+<tr>
+<td>Drivers always run outside the kernel.</td>
+<td>Driver placement depends on the OS and architecture.</td>
+</tr>
+<tr>
+<td>Firmware always sits between the OS and hardware.</td>
+<td>Firmware operates at platform-specific points.</td>
+</tr>
+<tr>
+<td>Every instruction passes through every abstraction layer exactly once.</td>
+<td>Actual execution paths may branch, repeat or use different arrangements.</td>
+</tr>
+<tr>
+<td>A displayed webpage proves a new server request.</td>
+<td>Cached or offline information may be used.</td>
+</tr>
+<tr>
+<td>Reopening a file proves crash durability.</td>
+<td>It establishes ordinary retrieval under tested conditions.</td>
+</tr>
+<tr>
+<td>A file-saving error proves the storage device is defective.</td>
+<td>Multiple application, OS or storage-related causes may exist.</td>
+</tr>
+<tr>
+<td>Abstraction guarantees security and performance.</td>
+<td>Enforcement and physical resource limits still matter.</td>
+</tr>
+<tr>
+<td>Calling an ML library proves GPU execution.</td>
+<td>Actual device execution requires appropriate support, configuration and evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>10.2 Downstream engineering relevance</h3>
+<p>Abstraction is used across almost every major engineering discipline.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engineering discipline</th>
+<th>How abstraction helps</th>
+<th>Constraint that remains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Separates responsibilities and exposes reusable interfaces.</td>
+<td>Version compatibility and error behavior.</td>
+</tr>
+<tr>
+<td>Python Programming</td>
+<td>Enables operations through language features and libraries.</td>
+<td>Runtime requirements and execution costs.</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Exposes logical records, files and datasets.</td>
+<td>Data quality, storage formats, capacity and access.</td>
+</tr>
+<tr>
+<td>DevOps and SRE</td>
+<td>Exposes infrastructure and service operations.</td>
+<td>Actual deployment state, dependencies and resource limits.</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Separates client interaction from service implementation.</td>
+<td>Availability, networking and correctness.</td>
+</tr>
+<tr>
+<td>ML Engineering</td>
+<td>Provides high-level model-computation operations.</td>
+<td>Device support, memory and numerical behavior.</td>
+</tr>
+<tr>
+<td>MLOps</td>
+<td>Separates model consumers from deployment and serving mechanisms.</td>
+<td>Model compatibility, versions and resources.</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Reduces the need for device-specific programming.</td>
+<td>Hardware topology, scheduling and data movement.</td>
+</tr>
+<tr>
+<td>Full-Stack AI Engineering</td>
+<td>Separates user interaction from backend computation.</td>
+<td>Remote dependencies, local processing and error propagation.</td>
+</tr>
+<tr>
+<td>AI Solution Architecture</td>
+<td>Defines system boundaries, responsibilities and dependencies.</td>
+<td>Evidence is needed to validate the design.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Understanding abstraction from an AI engineering perspective</h4>
+<p>Consider a conceptual AI application that uses a remote AI service.</p>
+<figure aria-label="Supplementary conceptual AI example illustrating the source lesson’s abstraction principles, not a universal production architecture." class="diagram"><div class="node"><strong>User interface</strong><span>Receives user input and displays the result.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Application logic</strong><span>Manages the application’s intended functionality.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Service API</strong><span>Defines how requests and responses are exchanged.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Remote AI service</strong><span>Provides model inference functionality.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>ML library / runtime</strong><span>Supports the required model computations.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>OS and device mechanisms</strong><span>Provide supported access to physical resources.</span></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>CPU, GPU, RAM and storage</strong><span>Supply the underlying computing resources.</span></div><figcaption>Supplementary conceptual AI example illustrating the source lesson’s abstraction principles, not a universal production architecture.</figcaption></figure>
+<p>An application developer can request model inference without directly managing every instruction executed by the server's GPU.</p>
+<p>However, an AI Infrastructure Engineer may need to understand the underlying hardware, memory requirements, scheduling and data movement to investigate performance and infrastructure costs.</p>
+<p>Different engineering roles operate at different abstraction levels according to their responsibilities.</p>
+<h3>10.3 A small engineering review exercise</h3>
+<p>Suppose a software engineering team must support the same application on two operating systems.</p>
+<p>The team has two possible approaches.</p>
+<figure aria-label="Conceptual diagram" class="diagram"><div class="compare"><div><h4>Approach A</h4><p class="muted">Common library</p><div class="node"><strong>Application</strong></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>Common interface</strong></div><svg aria-hidden="true" class="fork" viewbox="0 0 360 29"><path d="M180 1V13H90.0V26 M86.0 22L90.0 26L94.0 22 M180 1V13H270.0V26 M266.0 22L270.0 26L274.0 22 " fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><div class="diagram-grid" style="--cols:2"><div class="node"><strong>OS A</strong></div><div class="node"><strong>OS B</strong></div></div></div><div><h4>Approach B</h4><p class="muted">Separate integrations</p><div class="node"><strong>Application</strong></div><svg aria-hidden="true" class="fork" viewbox="0 0 360 29"><path d="M180 1V13H90.0V26 M86.0 22L90.0 26L94.0 22 M180 1V13H270.0V26 M266.0 22L270.0 26L274.0 22 " fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><div class="diagram-grid" style="--cols:2"><div><div class="node"><strong>OS A integration</strong></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>OS A</strong></div></div><div><div class="node"><strong>OS B integration</strong></div><svg aria-hidden="true" class="arrow" viewbox="0 0 28 26"><path d="M14 2v19m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><div class="node"><strong>OS B</strong></div></div></div></div></div></figure>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Common library</th>
+<th>Separate OS integrations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code reuse</td>
+<td>Potentially higher</td>
+<td>Potentially lower</td>
+</tr>
+<tr>
+<td>Maintenance effort</td>
+<td>May be lower</td>
+<td>May be higher</td>
+</tr>
+<tr>
+<td>Platform-specific functionality</td>
+<td>May be limited</td>
+<td>Potentially greater control</td>
+</tr>
+<tr>
+<td>Compatibility obligations</td>
+<td>Common library must support both systems</td>
+<td>Each implementation must be supported</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Required on both systems</td>
+<td>Required on both systems</td>
+</tr>
+</tbody>
+</table></div>
+<p>The team must evaluate the required functionality, available documentation, error-handling behavior and compatibility before choosing an approach.</p>
+<p>Abstraction helps simplify engineering, but a particular abstraction must still satisfy the system's requirements.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 537–559</p><h2 id="section-11">11. Knowledge assessment and answer guidance</h2>
+<h3>11.1 Questions</h3>
+<p>Try answering all 15 questions independently before revealing the answers.</p>
+<section aria-label="Knowledge-check questions" class="interactive"><div class="bar"><strong>15 knowledge-check questions</strong><button class="secondary" id="reveal" type="button">Reveal all</button></div><p class="small muted">Attempt each question before revealing its answer.</p><details class="question"><summary><span class="qnum">1.</span> What is abstraction? Give an example.</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Abstraction exposes a useful task-oriented view of a system while omitting selected implementation details. A named file allows you to work with information without selecting physical storage locations.</p></div></details><details class="question"><summary><span class="qnum">2.</span> What is the difference between an interface and its implementation?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>An interface defines how you interact with a system. Its implementation is how the system internally performs the operation. A washing-machine selector is an interface; motor and valve control are implementation mechanisms.</p></div></details><details class="question"><summary><span class="qnum">3.</span> Why is a file an abstraction over storage?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>A file allows applications to work with named information without managing physical storage placement or internal device commands.</p></div></details><details class="question"><summary><span class="qnum">4.</span> What does API stand for? Give a local and remote example.</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Application Programming Interface. A local file-operation API and a remote prediction-service API are examples.</p></div></details><details class="question"><summary><span class="qnum">5.</span> What is the difference between an application, runtime and library?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>An application performs the task, a runtime supports program execution, and a library provides reusable functionality.</p></div></details><details class="question"><summary><span class="qnum">6.</span> Why is a runtime not always a mandatory separate layer?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Applications use different execution models and packaging arrangements. Runtime support may be organized differently or integrated into the application.</p></div></details><details class="question"><summary><span class="qnum">7.</span> What does an OS file facility provide?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>It provides supported access to named files and related operations under applicable OS rules, without requiring applications to manage physical storage placement.</p></div></details><details class="question"><summary><span class="qnum">8.</span> What is the responsibility of a device driver?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>It supports interaction with devices. Driver components may operate in kernel or user-space contexts depending on the architecture.</p></div></details><details class="question"><summary><span class="qnum">9.</span> Why is firmware not a fixed layer in every operation?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Platform firmware may participate before the OS starts, while device firmware can operate during normal device use. It is not a universal intermediate step.</p></div></details><details class="question"><summary><span class="qnum">10.</span> What does successfully reopening a saved file prove?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>It supports ordinary file retrieval and matching content under the observed conditions. It does not prove physical writes, crash durability, backups or exact API calls.</p></div></details><details class="question"><summary><span class="qnum">11.</span> How do local and remote systems cooperate to display a webpage?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>The browser sends a request through local networking facilities. The remote service provides a response, and the browser processes and renders it locally in the supplied example.</p></div></details><details class="question"><summary><span class="qnum">12.</span> Why does displaying a webpage not necessarily prove a new remote request?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>The browser may use cached content, offline information or an intermediary. A displayed webpage is not a network trace.</p></div></details><details class="question"><summary><span class="qnum">13.</span> An editor cannot save. Identify two possible fault layers and relevant evidence.</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Application validation could be investigated through the error message and format rules. OS access could be investigated through the access error and applicable policy. Storage capacity is another valid possibility when supported by relevant evidence.</p></div></details><details class="question"><summary><span class="qnum">14.</span> Explain two benefits and one trade-off of abstraction.</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Portability and maintainability can improve when interface contracts remain compatible. A trade-off is that underlying resource costs or specialized capabilities may be hidden.</p></div></details><details class="question"><summary><span class="qnum">15.</span> Why does having an ML library and GPU not prove GPU execution or better performance?</summary><div class="answer"><span class="small muted">Answer guidance</span><p>Actual execution depends on compatible software, device support, configuration, workload characteristics, memory and data movement. Execution and performance evidence are necessary.</p></div></details></section>
+<h3>11.2 Answer guidance</h3>
+<p>The answer guidance for all 15 original questions is included in the expandable question cards above. Equivalent explanations are valid when they preserve the correct technical meaning.</p>
+<p class="source-ref">Source: 09-abstraction-layers-from-hardware-to-applications.md · lines 561–594</p><h2 id="summary">Final conceptual summary</h2>
+<p>The entire lesson can be understood through the following relationships.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>One-line explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstraction</td>
+<td>Exposes useful functionality while hiding unnecessary implementation details.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Defines how a user or component interacts with another component.</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>Performs the underlying internal work.</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Defines expected behavior, conditions and results.</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>Groups related system responsibilities.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Implements the user or business task.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Supports program execution.</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Provides reusable functionality.</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Defines supported software-to-software interactions.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Provides resource-management and execution facilities.</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Supports interaction with hardware.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Provides specialized platform or device-control functionality.</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Supplies physical computing resources.</td>
+</tr>
+<tr>
+<td>Fault-layer reasoning</td>
+<td>Investigates possible problems across responsibility boundaries using evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The most important engineering principle to remember is that abstraction hides complexity without eliminating it.</strong> Every high-level software operation ultimately depends on underlying implementations, compatible interfaces and sufficient physical computing resources.</p>
+<p><strong>Source and scope:</strong> This explanation covers Sections 1–11 of the attached <code>09-abstraction-layers-from-hardware-to-applications.md</code>, including their numbered subsections, original table concepts, worked examples, practical activities and assessment questions. Some tables and diagrams have been reformatted, and supplementary examples have been added for beginner understanding. Section 12, covering mastery verification, learning notes and the next learning action, has been intentionally excluded as requested. No original file has been modified.</p>
+<footer>Self-contained learning note · No external dependencies · <a href="#top">Back to top ↑</a></footer></main></div><script>(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const tasks=Array.from(document.querySelectorAll('.task input'));
+function updateProgress(){const count=tasks.filter(t=>t.checked).length;$('progress').value=count;$('progressText').textContent=`${count}/${tasks.length}`;}
+tasks.forEach(t=>t.addEventListener('change',updateProgress));updateProgress();
+const fields=Array.from(document.querySelectorAll('.field'));
+function worksheet(){return fields.map(l=>`${l.textContent}: ${$(l.htmlFor).value || 'Not recorded'}`).join('\n');}
+$('copy').addEventListener('click',async()=>{
+ const value=worksheet(),out=$('copyStatus'),manual=$('manualCopy');
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(value);out.textContent='Worksheet copied.';manual.hidden=true;}
+ catch(e){manual.hidden=false;manual.value=value;manual.focus();manual.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}if(ok){out.textContent='Worksheet copied.';manual.hidden=true;}else{out.textContent='Automatic clipboard access is unavailable. The worksheet is selected below; copy it manually or use Save worksheet as text.';}}
+});
+$('export').addEventListener('click',()=>{const blob=new Blob([worksheet()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lesson09-evidence-worksheet.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('copyStatus').textContent='Worksheet export requested.';});
+const questions=Array.from(document.querySelectorAll('details.question'));
+function updateReveal(){ $('reveal').textContent=questions.every(q=>q.open)?'Hide all':'Reveal all'; }
+$('reveal').addEventListener('click',()=>{const open=!questions.every(q=>q.open);questions.forEach(q=>{q.open=open;});updateReveal();});questions.forEach(q=>q.addEventListener('toggle',updateReveal));updateReveal();
+$('theme').addEventListener('click',()=>{const root=document.documentElement;const current=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');root.dataset.theme=current==='dark'?'light':'dark';});
+$('print').addEventListener('click',()=>window.print());
+const links=Array.from(document.querySelectorAll('nav a'));
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(l=>{const current=l.hash==='#'+e.target.id;l.classList.toggle('active',current);if(current)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});}});},{rootMargin:'-80px 0px -65% 0px'});links.forEach(l=>{const h=$(l.hash.slice(1));if(h)observer.observe(h);});}
+})();
+</script></body></html>

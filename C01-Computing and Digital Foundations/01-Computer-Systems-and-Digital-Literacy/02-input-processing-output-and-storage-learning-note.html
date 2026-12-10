@@ -1,0 +1,2076 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Lesson 02 — Input, Processing, Output and Storage</title><style>:root{color-scheme:light;--bg:#fff;--fg:#202123;--muted:#62676f;--line:#e1e4e7;--panel:#f8f9fa;--soft:#f0f2f4;--accent:#087f68;--accent-bg:#e7f5ef;--blue:#2563b8;--purple:#8552ad;--danger:#b42332;--header:#ffffffed;--shadow:0 1px 3px #00000008;--nav:#f8f9fa;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}html[data-theme=dark]{color-scheme:dark;--bg:#212121;--fg:#ececec;--muted:#b3b7bb;--line:#44474a;--panel:#292929;--soft:#343434;--accent:#6dd4ae;--accent-bg:#173c32;--blue:#8eb8ff;--purple:#c5a2f1;--danger:#ff9b9b;--header:#212121ed;--nav:#252525;--shadow:none} @media(prefers-color-scheme:dark){html:not([data-theme]){color-scheme:dark;--bg:#212121;--fg:#ececec;--muted:#b3b7bb;--line:#44474a;--panel:#292929;--soft:#343434;--accent:#6dd4ae;--accent-bg:#173c32;--blue:#8eb8ff;--purple:#c5a2f1;--danger:#ff9b9b;--header:#212121ed;--nav:#252525;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:7px 12px;line-height:1.4}button:hover{background:var(--soft)}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.skip{position:absolute;left:12px;top:-100px;z-index:10;background:var(--bg);padding:12px}.skip:focus{top:4px}.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--header);backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:12px;font-weight:650;line-height:1.3}.brand small{display:block;font-size:12px;color:var(--muted);font-weight:400}.brand-mark{display:grid;place-items:center;background:var(--accent-bg);color:var(--accent);border-radius:10px;width:38px;height:38px}.top-actions{display:flex;gap:8px}.top-actions button{font-size:13px}.reading-progress{position:sticky;top:63px;height:3px;background:var(--line);z-index:5}.reading-progress div{height:100%;background:var(--accent);width:0}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1440px;margin:auto}.sidebar{position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;align-self:start;background:var(--nav);border-right:1px solid var(--line);padding:24px 14px}.nav-title{font-size:12px;text-transform:uppercase;font-weight:700;color:var(--muted);letter-spacing:.08em;margin:0 8px 12px}nav a{display:block;text-decoration:none;font-size:13px;line-height:1.4;color:var(--muted);padding:8px 10px;border-radius:7px}nav a:hover,nav a.active{color:var(--fg);background:var(--soft)}main{max-width:960px;width:100%;margin:auto;padding:40px 50px 64px;min-width:0}.mobile-nav{display:none}h1,h2,h3,h4{line-height:1.3;letter-spacing:-.025em;scroll-margin-top:85px}h1{font-size:clamp(28px,4vw,39px);margin:0 0 20px}h2{font-size:27px;margin:30px 0 18px}h3{font-size:21px;margin:28px 0 14px}h4{font-size:17px;margin:23px 0 10px}p{margin:12px 0 16px}strong{font-weight:650}hr{border:0;border-top:1px solid var(--line);margin:36px 0}ul{padding-left:24px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere;font-size:.87em}pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;line-height:1.6}pre code{background:none;padding:0;overflow-wrap:normal}blockquote{border-left:3px solid var(--line);margin:16px 0;padding:4px 16px;color:var(--muted)}blockquote p{margin:5px 0}.table-scroll{overflow-x:auto;margin:17px 0 22px;border:1px solid var(--line);border-radius:10px;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;min-width:310px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}th{background:var(--panel);font-weight:650}tr:last-child td{border-bottom:none}table tr:hover td{background:var(--panel)}.equation{text-align:center;font-size:24px;font-weight:600;margin:22px 0;font-variant-numeric:tabular-nums}.widget{border:1px solid var(--line);border-radius:14px;margin:20px 0 24px;padding:20px;background:var(--bg);box-shadow:var(--shadow);min-width:0}.widget-title{font-weight:650;font-size:17px;margin:0 0 14px}.caption,.small{color:var(--muted);font-size:13px;line-height:1.5}.widget .caption:last-child{margin-bottom:0}.widget .diagram{display:block;width:100%;max-width:520px;height:auto;margin:6px auto}.diagram text{fill:var(--fg);font-family:inherit}.diagram .neutral{fill:var(--panel);stroke:var(--line)}.diagram .blue{fill:var(--panel);stroke:var(--blue)}.diagram .purple{fill:var(--panel);stroke:var(--purple)}.diagram .green{fill:var(--accent-bg);stroke:var(--accent)}.diagram .boundary{fill:var(--panel);stroke:var(--muted);stroke-dasharray:5 4;stroke-opacity:.65}.diagram .connector{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tile-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:14px 10px;min-width:0;overflow-wrap:anywhere}.icon{width:35px;height:35px;color:var(--muted);flex-shrink:0}.flow{max-width:520px;margin:auto}.arrow{display:flex;align-items:center;flex-direction:column;color:var(--muted);font-size:12px;padding:3px}.arrow svg{width:20px;height:24px}.quantity{font-size:26px;font-weight:650;line-height:1.3;color:var(--blue)}.answer-value{font-size:26px;font-weight:650;color:var(--accent)}.split{display:flex;align-items:center;justify-content:space-between;gap:10px}.segments{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:12px}.segments button{flex:1;border:0;background:transparent;font-size:14px;padding:9px 6px}.segments button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 5px #00000015;font-weight:650;color:var(--accent)}.bigresult{font-size:27px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;display:block}.bigresult b{color:var(--accent)}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.inputs label{display:block;font-size:14px;color:var(--muted)}input:not([type=checkbox]):not([type=radio]){width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}.inputs label input{display:block;margin-top:5px}.resultpanel{background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:center;padding:15px}.resultpanel output{color:var(--accent)}fieldset{border:0;padding:0;margin:0}legend{color:var(--muted);font-size:13px;margin-bottom:5px}.radio-row{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}.success{color:var(--accent);font-weight:600}.failure{color:var(--danger);font-weight:600}.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin:9px 0 18px}.greenbar,.redbar{height:100%;border-radius:inherit}.greenbar{background:#11966d}.redbar{background:#d4484d}.calculator{max-width:330px;margin:auto;background:#171717;border-radius:16px;padding:14px;color:#fff}.calc-display{padding:15px;background:#272727;border-radius:10px;text-align:right;min-height:80px;overflow-wrap:anywhere}.calc-display div{font-size:13px;color:#b9b9b9}.calc-display output{font-size:32px;font-weight:650;line-height:1.4}.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.calc-keys button{border:none;background:#363636;color:white;padding:13px 3px;font-size:18px}.calc-keys button:hover{background:#505050}.calc-keys .operator{background:#a54a0d}.calc-keys .operator:hover{background:#bd641e}.prediction-row{display:grid;grid-template-columns:1fr minmax(90px,120px) minmax(55px,90px);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.prediction-row label span{display:block}.prediction-row output{font-weight:650;line-height:1.3}.primary{display:block;width:100%;margin-top:16px;background:var(--fg);color:var(--bg);font-weight:600;border:0;padding:12px}.primary:hover{background:var(--accent);color:var(--bg)}.attendance-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer}.attendance-row .icon{width:24px;height:24px}.attendance-row span:nth-child(2){flex:1}.attendance-row span:last-child{min-width:65px}.attendance-row+.split{margin-top:18px}.quiz-item{padding:14px 0;border-bottom:1px solid var(--line)}.quiz-item:last-child{border:0}.quiz-item details{margin-top:5px}.quiz-item summary, .mobile-nav summary{cursor:pointer;color:var(--accent);font-size:14px}.quiz-item details p{margin:8px 0 0;padding:12px;border-radius:8px;background:var(--panel)}.cat-input{display:flex;gap:16px;align-items:center;justify-content:center;padding:8px}.cat-input .diagram{width:44%;max-width:180px;margin:0}.notice{padding:12px;border:1px solid var(--line);background:var(--panel)}footer{color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);margin-top:30px;padding-top:16px}
+@media(max-width:900px){.layout{display:block}.sidebar{display:none}main{max-width:800px;padding:28px 25px 50px}.mobile-nav{display:block;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:24px}.mobile-nav nav{margin-top:10px}}@media(max-width:480px){.top{padding:10px 12px}.brand{font-size:13px;gap:6px}.brand-mark{width:28px;height:28px}.brand small{font-size:10px}.top-actions{gap:5px}.top-actions button{padding:6px 8px;font-size:11px}.reading-progress{top:51px}main{padding:22px 14px 40px}h2{font-size:23px}h3{font-size:19px}.widget{padding:13px}.tile{padding:10px 5px;font-size:13px}.tile .small{font-size:11px}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.segments button{font-size:12px}.prediction-row{gap:7px;grid-template-columns:1fr 95px 60px}.bigresult{font-size:24px}.icon{width:29px;height:29px}th,td{padding:8px 10px}table{font-size:13px}.quantity{font-size:22px}}
+@media print{.top,.sidebar,.reading-progress,.mobile-nav,.skip,.top-actions,#toggleAnswers{display:none!important}.layout{display:block}main{max-width:none;padding:0}body{color:#111;background:white;font-size:11pt}.widget,.table-scroll{break-inside:avoid;box-shadow:none}.diagram{max-height:360px}details:not([open])>:not(summary){display:block}h2,h3,h4{break-after:avoid}a{color:inherit}.widget,table{color:#111}hr{margin:16px 0}}
+
+[hidden]{display:none!important}.paired{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}.paired>span{color:var(--muted);font-weight:600}.tile hr{width:100%;margin:6px 0}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.buttons button{flex:1 1 110px;min-height:42px}.action{background:var(--fg);color:var(--bg);font-weight:600;border-color:var(--fg)}.action:hover{background:var(--accent);color:var(--bg)}.field{display:block;font-size:14px;color:var(--muted);margin:10px 0 5px}.field input{display:block;margin-top:5px}textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-width:0}textarea{resize:vertical;line-height:1.5}textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.range{accent-color:var(--accent);padding:0!important;cursor:pointer}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.resultpanel{min-width:0}.resultpanel .caption{margin:0 0 5px}.resultpanel .bigresult{line-height:1.3}.widget .tile-grid{margin:10px 0}.buffer-cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0}.buffer-cell{display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12px;color:var(--muted)}.buffer-cell.filled{background:#2563eb;color:#fff;border-color:#2563eb}.filter-tile .quantity{color:var(--muted)}.filter-tile.keep .quantity{color:var(--accent)}.warning{color:#a15c00;font-weight:550}html[data-theme=dark] .warning{color:#f4c06b}@media(prefers-color-scheme:dark){html:not([data-theme]) .warning{color:#f4c06b}}.prewrap{white-space:pre-wrap;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.quiz-item summary{font-size:15px;color:var(--fg)}.quiz-item details p{font-size:14px;line-height:1.65}.quiz-item details[open] summary{color:var(--accent)}.widget svg.diagram{max-width:590px}.tile .diagram{max-width:260px}.widget .tile-grid[style="--cols:3"] .bigresult{font-size:22px}.widget .split{flex-wrap:wrap}.widget .field{overflow-wrap:anywhere}.widget .segments button{min-width:0}.widget .resultpanel .bigresult{overflow-wrap:anywhere}.widget .tile .small{overflow-wrap:anywhere}@media(max-width:480px){.widget .tile-grid[style="--cols:3"] .bigresult{font-size:17px}.resultpanel{padding:10px}.caption{font-size:12px}.buttons button{font-size:13px}.tile-grid .field{font-size:12px}.paired{gap:5px}.widget .segments button{padding:7px 3px}.widget .tile .diagram{width:100%}.widget .tile-grid[style="--cols:4"]{gap:5px}.widget .tile-grid[style="--cols:4"] .quantity{font-size:20px}.widget .tile-grid[style="--cols:4"] .tile{padding:6px 2px}.widget .resultpanel .bigresult{font-size:22px}}
+</style></head><body><a class="skip" href="#main">Skip to lesson</a><header class="top"><div class="brand"><span class="brand-mark">02</span><span>Computer Fundamentals<small>Offline learning note</small></span></div><div class="top-actions"><button aria-label="Toggle light or dark theme" id="theme" type="button">Theme: auto</button><button id="print" type="button">Print</button></div></header><div aria-hidden="true" class="reading-progress"><div id="readingBar"></div></div><div class="layout"><aside class="sidebar"><nav aria-label="Lesson contents"><div class="nav-title">Contents</div><a href="#intro">Lesson overview</a><a href="#section-1">1. Introduction and learning contract</a><a href="#section-2">2. The IPOS functional model</a><a href="#section-3">3. Input — how information enters a task</a><a href="#section-4">4. Processing — what happens to information</a><a href="#section-5">5. Output — presenting or communicating results</a><a href="#section-6">6. Storage, memory and persistence</a><a href="#section-7">7. One device, multiple roles; one task, multiple flows</a><a href="#section-8">8. Worked task traces — guided reasoning on paper</a><a href="#section-9">9. Guided practical activity — observe typing, saving and reopening</a><a href="#section-10">10. Independent practice — demonstrate transfer</a><a href="#section-11">11. Engineering relevance, limitations and trade-offs</a><a href="#section-12">12. Knowledge assessment and misconception correction</a><a href="#overall">Overall conceptual understanding</a></nav></aside><main id="main"><details class="mobile-nav"><summary>Lesson contents</summary><nav aria-label="Mobile lesson contents"><a href="#intro">Lesson overview</a><a href="#section-1">1. Introduction and learning contract</a><a href="#section-2">2. The IPOS functional model</a><a href="#section-3">3. Input — how information enters a task</a><a href="#section-4">4. Processing — what happens to information</a><a href="#section-5">5. Output — presenting or communicating results</a><a href="#section-6">6. Storage, memory and persistence</a><a href="#section-7">7. One device, multiple roles; one task, multiple flows</a><a href="#section-8">8. Worked task traces — guided reasoning on paper</a><a href="#section-9">9. Guided practical activity — observe typing, saving and reopening</a><a href="#section-10">10. Independent practice — demonstrate transfer</a><a href="#section-11">11. Engineering relevance, limitations and trade-offs</a><a href="#section-12">12. Knowledge assessment and misconception correction</a><a href="#overall">Overall conceptual understanding</a></nav></details><noscript><p class="notice">JavaScript is disabled. The full lesson text and expandable answers remain available; enable JavaScript for interactive simulations.</p></noscript><h1 id="intro">Lesson 02 — Input, Processing, Output and Storage</h1>
+<p><strong>Source file:</strong> <code>02-input-processing-output-and-storage.md</code></p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Classification</th>
+<th scope="col">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discipline</td>
+<td>01-Computer Fundamentals</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>01-Computer &amp; Digital Foundation</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>C01-Computing and Digital Foundations</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>01-Computer-Systems-and-Digital-Literacy</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Learning depth</td>
+<td>Core mastery (M)</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Lesson 01, you learned what a computer is, what computation means and how algorithms and programs are related.</p>
+<p>In Lesson 02, you will learn how information enters a computing system, how the system processes that information, how it produces results and how it retains information for future use.</p>
+<p>These four functional roles are collectively known as <strong>IPOS — Input, Processing, Output and Storage.</strong></p>
+<hr/>
+<h2 id="section-1">1. Introduction and learning contract</h2>
+<p>Imagine you open a text editor on your laptop and type:</p>
+<p><code>I am learning computer fundamentals.</code></p>
+<p>Several activities take place inside your computer.</p>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="3" width="28" x="2" y="7"></rect><path d="M6 12h2m3 0h2m3 0h2m3 0h2m3 0h1M6 16h2m3 0h2m3 0h2m3 0h2m3 0h1M8 21h16"></path></svg><strong>Input</strong><span class="small">You type a sentence using the keyboard.</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="2" width="18" x="7" y="7"></rect><rect height="8" width="8" x="12" y="12"></rect><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"></path></svg><strong>Processing</strong><span class="small">The system interprets your typing and updates the document.</span></div><svg aria-hidden="true" class="diagram" style="max-height:36px" viewBox="0 0 300 35"><path class="connector" d="M150 0 V14 H75 V31 M150 14 H225 V31 M70 25 L75 31 L80 25 M220 25 L225 31 L230 25"></path></svg><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>Output</strong><span class="small">The sentence appears on the screen.</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><strong>Storage</strong><span class="small">The sentence is retained in a file when successfully saved.</span></div></div></div></div>
+<p>These activities are related, but they are not identical.</p>
+<p>For example, seeing a sentence on your screen does not necessarily mean that the sentence has been saved permanently.</p>
+<p>The IPOS model helps us understand these differences.</p>
+<h3 id="1-1-why-you-need-this-model">1.1 Why you need this model</h3>
+<p>The IPOS model provides a systematic way to understand computing systems and identify possible problems.</p>
+<p>Suppose a calculator application produces an incorrect result. The problem could originate from several places.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Possible problem</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input problem</td>
+<td>You entered 9 instead of 8.</td>
+</tr>
+<tr>
+<td>Processing problem</td>
+<td>The application performed multiplication instead of addition.</td>
+</tr>
+<tr>
+<td>Output problem</td>
+<td>The calculated result was not displayed correctly.</td>
+</tr>
+<tr>
+<td>Storage problem</td>
+<td>The result was displayed but was not successfully saved.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Instead of immediately assuming that a computer is damaged, engineers identify which part of the task may have failed.</p>
+<p>The same reasoning applies to different engineering disciplines.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Engineering discipline</th>
+<th scope="col">Application of the IPOS model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Understand how applications receive information and produce results.</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Understand how data is received, transformed and retained.</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Understand how services receive requests and return responses.</td>
+</tr>
+<tr>
+<td>Machine Learning Engineering</td>
+<td>Understand how models receive data and generate predictions.</td>
+</tr>
+<tr>
+<td>AI Infrastructure Engineering</td>
+<td>Understand the computing resources supporting these operations.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-prerequisites">1.2 Prerequisites</h3>
+<p>Before beginning this lesson, you should understand the concepts introduced in Lesson 01 and complete the Stage 0 overview readiness requirements.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Readiness question</th>
+<th scope="col">Expected prerequisite knowledge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What operation takes 12 and 8 and returns 20?</td>
+<td>Addition. The two numbers are inputs, and 20 is the result.</td>
+</tr>
+<tr>
+<td>What is a program?</td>
+<td>Instructions expressed in a form a computing system can execute.</td>
+</tr>
+<tr>
+<td>What is a file path?</td>
+<td>A reference used to locate a file within a filesystem.</td>
+</tr>
+<tr>
+<td>Is an expected result a measurement?</td>
+<td>No. An expected result is a prediction rather than an actual observation.</td>
+</tr>
+<tr>
+<td>Where may you practise?</td>
+<td>An authorized, private local workspace using disposable data and ordinary permissions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No additional hardware, programming knowledge, software installation or administrator access is required.</p>
+<h3 id="1-3-observable-learning-objectives">1.3 Observable learning objectives</h3>
+<p>After completing this lesson, you should be able to understand and explain the following concepts.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Learning objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Define input, processing, output and storage using practical examples.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Understand why IPOS roles depend on the task and system boundary.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Differentiate working memory, visible output, persistent files and backups.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Explain how a document moves from typing to display, saving and reopening.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Create flow diagrams for a calculator, smartphone photograph and browser request.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Save and reopen a disposable document to verify its contents.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Explain how one device can perform multiple roles and identify possible fault locations.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-4-depth-policy">1.4 Depth policy</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Classification</th>
+<th scope="col">Meaning</th>
+<th scope="col">Topics covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M — Master now</td>
+<td>Understand thoroughly and independently.</td>
+<td>Four IPOS roles, system boundaries, multiple-role devices, temporary and persistent information, flow diagrams and file verification.</td>
+</tr>
+<tr>
+<td>A — Awareness</td>
+<td>Develop introductory understanding.</td>
+<td>CPU, RAM, storage, operating systems, buffering, concurrent activity and networking.</td>
+</tr>
+<tr>
+<td>D — Deferred</td>
+<td>Study in later modules.</td>
+<td>Binary encoding, CPU execution, memory hierarchy, storage durability, device communication, filesystems, networking and performance measurement.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The purpose of this lesson is to understand the functional behavior of a computing system, rather than its detailed electronic or software implementation.</p>
+<hr/>
+<h2 id="section-2">2. The IPOS functional model</h2>
+<h3 id="2-1-four-questions-for-a-computing-task">2.1 Four questions for a computing task</h3>
+<p>IPOS represents four fundamental responsibilities of a computing system.</p>
+<div class="widget"><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M16 2v20m-7-7 7 7 7-7M4 28h24"></path></svg><strong>I — Input</strong><span class="small">Information entering a task.</span><span class="small">Example: Entering two numbers.</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="2" width="18" x="7" y="7"></rect><rect height="8" width="8" x="12" y="12"></rect><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"></path></svg><strong>P — Processing</strong><span class="small">Operations performed on information.</span><span class="small">Example: Adding the numbers.</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>O — Output</strong><span class="small">Information produced or communicated.</span><span class="small">Example: Displaying the total.</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><strong>S — Storage</strong><span class="small">Information retained for later access.</span><span class="small">Example: Saving the calculation in a file.</span></div></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Role</th>
+<th scope="col">Fundamental question</th>
+<th scope="col">Meaning</th>
+<th scope="col">Simple example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>What information enters the task?</td>
+<td>Information or signals supplied to the system.</td>
+<td>Two numbers entered into a calculator.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>What work is performed?</td>
+<td>Operations that interpret, transform, compare or move information.</td>
+<td>Adding the two numbers.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>What information leaves the task?</td>
+<td>Results presented or communicated to a recipient.</td>
+<td>The sum displayed on a screen.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>What information is retained for later use?</td>
+<td>Keeping information available for subsequent access.</td>
+<td>Saving a calculation note.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Storage in the general functional model can include both temporary and long-term retention.</p>
+<p>However, engineers commonly distinguish between:</p>
+<ul>
+<li><strong>Memory:</strong> Working information used during active operations.</li>
+<li><strong>Storage:</strong> Information retained persistently in devices or services.</li>
+</ul>
+<p>This distinction will become particularly important when you study RAM, SSDs, hard drives and AI infrastructure.</p>
+<h3 id="2-2-simple-computation-versus-a-complete-task">2.2 Simple computation versus a complete task</h3>
+<p>Suppose you want to calculate the total price of two products costing ₹12 and ₹8.</p>
+<div class="widget"><svg aria-label="Addition with working information and optional saved result" class="diagram" role="img" viewBox="0 0 340 180"><title>Addition with working information and optional saved result</title><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="51" y="22">Input</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170" y="22">Processing</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="288" y="22">Output</text><rect fill="#2563eb" fill-opacity="0.08" height="52" rx="6" stroke="#2563eb" width="93" x="5" y="30"></rect><text fill="currentColor" font-size="19" font-weight="400" text-anchor="middle" x="51.5" y="62.46">12, 8</text><path d="M98 56 L122 56 M118.0 59.0 L122 56 L118.0 53.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="52" rx="6" stroke="#9333ea" width="93" x="123" y="30"></rect><text fill="currentColor" font-size="14" font-weight="400" text-anchor="middle" x="169.5" y="60.76">Addition</text><path d="M216 56 L240 56 M236.0 59.0 L240 56 L236.0 53.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="52" rx="6" stroke="#16934c" width="93" x="241" y="30"></rect><text fill="currentColor" font-size="22" font-weight="400" text-anchor="middle" x="287.5" y="63.480000000000004">20</text><path d="M170 117 L170 83 M173.0 87.0 L170 83 L167.0 87.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#87929f" fill-opacity="0.08" height="43" rx="6" stroke="#87929f" width="106" x="117" y="117"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="135.24">Working</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170.0" y="149.24">information</text><path d="M288 82 L288 117 M285.0 113.0 L288 117 L291.0 113.0" fill="none" stroke="#d97706" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#d97706" fill-opacity="0.08" height="43" rx="6" stroke="#d97706" stroke-dasharray="4 3" width="93" x="241" y="117"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="287.5" y="135.4">Optional</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="287.5" y="148.4">saved result</text></svg><p class="caption">Persistent storage of the newly calculated result is optional unless required by the task.</p></div>
+<p>There are two possible requirements.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Requirement</th>
+<th scope="col">Is a new saved result necessary?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calculate and read the total immediately.</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Calculate the total and reopen the result tomorrow.</td>
+<td>Yes, persistent retention is required.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The computation remains identical in both situations:</p>
+<div class="equation">12 + 8 = 20</div>
+<p>However, the complete task has different requirements.</p>
+<h4 id="interactive-example-calculation-versus-saved-result">Interactive example — Calculation versus saved result</h4>
+<div class="widget" id="calc"><p class="caption">INPUT</p><div class="tile-grid" style="--cols:2"><label class="field">First price<input id="price1" step="any" type="number" value="12"/></label><label class="field">Second price<input id="price2" step="any" type="number" value="8"/></label></div><div class="buttons"><button class="action" id="calculate" type="button">Calculate — Processing</button></div><div class="tile-grid" style="--cols:2"><div class="resultpanel"><div class="caption">OUTPUT</div><output class="bigresult" id="calcResult">—</output><div class="caption" id="calcExpression">Not calculated</div></div><div class="resultpanel"><div class="caption">SIMULATED STORAGE</div><output class="bigresult" id="calcSaved">—</output><div class="caption" id="calcSavedLabel">Nothing saved</div></div></div><div class="buttons"><button disabled="" id="saveResult" type="button">Save result</button><button id="clearResult" type="button">Clear output</button></div><div class="buttons"><button disabled="" id="reopenResult" type="button">Reopen saved result</button></div><p class="caption">This educational simulation keeps values in interactive session state. It does not create a persistent file on your computer.</p></div>
+<p>The important distinction is that calculating a result, displaying it and retaining it are separate operations.</p>
+<h3 id="2-3-a-more-realistic-functional-model">2.3 A more realistic functional model</h3>
+<p>Real computing systems do not always follow a simple, one-directional sequence.</p>
+<p>Processing resources can repeatedly access working memory, retrieve previously stored information, save new information and produce outputs.</p>
+<div class="widget"><svg aria-label="Processing, working memory and file storage in a system boundary" class="diagram" role="img" viewBox="0 0 350 264"><title>Processing, working memory and file storage in a system boundary</title><rect fill="#87929f" fill-opacity="0.035" height="247" rx="12" stroke="#87929f" stroke-dasharray="4 3" width="220" x="65" y="8"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175" y="27">SELECTED SYSTEM BOUNDARY</text><rect fill="#2563eb" fill-opacity="0.08" height="40" rx="6" stroke="#2563eb" width="52" x="5" y="52"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="31.0" y="75.74">Input</text><path d="M57 72 L112 72 M108.0 75.0 L112 72 L108.0 69.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="48" rx="6" stroke="#9333ea" width="124" x="113" y="48"></rect><text fill="currentColor" font-size="13" font-weight="400" text-anchor="middle" x="175.0" y="76.42">Processing</text><path d="M237 72 L294 72 M290.0 75.0 L294 72 L290.0 69.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="40" rx="6" stroke="#16934c" width="51" x="294" y="52"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="319.5" y="75.4">Output</text><path d="M162 96 L162 128 M159.0 124.0 L162 128 L165.0 124.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M188 128 L188 96 M191.0 100.0 L188 96 L185.0 100.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#2563eb" fill-opacity="0.08" height="39" rx="6" stroke="#2563eb" width="124" x="113" y="128"></rect><text fill="currentColor" font-size="12" font-weight="400" text-anchor="middle" x="175.0" y="151.58">Working memory</text><path d="M162 167 L162 200 M159.0 196.0 L162 200 L165.0 196.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M188 200 L188 167 M191.0 171.0 L188 167 L185.0 171.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#d97706" fill-opacity="0.08" height="42" rx="6" stroke="#d97706" width="124" x="113" y="200"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="217.74">Persistent</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="175.0" y="231.74">file storage</text><path d="M237 221 H267 V40 H175 V48 l-4 -5 m4 5 l4 -5" fill="none" stroke="#87929f" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><p class="caption">Conceptual relationships between processing, memory and persistent storage. These arrows are not physical wiring.</p></div>
+<p>Consider a text editor. While you continue typing, it can update the display, maintain working document information and potentially save information at intervals.</p>
+<p>Likewise, a web service can receive new requests while previous requests are still being processed.</p>
+<p><strong>IPOS is a functional model, not a mandatory sequence of four consecutive steps.</strong></p>
+<h3 id="2-4-choose-the-boundary-first">2.4 Choose the boundary first</h3>
+<p>A <strong>system boundary</strong> defines which components or activities are included in the system you are analyzing.</p>
+<p>Imagine sending a message from Computer A to Computer B.</p>
+<div class="widget"><svg aria-label="Computer A sends message to Computer B within entire messaging system" class="diagram" role="img" viewBox="0 0 340 170"><title>Computer A sends message to Computer B within entire messaging system</title><rect fill="#87929f" fill-opacity="0.03" height="160" rx="10" stroke="#87929f" stroke-dasharray="4 3" width="330" x="5" y="5"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="170" y="20">Entire messaging system</text><rect fill="#2563eb" fill-opacity="0.08" height="112" rx="6" stroke="#2563eb" width="118" x="13" y="39"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="72" y="59">Computer A</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="72" y="83">User types message</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="72" y="100">Input</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="72" y="135">Send: Output</text><rect fill="#16934c" fill-opacity="0.08" height="112" rx="6" stroke="#16934c" width="118" x="209" y="39"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="268" y="59">Computer B</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="268" y="83">Receive: Input</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="268" y="100">Process message</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="268" y="135">Display or retain</text><path d="M131 104 L209 104 M205.0 107.0 L209 104 L205.0 101.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="170" y="95">Message</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="170" y="120">Network</text></svg></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Selected boundary</th>
+<th scope="col">Role of the transmitted message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer A</td>
+<td>Output, because the message leaves Computer A.</td>
+</tr>
+<tr>
+<td>Computer B</td>
+<td>Input, because the message enters Computer B.</td>
+</tr>
+<tr>
+<td>Entire messaging system</td>
+<td>Internal information transfer between components.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same information can therefore have different roles depending on the selected boundary.</p>
+<p>Before analyzing any computing task, define:</p>
+<pre><code class="language-text">Task: What activity are we studying?
+
+Boundary: Which system are we analyzing?
+
+Intended result: What should the system produce?
+</code></pre>
+<p>This approach is fundamental to understanding software architecture and distributed systems later in your roadmap.</p>
+<hr/>
+<h2 id="section-3">3. Input — how information enters a task</h2>
+<p><strong>Input is information, data, signals or control instructions supplied to a computing task.</strong></p>
+<p>Input is not limited to what you type using a keyboard.</p>
+<h3 id="3-1-input-is-not-just-typing">3.1 Input is not just typing</h3>
+<p>Computers can receive information from humans, sensors, files, applications and other computers.</p>
+<div class="device-grid"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="3" width="28" x="2" y="7"></rect><path d="M6 12h2m3 0h2m3 0h2m3 0h2m3 0h1M6 16h2m3 0h2m3 0h2m3 0h2m3 0h1M8 21h16"></path></svg><strong>Keyboard</strong><span class="small">Key actions</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="28" rx="3" width="16" x="8" y="2"></rect><path d="M14 5h4m-4 21h4"></path></svg><strong>Touchscreen</strong><span class="small">Touches and gestures</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M3 9h7l3-4h6l3 4h7v18H3z"></path><circle cx="16" cy="18" r="6"></circle></svg><strong>Camera</strong><span class="small">Image information</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="4" width="8" x="12" y="2"></rect><path d="M7 13v3a9 9 0 0 0 18 0v-3M16 25v5m-6 0h12"></path></svg><strong>Microphone</strong><span class="small">Sound information</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Saved file</strong><span class="small">Retained information</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="8" rx="1" width="8" x="12" y="2"></rect><rect height="8" rx="1" width="8" x="2" y="22"></rect><rect height="8" rx="1" width="8" x="22" y="22"></rect><path d="M16 10v6M6 22v-6h20v6"></path></svg><strong>Network interface</strong><span class="small">Incoming data</span></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Input source</th>
+<th scope="col">Example information</th>
+<th scope="col">Receiving task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard</td>
+<td>Key actions interpreted as text.</td>
+<td>Editing a note.</td>
+</tr>
+<tr>
+<td>Touchscreen</td>
+<td>Touch location or gesture.</td>
+<td>Selecting an application action.</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>Captured image information.</td>
+<td>Creating a photograph.</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>Represented sound.</td>
+<td>Recording or recognizing speech.</td>
+</tr>
+<tr>
+<td>Saved file</td>
+<td>Previously stored text or records.</td>
+<td>Reading or transforming data.</td>
+</tr>
+<tr>
+<td>Network interface</td>
+<td>Incoming messages or transferred data.</td>
+<td>Receiving a web response.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An input device does not necessarily supply information in the final form required by an application.</p>
+<p>For example, pressing the letter A on your keyboard generates information about a key action. Software interprets that information and determines what character or command should result.</p>
+<h4 id="data-input-versus-control-input">Data input versus control input</h4>
+<p>There are two useful types of input to distinguish at this stage.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Input type</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data input</td>
+<td>Information on which an operation is performed.</td>
+<td>The text inside a document.</td>
+</tr>
+<tr>
+<td>Control input</td>
+<td>An action requesting or controlling an operation.</td>
+<td>Clicking the Save button.</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you click Save, you are not adding the word "Save" to your document. You are requesting that the application perform a file-saving operation.</p>
+<h3 id="3-2-input-quality-matters">3.2 Input quality matters</h3>
+<p>Suppose your objective is to calculate:</p>
+<div class="equation">12 + 8 = 20</div>
+<p>But you accidentally enter 12 and 9.</p>
+<p>The calculator performs:</p>
+<div class="equation">12 + 9 = 21</div>
+<p>The addition operation is mathematically correct, but the result does not satisfy your original requirement because the input was incorrect.</p>
+<div class="widget" id="quality"><div class="widget-title">Interactive example — Input quality</div><div class="tile-grid" style="--cols:2"><div class="resultpanel"><div class="caption">First number</div><output class="bigresult" id="qualityFirst">12</output></div><label class="field">Second number<input id="qualityInput" step="any" type="number" value="8"/></label></div><div class="tile-grid" style="--cols:2"><div class="resultpanel"><div class="caption">Intended result</div><output class="bigresult" id="qualityExpected">20</output></div><div class="resultpanel"><div class="caption">Computed result</div><output class="bigresult" id="qualityActual">20</output></div></div><p class="caption" id="qualityStatus" role="status">The input and result match the original requirement.</p></div>
+<p>In production software, engineers use a technique called <strong>input validation</strong> to check whether information satisfies specified conditions before relying on it.</p>
+<p>However, input validation cannot automatically detect every incorrect value. For example, 9 may be a perfectly valid price, even though you intended to enter 8.</p>
+<h3 id="3-3-mini-exercise">3.3 Mini exercise</h3>
+<p>Identify the data input and control input in each of the following tasks.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Task</th>
+<th scope="col">Data input</th>
+<th scope="col">Control input</th>
+<th scope="col">System boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View a photograph</td>
+<td>Saved image information.</td>
+<td>Select or open the photograph.</td>
+<td>Photo-viewing application and supporting resources.</td>
+</tr>
+<tr>
+<td>Play an audio recording</td>
+<td>Saved audio information.</td>
+<td>Press the Play button.</td>
+<td>Audio player and supporting resources.</td>
+</tr>
+<tr>
+<td>Calculate a total</td>
+<td>Numerical values.</td>
+<td>Select addition and request the result.</td>
+<td>Calculator application and supporting resources.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These examples demonstrate that information and instructions requesting actions can both serve as input.</p>
+<hr/>
+<h2 id="section-4">4. Processing — what happens to information</h2>
+<p><strong>Processing refers to operations performed on information to interpret, transform, compare, select, move or otherwise act on it.</strong></p>
+<h3 id="4-1-processing-performs-operations">4.1 Processing performs operations</h3>
+<p>Processing is not limited to arithmetic calculations.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Input</th>
+<th scope="col">Processing rule</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addition</td>
+<td>12, 8</td>
+<td>Add the quantities.</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Text editing</td>
+<td><code>cat</code> and an inserted <code>s</code></td>
+<td>Insert <code>s</code> at the end.</td>
+<td><code>cats</code></td>
+</tr>
+<tr>
+<td>Filtering</td>
+<td>3, 7, 2</td>
+<td>Keep values greater than 4.</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Image adjustment</td>
+<td>Image and brightness setting</td>
+<td>Apply an image transformation.</td>
+<td>Adjusted image.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="interactive-processing-demonstration">Interactive processing demonstration</h4>
+<div class="widget" id="processing"><div class="segments" id="procTabs"><button aria-pressed="true" data-index="0" type="button">Addition</button><button aria-pressed="false" data-index="1" type="button">Text</button><button aria-pressed="false" data-index="2" type="button">Filter</button><button aria-pressed="false" data-index="3" type="button">Image</button></div><div id="proc0"><p class="caption">Input: 12, 8</p><p><strong>Rule:</strong> Add both numbers.</p><div class="resultpanel"><div class="caption">Result</div><output class="bigresult" id="procAddition">12 + 8 = 20</output></div></div><div hidden="" id="proc1"><label class="field">Original text<input id="procText" type="text" value="cat"/></label><p><strong>Rule:</strong> Insert the letter <code>s</code> at the end.</p><div class="resultpanel"><div class="caption">Output</div><output class="bigresult" id="procTextOutput">cats</output></div></div><div hidden="" id="proc2"><p class="caption">Input values</p><div class="tile-grid" style="--cols:3"><div class="tile filter-tile" data-value="3"><strong class="quantity">3</strong><span class="small">Remove</span></div><div class="tile filter-tile" data-value="7"><strong class="quantity">7</strong><span class="small">Keep</span></div><div class="tile filter-tile" data-value="2"><strong class="quantity">2</strong><span class="small">Remove</span></div></div><label class="field" for="processLimit">Keep values greater than <span id="processLimitLabel">4</span></label><input class="range" id="processLimit" max="9" min="0" step="1" type="range" value="4"/><div class="resultpanel"><div class="caption">Filtered output</div><output class="bigresult" id="processOutput">7</output></div></div><div hidden="" id="proc3"><div class="tile-grid" style="--cols:2"><div><p class="caption">Original image</p><svg aria-label="Illustrative landscape" class="diagram" role="img" viewBox="0 0 150 100"><title>Illustrative landscape</title><rect fill="#7cbde5" height="100" rx="5" width="150"></rect><circle cx="119" cy="23" fill="#f7cf64" r="13"></circle><path d="M0 82 L43 25 L86 82Z" fill="#64748b"></path><path d="M49 82 L105 39 L150 82Z" fill="#8195a0"></path><path d="M0 76 Q42 65 80 83 T150 78 V100 H0Z" fill="#41965a"></path></svg></div><div><p class="caption">Processed image</p><svg aria-label="Illustrative landscape" class="diagram" role="img" viewBox="0 0 150 100"><title>Illustrative landscape</title><rect fill="#7cbde5" height="100" rx="5" width="150"></rect><circle cx="119" cy="23" fill="#f7cf64" r="13"></circle><path d="M0 82 L43 25 L86 82Z" fill="#64748b"></path><path d="M49 82 L105 39 L150 82Z" fill="#8195a0"></path><path d="M0 76 Q42 65 80 83 T150 78 V100 H0Z" fill="#41965a"></path><rect fill="#fff" height="100" id="brightOverlay" opacity="0" rx="5" width="150"></rect></svg></div></div><label class="field" for="brightness">Illustrative brightness setting: <span id="brightnessValue">100</span>%</label><input class="range" id="brightness" max="180" min="20" step="5" type="range" value="100"/><p class="caption">Simplified visual simulation; actual image-processing algorithms may implement brightness differently.</p></div></div>
+<p>Different processing rules produce different kinds of results. The appropriate processing rule depends on the task's requirements.</p>
+<h3 id="4-2-a-beginner-level-internal-mechanism">4.2 A beginner-level internal mechanism</h3>
+<p>To understand processing inside a computer, you need introductory knowledge of three important components.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU — Central Processing Unit</td>
+<td>Executes many types of program instructions.</td>
+</tr>
+<tr>
+<td>Working memory — typically RAM</td>
+<td>Holds active instructions and information needed during execution.</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Manages computing resources and provides facilities to applications.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other processing units, such as GPUs, can also participate when the workload and software support them.</p>
+<h4 id="what-happens-when-you-type-into-a-document">What happens when you type into a document?</h4>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="3" width="28" x="2" y="7"></rect><path d="M6 12h2m3 0h2m3 0h2m3 0h2m3 0h1M6 16h2m3 0h2m3 0h2m3 0h2m3 0h1M8 21h16"></path></svg><strong>User action</strong><span class="small">Type a character</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><strong>Software interprets input</strong></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Application updates working document state</strong></div><svg aria-hidden="true" class="diagram" style="max-height:36px" viewBox="0 0 300 35"><path class="connector" d="M150 0 V14 H75 V31 M150 14 H225 V31 M70 25 L75 31 L80 25 M220 25 L225 31 L230 25"></path></svg><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>Display-related operations</strong><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><strong>Visible text</strong></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Save-related operations</strong><span class="small">When saving is requested</span><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><strong>Retained document</strong></div></div></div><p class="caption">Conceptual mechanism, not a measured trace of CPU instructions or storage activity.</p></div>
+<p>When you type a character, the application can update its working document information and request a display update.</p>
+<p>It does not necessarily write every keystroke directly to permanent storage. Saving involves separate file-related operations, although some applications may automatically save at intervals.</p>
+<p>The exact implementation depends on the application and operating system.</p>
+<h3 id="4-3-intermediate-state">4.3 Intermediate state</h3>
+<p><strong>State is information describing the relevant condition of a system or task at a particular moment.</strong></p>
+<p>For example, a calculator may remember the first number while waiting for you to enter the second number.</p>
+<p>A text editor may maintain several pieces of information while you are working.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Intermediate information</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current document text</td>
+<td>Maintains the document being edited.</td>
+</tr>
+<tr>
+<td>Cursor position</td>
+<td>Determines where new characters should appear.</td>
+</tr>
+<tr>
+<td>Selected text</td>
+<td>Identifies the portion of the document selected for an operation.</td>
+</tr>
+<tr>
+<td>Pending changes</td>
+<td>Represents changes that may not yet have been saved.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="what-is-a-buffer">What is a buffer?</h4>
+<p><strong>A buffer is a temporary holding area used while information is being transferred or processed.</strong></p>
+<p>Imagine listening to an audio recording. The playback system may temporarily retain some upcoming audio information while playing the current portion.</p>
+<div class="widget"><svg aria-label="Audio source to temporary buffer to playback" class="diagram" role="img" viewBox="0 0 340 130"><title>Audio source to temporary buffer to playback</title><rect fill="#87929f" fill-opacity="0.08" height="60" rx="6" stroke="#87929f" width="70" x="5" y="30"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="40.0" y="56.74">Audio</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="40.0" y="70.74000000000001">source</text><path d="M75 60 L104 60 M100.0 63.0 L104 60 L100.0 57.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#2563eb" fill-opacity="0.08" height="84" rx="6" stroke="#2563eb" width="133" x="104" y="18"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170.5" y="34">Temporary buffer</text><rect fill="#2563eb" fill-opacity="0.65" height="43" rx="3" stroke="#2563eb" width="20" x="114" y="44"></rect><rect fill="#2563eb" fill-opacity="0.65" height="43" rx="3" stroke="#2563eb" width="20" x="137" y="44"></rect><rect fill="#2563eb" fill-opacity="0.65" height="43" rx="3" stroke="#2563eb" width="20" x="160" y="44"></rect><rect fill="#2563eb" fill-opacity="0.06" height="43" rx="3" stroke="#2563eb" width="20" x="183" y="44"></rect><rect fill="#2563eb" fill-opacity="0.06" height="43" rx="3" stroke="#2563eb" width="20" x="206" y="44"></rect><path d="M237 60 L265 60 M261.0 63.0 L265 60 L261.0 57.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="60" rx="6" stroke="#16934c" width="70" x="265" y="30"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="300.0" y="56.74">Audio</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="300.0" y="70.74000000000001">playback</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="170" y="122">Information temporarily waits for consumption</text></svg></div>
+<h4 id="interactive-buffer-simulation">Interactive buffer simulation</h4>
+<div class="widget" id="buffer"><p class="caption">Illustrative audio buffer — capacity of 8 units</p><div class="buffer-cells" id="bufferCells"><div class="buffer-cell filled">1</div><div class="buffer-cell filled">2</div><div class="buffer-cell filled">3</div><div class="buffer-cell">4</div><div class="buffer-cell">5</div><div class="buffer-cell">6</div><div class="buffer-cell">7</div><div class="buffer-cell">8</div></div><div class="tile-grid" style="--cols:3"><div class="resultpanel"><div class="caption">Received</div><output class="bigresult" id="bufferReceived">3</output></div><div class="resultpanel"><div class="caption">Buffered</div><output class="bigresult" id="bufferCount">3/8</output></div><div class="resultpanel"><div class="caption">Played</div><output class="bigresult" id="bufferPlayed">0</output></div></div><div class="buttons"><button id="bufferReceive" type="button">Receive audio</button><button class="action" id="bufferPlay" type="button">Play next unit</button></div><p class="caption" id="bufferStatus" role="status">Buffered information remains available for playback.</p><button id="bufferReset" type="button">Reset</button></div>
+<p>Buffering has advantages and limitations.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Advantages</th>
+<th scope="col">Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can reduce interruptions when information arrives at varying rates.</td>
+<td>Requires memory resources.</td>
+</tr>
+<tr>
+<td>Can improve the efficiency of some operations.</td>
+<td>May introduce additional delay.</td>
+</tr>
+<tr>
+<td>Keeps information ready for processing or transfer.</td>
+<td>May contain information that has not reached its final destination.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A buffer is temporary working information, not automatically persistent storage. Applications, operating systems and devices can maintain different buffers.</p>
+<hr/>
+<h2 id="section-5">5. Output — presenting or communicating results</h2>
+<p><strong>Output is information produced or communicated by a computing task.</strong></p>
+<p>A common misunderstanding is that all computer output appears on a screen.</p>
+<p>In reality, output can have many destinations.</p>
+<div class="device-grid"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>Display</strong><span class="small">Visible information</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M3 11h6l9-7v24l-9-7H3zM22 10q8 6 0 12m4-15q11 9 0 18"></path></svg><strong>Speaker</strong><span class="small">Sound</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="8" width="18" x="7" y="2"></rect><rect height="13" rx="3" width="28" x="2" y="10"></rect><rect fill="var(--bg)" height="11" width="16" x="8" y="19"></rect><path d="M24 15h2M11 24h10m-10 3h10"></path></svg><strong>Printer</strong><span class="small">Physical output</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="8" rx="1" width="8" x="12" y="2"></rect><rect height="8" rx="1" width="8" x="2" y="22"></rect><rect height="8" rx="1" width="8" x="22" y="22"></rect><path d="M16 10v6M6 22v-6h20v6"></path></svg><strong>Network</strong><span class="small">Transmitted data</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>File</strong><span class="small">Retained information</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="9" rx="2" width="10" x="2" y="3"></rect><rect height="9" rx="2" width="10" x="20" y="20"></rect><path d="M12 7h13v13m-4-4 4 4 4-4"></path></svg><strong>Another operation</strong><span class="small">Intermediate results</span></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Output destination</th>
+<th scope="col">Example</th>
+<th scope="col">Is a new persistent result necessarily created?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Calculator total.</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Speaker</td>
+<td>Audio played from a file.</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Printer</td>
+<td>Printed page.</td>
+<td>No new electronic file necessarily; paper is physical output.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Response to a request.</td>
+<td>No. Retention is a separate requirement.</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Exported report.</td>
+<td>Yes, if the intended persistent file is successfully produced.</td>
+</tr>
+<tr>
+<td>Another operation</td>
+<td>Filtered records passed to the next step.</td>
+<td>No. Intermediate information may be temporary.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single computing task can produce multiple outputs.</p>
+<p>For example, a report-generation application may save a report and display a message saying that the report was saved.</p>
+<p>The message and the saved report are two different outputs. The message alone does not prove that the intended report can be retrieved.</p>
+<h3 id="5-1-output-versus-correctness">5.1 Output versus correctness</h3>
+<p>Producing a result does not automatically mean that the result is correct.</p>
+<p>Suppose the required computation is:</p>
+<div class="equation">12 + 8 = 20</div>
+<p>But the calculator displays 96.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Evaluation</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did the calculator display an output?</td>
+<td>Yes.</td>
+</tr>
+<tr>
+<td>Does the output satisfy the addition requirement?</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Does this prove a hardware failure?</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>What should be checked?</td>
+<td>Entered values, selected operation and relevant processing behavior.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A report may look professional but contain incorrect information. Similarly, an AI model may generate a convincing response that is factually incorrect.</p>
+<p>Therefore, output must be evaluated against the intended requirement, not simply its appearance.</p>
+<h3 id="5-2-output-does-not-imply-persistence">5.2 Output does not imply persistence</h3>
+<p>Imagine typing a sentence into an editor but not saving it.</p>
+<p>The sentence may be displayed while the document exists only as working information.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Situation</th>
+<th scope="col">Visible output</th>
+<th scope="col">Persistent file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsaved document in an editor without autosave.</td>
+<td>Yes.</td>
+<td>Not necessarily.</td>
+</tr>
+<tr>
+<td>Successfully saved document currently open.</td>
+<td>Yes.</td>
+<td>Yes.</td>
+</tr>
+<tr>
+<td>Saved document that has been closed.</td>
+<td>Not currently displayed.</td>
+<td>Yes, if retained and accessible.</td>
+</tr>
+<tr>
+<td>Automated application exporting a file without a window.</td>
+<td>No conventional screen output required.</td>
+<td>Yes, if export succeeds.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some applications automatically retain information, while others do not.</p>
+<p>You cannot determine the persistence behavior of an application merely by looking at the information displayed on its screen.</p>
+<hr/>
+<h2 id="section-6">6. Storage, memory and persistence</h2>
+<p>This section establishes the foundational difference between working memory and persistent storage.</p>
+<h3 id="6-1-temporary-working-memory-versus-persistent-storage">6.1 Temporary working memory versus persistent storage</h3>
+<p>Imagine studying at a desk with a bookshelf nearby.</p>
+<p>Your desk contains the books and materials you are currently using. Your bookshelf retains materials that you may want to use later.</p>
+<p>Working memory and persistent storage have a similar functional distinction.</p>
+<div class="widget"><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-label="Schematic desktop RAM DIMM module" class="diagram" role="img" viewBox="0 0 300 110"><title>Schematic desktop RAM DIMM module</title><rect fill="#236843" height="62" rx="5" stroke="#16482f" stroke-width="2" width="282" x="9" y="24"></rect><path d="M10 80H290V93H10Z" fill="#bfa34d"></path><rect fill="#e6c975" height="12" width="8" x="20" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="33" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="46" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="59" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="72" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="85" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="98" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="111" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="124" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="137" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="150" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="163" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="176" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="189" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="202" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="215" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="228" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="241" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="254" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="267" y="81"></rect><rect fill="#e6c975" height="12" width="8" x="280" y="81"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="21" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="55" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="89" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="123" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="157" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="191" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="225" y="35"></rect><rect fill="#242b30" height="37" rx="2" stroke="#555" width="26" x="259" y="35"></rect><path d="M154 80v15h10V80" fill="var(--bg)"></path><circle cx="15" cy="30" fill="#ddd" r="2"></circle><circle cx="285" cy="30" fill="#ddd" r="2"></circle></svg><strong>Working memory — RAM</strong><span>Holds active instructions and information during computation.</span><span class="small">Typically volatile.</span></div><div class="tile"><svg aria-label="Schematic M.2 solid state drive" class="diagram" role="img" viewBox="0 0 300 110"><title>Schematic M.2 solid state drive</title><rect fill="#264a45" height="72" rx="6" stroke="#21382e" stroke-width="2" width="280" x="10" y="19"></rect><rect fill="#c8ad5c" height="46" width="20" x="10" y="31"></rect><path d="M11 34h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 39h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 44h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 49h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 54h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 59h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 64h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 69h18" stroke="#f2d179" stroke-width="2"></path><path d="M11 74h18" stroke="#f2d179" stroke-width="2"></path><rect fill="var(--bg)" height="6" width="17" x="10" y="52"></rect><rect fill="#242a2d" height="52" rx="3" width="44" x="42" y="29"></rect><rect fill="#242a2d" height="52" rx="3" width="64" x="98" y="29"></rect><rect fill="#242a2d" height="52" rx="3" width="64" x="174" y="29"></rect><circle cx="280" cy="55" fill="var(--bg)" r="7" stroke="#b9b9b9" stroke-width="3"></circle></svg><strong>Persistent storage — SSD</strong><span>Retains saved information for future access.</span><span class="small">Designed for retention across ordinary power cycles.</span></div></div><p class="caption">Embedded schematic illustrations replace the original photographs for offline use. Not to scale.</p></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Aspect</th>
+<th scope="col">Main working memory — typical RAM</th>
+<th scope="col">Persistent file storage — typical SSD or HDD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional purpose</td>
+<td>Holds active instructions and data.</td>
+<td>Retains information for later access.</td>
+</tr>
+<tr>
+<td>Typical retention</td>
+<td>Temporary during execution.</td>
+<td>Beyond ordinary power cycles once properly persisted.</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Active document state.</td>
+<td>Saved document file.</td>
+</tr>
+<tr>
+<td>Capacity meaning</td>
+<td>Space available for working information.</td>
+<td>Space available for retained information.</td>
+</tr>
+<tr>
+<td>Important limitation</td>
+<td>Volatility and finite working capacity.</td>
+<td>Finite capacity, access costs and possible failures.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Volatile memory</strong> generally requires appropriate power or retention conditions to maintain its information.</p>
+<p>Conventional main RAM is volatile. Persistent storage is designed to retain appropriately saved information even when the computer is ordinarily shut down.</p>
+<p>However, persistent storage is not indestructible. Storage devices can fail, and saved information can be lost.</p>
+<h4 id="can-storage-capacity-replace-ram-capacity">Can storage capacity replace RAM capacity?</h4>
+<p>Suppose a computer has:</p>
+<div class="widget"><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Installed RAM</strong><span class="small">Working memory capacity</span><span class="quantity">8 GB</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><strong>SSD capacity</strong><span class="small">Persistent storage capacity</span><span class="quantity">512 GB</span></div></div></div>
+<p>This computer does not have 520 GB of RAM.</p>
+<p>The operating system may use some storage space to support virtual memory, but this does not increase the amount of installed physical RAM or make an SSD equivalent to RAM.</p>
+<p>Also, the term <em>disk</em> is sometimes used informally to describe storage, even when the device has no rotating disk.</p>
+<p>Detailed memory management and storage architecture are covered in later modules.</p>
+<h3 id="6-2-reading-and-writing">6.2 Reading and writing</h3>
+<p>A <strong>file</strong> is a named information object accessed through the filesystem facilities of an operating system.</p>
+<p>Reading and writing are two fundamental operations involving stored information.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operation</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read</td>
+<td>Retrieve information from an existing destination.</td>
+<td>Open a saved document.</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>Place or update information at a destination.</td>
+<td>Save a document.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="saving-a-file">Saving a file</h4>
+<div class="widget"><div class="flow"><div class="tile-grid" style="--cols:3"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="3" width="28" x="2" y="7"></rect><path d="M6 12h2m3 0h2m3 0h2m3 0h2m3 0h1M6 16h2m3 0h2m3 0h2m3 0h2m3 0h1M8 21h16"></path></svg><strong>User text</strong></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="26" rx="3" width="28" x="2" y="3"></rect><path d="M2 10h28M6 7h1m3 0h1M7 16h18m-18 5h14"></path></svg><strong>Editor</strong></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Working state</strong></div></div><div class="arrow">User text → Editor → Working state; Save / Write<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Saved file</strong><span class="small">Output of the saving task</span></div></div></div>
+<h4 id="reopening-a-file">Reopening a file</h4>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Saved file</strong><span class="small">Input to the reopening task</span></div><div class="arrow">Open / Read<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile-grid" style="--cols:3"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="26" rx="3" width="28" x="2" y="3"></rect><path d="M2 10h28M6 7h1m3 0h1M7 16h18m-18 5h14"></path></svg><strong>Editor</strong></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Working state</strong></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>Display</strong></div></div><p class="caption">Editor → Working state → Display</p></div></div>
+<p>The same file can be an output of one task and an input to another task.</p>
+<p>A file does not perform processing itself. Applications and supporting computing resources perform operations on the information contained within it.</p>
+<p>Also, a read or write operation does not necessarily mean that the physical storage device was accessed at that exact moment. Caches and other system mechanisms may participate.</p>
+<h3 id="6-3-persistence-is-not-the-same-as-a-backup">6.3 Persistence is not the same as a backup</h3>
+<p><strong>Persistence means retaining information so that it can be accessed later under applicable conditions.</strong></p>
+<p><strong>A backup is an additional recovery copy or recovery arrangement intended to help recover information after a failure or loss.</strong></p>
+<p>Consider the following situations.</p>
+<div class="widget"><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><strong>Single saved copy</strong><span class="small">document.txt</span><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><hr/><span class="small">If the only copy becomes unavailable, there may be no recovery option.</span></div><div class="tile"><strong>Separate recovery copy</strong><span class="small">Original and recovery copy</span><div class="paired"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><span>↔</span><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg></div><div class="paired"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><span></span><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg></div><hr/><span class="small">May support recovery if the backup addresses the relevant failure.</span></div></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">Main purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working memory</td>
+<td>Maintain active information during computation.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Retain information for later access.</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Provide an additional recovery capability.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Saving a document does not automatically create a backup.</p>
+<p>Even creating another copy on the same physical device may not protect you against failure of that device.</p>
+<p>A suitable backup strategy must account for the failure scenarios it is intended to protect against.</p>
+<p>You do not need to delete files, disconnect drives or simulate actual failures to understand this concept.</p>
+<h3 id="6-4-what-a-save-and-reopen-exercise-proves">6.4 What a save-and-reopen exercise proves</h3>
+<p>Suppose you create a document containing the following text:</p>
+<p><code>12 + 8 = 20</code></p>
+<p>You save the document, close it, explicitly reopen the saved file and observe the same text.</p>
+<p>This provides evidence that the file was accessible and contained the expected visible information during your exercise.</p>
+<p>However, it does not prove:</p>
+<ul>
+<li>The exact physical location of the stored bytes.</li>
+<li>The precise timing of storage-device writes.</li>
+<li>That the file would survive every sudden power failure.</li>
+<li>That a backup exists.</li>
+<li>That the original encoding is byte-for-byte identical.</li>
+</ul>
+<h4 id="evidence-classification">Evidence classification</h4>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Claim</th>
+<th scope="col">Appropriate evidence class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I saw the exact intended text appear in my editor.</td>
+<td>O — Observed, if actually performed.</td>
+</tr>
+<tr>
+<td>I reopened the selected saved file and read the same text.</td>
+<td>O — Observed, if actually performed.</td>
+</tr>
+<tr>
+<td>The program maintained active document information using working resources.</td>
+<td>I — Inferred from the task and system model.</td>
+</tr>
+<tr>
+<td>Conventional main RAM is volatile.</td>
+<td>D — Documented general technical concept.</td>
+</tr>
+<tr>
+<td>The exact physical location and timing of each write are known.</td>
+<td>U — Unknown from this exercise.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Crash durability</strong> concerns whether information survives unexpected failures under specified conditions.</p>
+<p>The introductory save-and-reopen activity does not test crash durability.</p>
+<p>Never force a crash, disconnect power, remove a storage device or change system settings to test this concept during the lesson.</p>
+<hr/>
+<h2 id="section-7">7. One device, multiple roles; one task, multiple flows</h2>
+<p>A common beginner-level mistake is assuming that every physical computer component belongs to exactly one IPOS category.</p>
+<p>In reality, a device can perform multiple roles.</p>
+<h3 id="7-1-devices-are-not-fixed-to-one-role">7.1 Devices are not fixed to one role</h3>
+<h4 id="example-a-touchscreen">Example — A touchscreen</h4>
+<div class="widget"><svg aria-label="Touchscreen accepts touch input and presents visible output" class="diagram" role="img" viewBox="0 0 340 214"><title>Touchscreen accepts touch input and presents visible output</title><rect fill="#87929f" fill-opacity="0.08" height="190" rx="14" stroke="#87929f" width="110" x="115" y="12"></rect><rect fill="#2563eb" fill-opacity="0.12" height="162" rx="7" stroke="#2563eb" width="94" x="123" y="24"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170" y="45">Touchscreen</text><rect fill="#2563eb" fill-opacity="0.4" height="22" rx="4" stroke="#2563eb" width="22" x="133" y="58"></rect><rect fill="#16934c" fill-opacity="0.4" height="22" rx="4" stroke="#16934c" width="22" x="133" y="87"></rect><rect fill="#2563eb" fill-opacity="0.4" height="22" rx="4" stroke="#2563eb" width="22" x="159" y="58"></rect><rect fill="#16934c" fill-opacity="0.4" height="22" rx="4" stroke="#16934c" width="22" x="159" y="87"></rect><rect fill="#2563eb" fill-opacity="0.4" height="22" rx="4" stroke="#2563eb" width="22" x="185" y="58"></rect><rect fill="#16934c" fill-opacity="0.4" height="22" rx="4" stroke="#16934c" width="22" x="185" y="87"></rect><circle cx="170" cy="139" fill="#2563eb" fill-opacity=".12" r="15" stroke="#2563eb"></circle><circle cx="170" cy="139" fill="#2563eb" r="4"></circle><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="51" y="84">Input</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="51" y="100">Touch action</text><path d="M21 121 L107 121 M103.0 124.0 L107 121 L103.0 118.0" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="282" y="84">Output</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="282" y="100">Visible display</text><path d="M232 121 L319 121 M315.0 124.0 L319 121 L315.0 118.0" fill="none" stroke="#16934c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><p class="caption">A touchscreen combines input and output capabilities.</p></div>
+<p>When you touch the screen, the device provides input to the system.</p>
+<p>When the screen displays information, it provides output.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Component or object</th>
+<th scope="col">Input role</th>
+<th scope="col">Output or retention role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Touchscreen</td>
+<td>Accepts touch events.</td>
+<td>Presents visible information.</td>
+</tr>
+<tr>
+<td>Network adapter</td>
+<td>Receives incoming data.</td>
+<td>Transmits outgoing data.</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Supplies records to a reader.</td>
+<td>Holds produced records after writing.</td>
+</tr>
+<tr>
+<td>External drive</td>
+<td>Supplies saved information.</td>
+<td>Retains newly written information.</td>
+</tr>
+<tr>
+<td>Multifunction printer</td>
+<td>Scans information.</td>
+<td>Produces printed output.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These roles depend on actual device capabilities and the task.</p>
+<p>For example, a conventional monitor without touch capability cannot accept touch input. A read-only file cannot be updated simply because other files can be written.</p>
+<h3 id="7-2-feedback-and-concurrent-operation">7.2 Feedback and concurrent operation</h3>
+<p><strong>Feedback occurs when an output influences a later input, decision or action.</strong></p>
+<p>Imagine typing a sentence and noticing a spelling mistake on the screen.</p>
+<p>You correct the mistake based on the output you observed.</p>
+<div class="widget"><svg aria-label="Feedback from displayed output to next user edit" class="diagram" role="img" viewBox="0 0 340 175"><title>Feedback from displayed output to next user edit</title><rect fill="#87929f" fill-opacity="0.08" height="53" rx="6" stroke="#87929f" width="83" x="10" y="27"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="51.5" y="57.24">Person</text><rect fill="#9333ea" fill-opacity="0.08" height="53" rx="6" stroke="#9333ea" width="76" x="132" y="27"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170.0" y="57.24">Editor</text><rect fill="#16934c" fill-opacity="0.08" height="53" rx="6" stroke="#16934c" width="83" x="247" y="27"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.5" y="50.24">Updated</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="288.5" y="64.24000000000001">display</text><path d="M93 53 L132 53 M128.0 56.0 L132 53 L128.0 50.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M208 53 L247 53 M243.0 56.0 L247 53 L243.0 50.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="112" y="18">Typing</text><path d="M289 81 V131 H52 V81 l-5 6 m5 -6 l5 6" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="170" y="149">Observe output and decide the next edit</text></svg></div>
+<p>This is a feedback loop.</p>
+<h4 id="concurrent-operation">Concurrent operation</h4>
+<p><strong>Concurrency means that multiple activities can make progress during overlapping periods of time.</strong></p>
+<p>For example, while you edit a document, your computer may also play audio and handle other background activities.</p>
+<div class="widget"><div class="widget-title">Conceptual concurrent activity timeline</div><svg aria-label="Conceptual concurrent activity timeline" class="diagram" role="img" viewBox="0 0 340 155"><title>Conceptual concurrent activity timeline</title><path d="M107 9 L328 9 M324.0 12.0 L328 9 L324.0 6.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="215" y="7">Time</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="3" y="39">Text editing</text><rect fill="#2563eb" fill-opacity="0.72" height="19" rx="3" stroke="#2563eb" width="180" x="107" y="26"></rect><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="3" y="72">Display update</text><rect fill="#16934c" fill-opacity="0.72" height="19" rx="3" stroke="#16934c" width="132" x="150" y="59"></rect><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="3" y="105">Audio playback</text><rect fill="#9333ea" fill-opacity="0.72" height="19" rx="3" stroke="#9333ea" width="219" x="107" y="92"></rect><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="3" y="138">Autosave (if used)</text><rect fill="#d97706" fill-opacity="0.72" height="19" rx="3" stroke="#d97706" width="56" x="230" y="125"></rect></svg><p class="caption">Illustrative overlapping activities, not actual measured timing or CPU scheduling.</p></div>
+<p>Concurrency does not necessarily mean that all activities execute physically at the exact same instant.</p>
+<p>Detailed scheduling and resource sharing are covered later in operating systems and process management.</p>
+<p><strong>The important principle:</strong> IPOS operations can overlap, repeat and influence one another rather than always forming one fixed sequence.</p>
+<hr/>
+<h2 id="section-8">8. Worked task traces — guided reasoning on paper</h2>
+<p>Now that you understand the individual IPOS roles, consider how they work together in complete computing tasks.</p>
+<p>The following three examples demonstrate how engineers create conceptual information-flow diagrams.</p>
+<p>These diagrams explain functional relationships rather than actual hardware wiring or measured execution sequences.</p>
+<h3 id="8-1-example-a-calculator">8.1 Example A — Calculator</h3>
+<p><strong>Task:</strong> Calculate and read the sum of two prices, 12 and 8.</p>
+<p><strong>System boundary:</strong> Calculator application and its supporting host resources.</p>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="28" rx="3" width="22" x="5" y="2"></rect><rect height="6" width="14" x="9" y="6"></rect><path d="M10 17h2m4 0h2m4 0h1M10 22h2m4 0h2m4 0h1M10 26h2m4 0h2m4 0h1"></path></svg><strong>Input</strong><span class="small">Numerical values and control actions</span><span class="quantity">12 + 8 =</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><strong>Interpret entered expression</strong><span class="small">Identify quantities and requested operation</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="paired"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="2" width="18" x="7" y="7"></rect><rect height="8" width="8" x="12" y="12"></rect><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"></path></svg><strong>Processing</strong><span class="small">Perform addition</span></div><span aria-hidden="true">↔</span><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Working state</strong><span class="small">Active values and intermediate information</span></div></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><strong>OUTPUT</strong><span class="answer-value">20</span></div><div class="arrow">If supported and required<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Optional saved result or history</strong></div></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IPOS element</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Numbers 12 and 8 and the addition request.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Interpret the expression and perform addition.</td>
+</tr>
+<tr>
+<td>Working memory</td>
+<td>Maintains information required during execution.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Display the result 20.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Optional for the newly calculated result.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the requirement is only to read the sum, a separate saved result is unnecessary.</p>
+<p>However, if you need to create a receipt or retrieve the result later, persistent retention becomes part of the task.</p>
+<p>This does not establish whether a particular calculator automatically maintains a history.</p>
+<h3 id="8-2-example-b-take-a-photograph-with-a-phone">8.2 Example B — Take a photograph with a phone</h3>
+<p><strong>Task:</strong> Capture a photograph, view it and retain it for later viewing.</p>
+<p><strong>System boundary:</strong> Smartphone camera application and relevant device resources.</p>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"></circle><path d="M16 1v5m0 20v5M1 16h5m20 0h5M5 5l4 4m14 14 4 4m0-22-4 4M9 23l-4 4"></path></svg><strong>Scene light and capture request</strong><span class="small">Input information and user action</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M3 9h7l3-4h6l3 4h7v18H3z"></path><circle cx="16" cy="18" r="6"></circle></svg><strong>Camera sensor and input system</strong><span class="small">Capture information derived from light</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="paired"><div class="tile"><strong>Image processing</strong><span class="small">Create represented image information</span></div><span aria-hidden="true">↔</span><div class="tile"><strong>Working memory</strong><span class="small">Temporary image information</span></div></div><svg aria-hidden="true" class="diagram" style="max-height:36px" viewBox="0 0 300 35"><path class="connector" d="M150 0 V14 H75 V31 M150 14 H225 V31 M70 25 L75 31 L80 25 M220 25 L225 31 L230 25"></path></svg><div class="tile-grid" style="--cols:2"><div class="tile"><strong>Visible preview</strong><span class="small">Output</span><svg aria-label="Illustrative landscape" class="diagram" role="img" viewBox="0 0 150 100"><title>Illustrative landscape</title><rect fill="#7cbde5" height="100" rx="5" width="150"></rect><circle cx="119" cy="23" fill="#f7cf64" r="13"></circle><path d="M0 82 L43 25 L86 82Z" fill="#64748b"></path><path d="M49 82 L105 39 L150 82Z" fill="#8195a0"></path><path d="M0 76 Q42 65 80 83 T150 78 V100 H0Z" fill="#41965a"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><strong>Saved image file</strong><span class="small">Persistent storage</span><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div>Later retrieval</div></div></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IPOS element</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Light from the scene and capture action.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Convert captured information into a digitally represented image.</td>
+</tr>
+<tr>
+<td>Working memory</td>
+<td>Temporarily holds image information needed during processing.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Visible photograph or preview.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Retains the photograph for later viewing.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="preview-versus-saved-photograph">Preview versus saved photograph</h4>
+<p>A camera can display an image preview without necessarily creating a new saved photograph.</p>
+<div class="widget" id="photo"><div class="widget-title">Interactive camera task simulation</div><div class="resultpanel"><div hidden="" id="photoPreview"><svg aria-label="Illustrative landscape" class="diagram" role="img" viewBox="0 0 150 100"><title>Illustrative landscape</title><rect fill="#7cbde5" height="100" rx="5" width="150"></rect><circle cx="119" cy="23" fill="#f7cf64" r="13"></circle><path d="M0 82 L43 25 L86 82Z" fill="#64748b"></path><path d="M49 82 L105 39 L150 82Z" fill="#8195a0"></path><path d="M0 76 Q42 65 80 83 T150 78 V100 H0Z" fill="#41965a"></path></svg><div class="caption" id="photoPreviewLabel">Visible photograph preview</div></div><div id="photoEmpty"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M3 9h7l3-4h6l3 4h7v18H3z"></path><circle cx="16" cy="18" r="6"></circle></svg><p class="caption">No captured image currently displayed</p></div></div><div class="tile-grid" style="--cols:2"><div class="resultpanel"><div class="caption">Working image</div><output class="bigresult" id="workingPhoto">Empty</output></div><div class="resultpanel"><div class="caption">Simulated saved file</div><output class="bigresult" id="savedPhoto">Not saved</output></div></div><div class="buttons"><button class="action" id="capturePhoto" type="button">Capture</button><button disabled="" id="savePhoto" type="button">Save photo</button></div><div class="buttons"><button id="closePhoto" type="button">Close preview</button><button disabled="" id="openPhoto" type="button">Reopen photo</button></div><button id="resetPhoto" type="button">Reset simulation</button><p class="caption">This is an educational simulation. It does not access your camera or save an actual photograph. Real camera applications may automatically save photographs when captured.</p></div>
+<p>For a preview-only task, persistent storage of the newly generated image is optional.</p>
+<p>For the requirement to capture and keep a photograph for later viewing, successful persistence is necessary.</p>
+<h3 id="8-3-example-c-browser-request">8.3 Example C — Browser request</h3>
+<p><strong>Task:</strong> Open and view a public documentation webpage, assuming a fresh network retrieval is required.</p>
+<p><strong>System boundary:</strong> Local computer, with the remote service shown separately.</p>
+<p>When you enter a website address into a browser, your computer may need to communicate with another computing system to retrieve information.</p>
+<div class="widget"><svg aria-label="Local browser sends request to remote service, receives and processes response" class="diagram" role="img" viewBox="0 0 350 355"><title>Local browser sends request to remote service, receives and processes response</title><rect fill="#2563eb" fill-opacity="0.035" height="344" rx="10" stroke="#2563eb" stroke-dasharray="4 3" width="202" x="3" y="5"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="104" y="24">Local computer</text><rect fill="#9333ea" fill-opacity="0.045" height="184" rx="10" stroke="#9333ea" stroke-dasharray="4 3" width="129" x="218" y="83"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="282.5" y="100">Remote service</text><rect fill="#87929f" fill-opacity="0.08" height="38" rx="6" stroke="#87929f" width="150" x="29" y="38"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="104.0" y="53.74">Website address</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="104.0" y="67.74000000000001">and user action</text><path d="M104 76 L104 97 M101.0 93.0 L104 97 L107.0 93.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#2563eb" fill-opacity="0.08" height="40" rx="6" stroke="#2563eb" width="150" x="29" y="97"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="104.0" y="120.74">Browser processing</text><rect fill="#9333ea" fill-opacity="0.08" height="32" rx="6" stroke="#9333ea" width="105" x="230" y="118"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="282.5" y="137.4">Receive request</text><path d="M179 125 L230 125 M226.0 128.0 L230 125 L226.0 122.0" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="8" font-weight="400" text-anchor="middle" x="204" y="116">Request</text><path d="M283 150 L283 170 M280.0 166.0 L283 170 L286.0 166.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="31" rx="6" stroke="#9333ea" width="105" x="230" y="170"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="282.5" y="188.9">Prepare response</text><path d="M283 201 L283 222 M280.0 218.0 L283 222 L286.0 218.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="32" rx="6" stroke="#9333ea" width="105" x="230" y="222"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="282.5" y="241.4">Send response</text><rect fill="#2563eb" fill-opacity="0.08" height="40" rx="6" stroke="#2563eb" width="150" x="29" y="218"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="104.0" y="241.74">Process response</text><path d="M230 238 L179 238 M183.0 235.0 L179 238 L183.0 241.0" fill="none" stroke="#16934c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="8" font-weight="400" text-anchor="middle" x="205" y="228">Response</text><path d="M104 258 V271 H53 V285 M104 271 H155 V285" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="37" rx="6" stroke="#16934c" width="82" x="12" y="285"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="53.0" y="306.9">Display</text><rect fill="#87929f" fill-opacity="0.08" height="37" rx="6" stroke="#87929f" width="82" x="114" y="285"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="155.0" y="300.4">Working</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="155.0" y="313.4">memory</text><path d="M155 322 V331" fill="none" stroke="#87929f" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="8" font-weight="400" text-anchor="middle" x="155" y="341">Optional retained cache</text></svg><p class="caption">Conceptual browser request and response flow. Network protocols and implementation details are intentionally omitted.</p></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IPOS element</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial input</td>
+<td>Website address and user action.</td>
+</tr>
+<tr>
+<td>Local processing</td>
+<td>Browser interprets the request.</td>
+</tr>
+<tr>
+<td>Outgoing output</td>
+<td>Request sent from the local computer.</td>
+</tr>
+<tr>
+<td>Remote input</td>
+<td>Request received by the remote service.</td>
+</tr>
+<tr>
+<td>Remote processing</td>
+<td>Remote service prepares a response.</td>
+</tr>
+<tr>
+<td>Remote output</td>
+<td>Response sent back to the local computer.</td>
+</tr>
+<tr>
+<td>Incoming input</td>
+<td>Response received by the local computer.</td>
+</tr>
+<tr>
+<td>Local processing</td>
+<td>Browser processes the received information.</td>
+</tr>
+<tr>
+<td>Final output</td>
+<td>Webpage displayed to the user.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Saving a new local copy is optional for viewing the page.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="interactive-browser-communication-simulation">Interactive browser communication simulation</h4>
+<div class="widget" id="browser"><svg aria-label="Browser and server with outgoing request and incoming response" class="diagram" role="img" viewBox="0 0 320 118"><title>Browser and server with outgoing request and incoming response</title><rect fill="#2563eb" fill-opacity=".18" height="92" id="browserLocal" rx="8" stroke="#2563eb" width="104" x="5" y="12"></rect><rect fill="#9333ea" fill-opacity=".05" height="92" id="browserRemote" rx="8" stroke="#9333ea" width="104" x="211" y="12"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="57" y="35">Browser</text><rect fill="none" height="36" rx="3" stroke="#2563eb" stroke-width="2" width="54" x="30" y="43"></rect><path d="M57 79 V87 M40 87 H74" stroke="#2563eb" stroke-width="2"></path><g id="browserPage" visibility="hidden"><path d="M37 50 H77" stroke="#16a34a" stroke-width="2"></path><path d="M37 57 H77" stroke="#16a34a" stroke-width="2"></path><path d="M37 64 H77" stroke="#16a34a" stroke-width="2"></path><path d="M37 71 H77" stroke="#16a34a" stroke-width="2"></path></g><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="263" y="35">Server</text><rect fill="#9333ea" fill-opacity="0.08" height="12" rx="2" stroke="#9333ea" width="52" x="237" y="43"></rect><circle cx="243" cy="49" fill="#9333ea" r="2"></circle><rect fill="#9333ea" fill-opacity="0.08" height="12" rx="2" stroke="#9333ea" width="52" x="237" y="60"></rect><circle cx="243" cy="66" fill="#9333ea" r="2"></circle><rect fill="#9333ea" fill-opacity="0.08" height="12" rx="2" stroke="#9333ea" width="52" x="237" y="77"></rect><circle cx="243" cy="83" fill="#9333ea" r="2"></circle><path d="M110 45 H209 l-6 -5 m6 5 l-6 5" fill="none" id="requestArrow" stroke="#94a3b8"></path><path d="M210 78 H110 l6 -5 m-6 5 l6 5" fill="none" id="responseArrow" stroke="#94a3b8"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="160" y="35">Request</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="160" y="96">Response</text></svg><p class="caption" id="browserStep" role="status">Step 1 of 6</p><div class="bar"><div class="greenbar" id="browserBar" style="width:16.667%"></div></div><div class="widget-title" id="browserTitle">Enter website address</div><p id="browserDesc">The user supplies the address and navigation request.</p><div class="buttons"><button disabled="" id="browserPrev" type="button">Previous</button><button class="action" id="browserNext" type="button">Next step →</button></div><p class="caption">Simulated communication only. No actual network requests are made.</p></div>
+<p>A browser may also use cached or previously retrieved information. Therefore, displaying a webpage does not necessarily prove that the browser contacted the remote service again.</p>
+<p>Detailed networking and client-server architecture are covered in later lessons.</p>
+<h3 id="8-4-compare-the-three-tasks">8.4 Compare the three tasks</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Task</th>
+<th scope="col">Input</th>
+<th scope="col">Processing</th>
+<th scope="col">Output</th>
+<th scope="col">Is a new persistent result required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a sum</td>
+<td>Quantities and requested operation.</td>
+<td>Arithmetic.</td>
+<td>Displayed total.</td>
+<td>Optional.</td>
+</tr>
+<tr>
+<td>Capture and keep a photograph</td>
+<td>Light and capture request.</td>
+<td>Image processing.</td>
+<td>Preview and image result.</td>
+<td>Necessary for the keep requirement.</td>
+</tr>
+<tr>
+<td>View a webpage</td>
+<td>Address, user action and response information.</td>
+<td>Browser and remote-service operations.</td>
+<td>Request, response and displayed page, depending on the boundary.</td>
+<td>Optional for a new local copy.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that storage requirements differ depending on what the task is expected to accomplish.</p>
+<p>The IPOS model helps you identify those requirements.</p>
+<hr/>
+<h2 id="section-9">9. Guided practical activity — observe typing, saving and reopening</h2>
+<p>The purpose of this practical activity is to demonstrate the difference between visible output, active document information and a retained file.</p>
+<h3 id="9-1-objective-and-preparation">9.1 Objective and preparation</h3>
+<p>You will create a simple text document, save it, close it and reopen it to verify its contents.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Required item</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One authorized Windows, macOS or Linux environment</td>
+<td>Perform ordinary local application operations.</td>
+</tr>
+<tr>
+<td>Existing file manager</td>
+<td>Verify the intended folder, filename and saved file.</td>
+</tr>
+<tr>
+<td>Existing plain-text editor</td>
+<td>Enter, save and reopen disposable text.</td>
+</tr>
+<tr>
+<td>Paper or existing learning-notes entry</td>
+<td>Record predictions, observations and interpretations.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use an existing text editor appropriate to your operating system.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operating system</th>
+<th scope="col">Example application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Notepad</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>TextEdit in plain-text mode</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>An installed plain-text editor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perform this exercise only in a private, authorized, local, non-synchronized practice folder.</p>
+<p>Do not use real credentials, confidential information or existing important documents. No administrator access, installation or configuration changes are required.</p>
+<p>If an appropriate workspace is unavailable, complete the conceptual exercise on paper and mark the live exercise as pending.</p>
+<h3 id="9-2-steps-and-reasons">9.2 Steps and reasons</h3>
+<h4 id="step-1-establish-the-workspace">Step 1 — Establish the workspace</h4>
+<p>Open your authorized practice folder using your file manager.</p>
+<p>Choose a previously unused filename, such as:</p>
+<pre><code class="language-text">ipos-guided-note.txt
+</code></pre>
+<p>If that file already exists, choose a new name. Do not overwrite it.</p>
+<p>Use a sanitized location when recording the path:</p>
+<pre><code class="language-text">[practice workspace]/ipos-guided-note.txt
+</code></pre>
+<h4 id="step-2-predict-the-result">Step 2 — Predict the result</h4>
+<p>Before opening the editor, predict that the following exact text will appear:</p>
+<pre><code class="language-text">12 + 8 = 20
+</code></pre>
+<p>Also predict that after successful saving and reopening, the same text will be accessible.</p>
+<p>These predictions are expectations, not observations.</p>
+<h4 id="step-3-open-a-blank-document-and-type-the-text">Step 3 — Open a blank document and type the text</h4>
+<p>Open your existing plain-text editor and type:</p>
+<pre><code class="language-text">12 + 8 = 20
+</code></pre>
+<p>Typing provides input. The editor interprets your actions and updates the document information. The screen displays the visible output.</p>
+<p>Importantly, a plain-text editor is not necessarily calculating the result. It is representing the characters you typed.</p>
+<h4 id="step-4-save-the-document">Step 4 — Save the document</h4>
+<p>Use the application's ordinary Save or Save As operation.</p>
+<p>Select the authorized practice folder, confirm the unused filename and choose plain-text format if required.</p>
+<p>If the editor automatically saves, record that behavior instead of disabling it.</p>
+<p>Cancel unexpected overwrite, permission or cloud-upload prompts.</p>
+<h4 id="step-5-verify-the-file-location">Step 5 — Verify the file location</h4>
+<p>Open the practice folder in your file manager.</p>
+<p>Check that the expected filename exists in the intended location.</p>
+<p>A filename alone does not establish that its contents are correct.</p>
+<h4 id="step-6-close-and-reopen-the-practice-document">Step 6 — Close and reopen the practice document</h4>
+<p>Close only your disposable practice document normally.</p>
+<p>Reopen the intended file using the file manager or the editor's Open operation.</p>
+<p>Do not rely merely on an already open tab or automatically restored session.</p>
+<h4 id="step-7-verify-the-reopened-content">Step 7 — Verify the reopened content</h4>
+<p>Compare the reopened text character by character with:</p>
+<pre><code class="language-text">12 + 8 = 20
+</code></pre>
+<p>If the text matches, the observable content-verification task has succeeded.</p>
+<p>If the text differs, retain the actual observation, check the intended file and format safely, and retry with a fresh disposable document if necessary.</p>
+<h4 id="step-8-draw-and-explain-the-conceptual-flow">Step 8 — Draw and explain the conceptual flow</h4>
+<div class="widget"><svg aria-label="Typing, saving and reopening a document" class="diagram" role="img" viewBox="0 0 340 295"><title>Typing, saving and reopening a document</title><rect fill="#2563eb" fill-opacity="0.08" height="41" rx="6" stroke="#2563eb" width="140" x="10" y="7"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="80.0" y="24.240000000000002">Typing — input</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="80.0" y="38.24">12 + 8 = 20</text><path d="M80 48 L80 70 M77.0 66.0 L80 70 L83.0 66.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="40" rx="6" stroke="#9333ea" width="140" x="10" y="70"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="80.0" y="93.74">Editor processing</text><path d="M80 110 L80 133 M77.0 129.0 L80 133 L83.0 129.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#87929f" fill-opacity="0.08" height="40" rx="6" stroke="#87929f" width="140" x="10" y="133"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="80.0" y="156.74">Working document</text><path d="M150 153 L192 153 M188.0 156.0 L192 153 L188.0 150.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="40" rx="6" stroke="#16934c" width="138" x="192" y="133"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="261.0" y="149.74">Visible output</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="261.0" y="163.74">12 + 8 = 20</text><path d="M80 173 L80 213 M77.0 209.0 L80 213 L83.0 209.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="102" y="195">Save</text><rect fill="#d97706" fill-opacity="0.08" height="44" rx="6" stroke="#d97706" width="140" x="10" y="213"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="80.0" y="231.9">Persistent file</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="80.0" y="244.9">ipos-guided-note.txt</text><path d="M150 235 L192 235 M188.0 238.0 L192 235 L188.0 232.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="8" font-weight="400" text-anchor="middle" x="170" y="226">Read</text><rect fill="#9333ea" fill-opacity="0.08" height="44" rx="6" stroke="#9333ea" width="138" x="192" y="213"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="261.0" y="231.9">Reopened document</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="261.0" y="244.9">12 + 8 = 20</text><path d="M261 213 L261 173 M264.0 177.0 L261 173 L258.0 177.0" fill="none" stroke="#87929f" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="170" y="282">Reopening restores accessible document information</text></svg><p class="caption">Conceptual document lifecycle — not a direct measurement of internal memory or device writes.</p></div>
+<h4 id="interactive-text-editor-and-storage-simulation">Interactive text editor and storage simulation</h4>
+<p>The following simulation demonstrates the activity before you perform it on your actual computer.</p>
+<div class="widget" id="editor"><div class="split"><strong>Simulated plain-text editor</strong><span class="caption">ipos-guided-note.txt</span></div><hr/><label class="sr-only" for="noteDraft">Simulated document content</label><textarea id="noteDraft" placeholder="Type 12 + 8 = 20 here" rows="4"></textarea><div class="resultpanel" hidden="" id="noteClosed"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M7 2h12l7 7v21H7zM19 2v8h7M11 15h11m-11 5h11m-11 5h8"></path></svg><p class="caption">Document closed</p></div><div class="buttons"><button class="action" id="noteSave" type="button">Save</button><button id="noteClose" type="button">Close</button></div><div hidden="" id="notePrompt"><p class="warning">The document contains unsaved changes. Choose whether to save or discard this simulated draft.</p><div class="buttons"><button id="noteSaveClose" type="button">Save and close</button><button id="noteDiscard" type="button">Discard draft</button><button id="noteCancel" type="button">Cancel</button></div></div><div class="buttons"><button disabled="" id="noteReopen" type="button">Reopen saved file</button></div><hr/><div class="tile-grid" style="--cols:2"><div class="resultpanel"><div class="caption">WORKING MEMORY MODEL</div><div class="prewrap" id="noteWorking">(Blank document)</div></div><div class="resultpanel"><div class="caption">STORAGE MODEL</div><div class="prewrap" id="noteStored">No saved file</div></div></div><p class="caption" id="noteStatus" role="status">Status: New blank document</p><p class="caption" id="noteCheck" role="status"></p><button id="noteReset" type="button">Reset simulation</button><p class="caption">This simulator demonstrates the concepts using interactive state. It does not create an actual file, and it is not evidence that your physical device successfully saved or reopened a document.</p></div>
+<p>The simulation helps you understand the difference between typing, displaying, saving, closing and reopening information.</p>
+<h3 id="9-3-predicted-versus-observed-results">9.3 Predicted versus observed results</h3>
+<p>Complete the following worksheet after performing the actual exercise.</p>
+<p>The expected outcomes are provided. The actual observations and results must come from your own experience.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Action</th>
+<th scope="col">Expected outcome</th>
+<th scope="col">Actual observation and class</th>
+<th scope="col">Result / limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type the note</td>
+<td>Exact string appears.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Save to a unique local filename</td>
+<td>File is available at the chosen location.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Close only the practice document</td>
+<td>Document closes normally.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Reopen saved file</td>
+<td>Same text appears.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Compare with expected text</td>
+<td>Text matches.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Explain internal working state</td>
+<td>Conceptual account, not direct measurement.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="evidence-types">Evidence types</h4>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>Observed</td>
+<td>Personally seeing the reopened text.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documented</td>
+<td>A technical statement supported by appropriate documentation.</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Inferred</td>
+<td>Reasoning that the application maintained working information.</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Supplied or simulated</td>
+<td>The interactive editor example above.</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Unknown</td>
+<td>Exact timing of physical storage-device writes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A successful comparison verifies visible content at the required introductory level.</p>
+<p>It does not prove identical binary encoding, crash durability or backup availability.</p>
+<h3 id="9-4-troubleshooting-without-causing-new-problems">9.4 Troubleshooting without causing new problems</h3>
+<p>If the practical exercise does not behave as expected, identify the symptom and perform a safe check.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">First safe check</th>
+<th scope="col">What not to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text differs before saving.</td>
+<td>Compare typed characters, cursor position and selection. Edit only the practice note.</td>
+<td>Do not blame hardware without evidence.</td>
+</tr>
+<tr>
+<td>Save dialog opens in another folder.</td>
+<td>Select the authorized practice location and confirm the unused filename.</td>
+<td>Do not save into a shared or system directory.</td>
+</tr>
+<tr>
+<td>File seems missing.</td>
+<td>Refresh the authorized folder view, check name, extension and save status.</td>
+<td>Do not search unrelated private files.</td>
+</tr>
+<tr>
+<td>Reopened file differs.</td>
+<td>Verify the correct file was opened and the intended information was saved.</td>
+<td>Do not overwrite unrelated files.</td>
+</tr>
+<tr>
+<td>Permission or administrator prompt appears.</td>
+<td>Cancel and use an authorized ordinary workspace, or record the blocker.</td>
+<td>Do not elevate privileges or change permissions.</td>
+</tr>
+<tr>
+<td>Unexpected autosave, restored session or cloud location.</td>
+<td>Record the actual behavior and use a fresh authorized local file if possible.</td>
+<td>Do not change organizational policy or upload data.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An unexpected result is not useless. It provides evidence that can help identify what requires investigation.</p>
+<p>Never report an unsuccessful or unavailable exercise as successfully completed.</p>
+<hr/>
+<h2 id="section-10">10. Independent practice — demonstrate transfer</h2>
+<p>Independent practice helps you apply the IPOS model to new situations without simply memorizing the earlier diagrams.</p>
+<h3 id="10-1-three-independent-diagrams-required">10.1 Three independent diagrams (required)</h3>
+<p>Create three new information-flow diagrams using paper or plain text.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Exercise</th>
+<th scope="col">Task</th>
+<th scope="col">Expected storage requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exercise 1</td>
+<td>Calculate the total of 17 and 6 and read the result.</td>
+<td>A separate saved result is optional.</td>
+</tr>
+<tr>
+<td>Exercise 2</td>
+<td>Capture a photograph, display it and retain it for later viewing.</td>
+<td>Persistent retention is required.</td>
+</tr>
+<tr>
+<td>Exercise 3</td>
+<td>Request and view a documentation webpage when network retrieval is necessary.</td>
+<td>Saving a separate local copy is optional.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For every diagram, identify the following elements.</p>
+<pre><code class="language-text">Task and intended result:
+
+System boundary:
+
+Inputs and sources:
+
+Operations:
+
+Output and destination:
+
+Working information:
+
+Persistent information:
+- Existing or newly generated
+- Optional or required
+
+Diagram and arrow legend:
+
+Assumption or limitation:
+</code></pre>
+<h4 id="interactive-diagram-preparation-worksheet">Interactive diagram preparation worksheet</h4>
+<div class="widget" id="worksheet"><div class="segments" id="worksheetTabs"><button aria-pressed="true" data-index="0" type="button">Calculator</button><button aria-pressed="false" data-index="1" type="button">Photo</button><button aria-pressed="false" data-index="2" type="button">Browser</button></div><p class="caption" id="worksheetTask" role="status">Calculate 17 + 6 and read the total.</p><label class="field" for="work0">Task and intended result</label><textarea id="work0" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work1">System boundary</label><textarea id="work1" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work2">Inputs and sources</label><textarea id="work2" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work3">Processing operations</label><textarea id="work3" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work4">Output and destination</label><textarea id="work4" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work5">Working information</label><textarea id="work5" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work6">Persistent information</label><textarea id="work6" placeholder="Enter your independent explanation" rows="2"></textarea><label class="field" for="work7">Diagram and arrow legend</label><textarea id="work7" placeholder="Enter your independent explanation" rows="4"></textarea><label class="field" for="work8">Assumption or limitation</label><textarea id="work8" placeholder="Enter your independent explanation" rows="2"></textarea><p class="caption" id="worksheetCount" role="status">0 of 9 fields completed for this exercise. Completion does not establish correctness.</p><div class="buttons"><button id="copyWork" type="button">Copy exercise work</button><button id="downloadWork" type="button">Download exercise work (.txt)</button></div><p class="caption" id="copyStatus" role="status"></p><textarea aria-label="Exercise work to copy manually" hidden="" id="copyFallback" readonly="" rows="7"></textarea></div>
+<p>Remember to distinguish:</p>
+<ul>
+<li>Temporary calculator information from a saved calculation history.</li>
+<li>A visible camera preview from a retained photograph.</li>
+<li>The browser's outgoing request from its incoming response.</li>
+</ul>
+<p>A real camera or live network request is not required for these paper-based diagrams.</p>
+<h3 id="10-2-independent-file-verification-required">10.2 Independent file verification (required)</h3>
+<p>Create another new disposable document using a different filename and different content.</p>
+<p>For example:</p>
+<p><strong>Filename:</strong></p>
+<pre><code class="language-text">ipos-independent-note.txt
+</code></pre>
+<p><strong>Content:</strong></p>
+<pre><code class="language-text">17 + 6 = 23
+Independent practice
+</code></pre>
+<p>Predict the expected content before using the editor.</p>
+<p>Independently create, save, close and reopen the document. Verify its actual contents and intended location.</p>
+<p>Do not reuse the previous guided document or its observation record.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Verification element</th>
+<th scope="col">What you need to determine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected content</td>
+<td>The exact text you intend to save.</td>
+</tr>
+<tr>
+<td>Visible output</td>
+<td>What appears before saving.</td>
+</tr>
+<tr>
+<td>Persistent result</td>
+<td>Whether the intended file is accessible after reopening.</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Something you actually see during the exercise.</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Your conceptual explanation of an internal operation.</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>Something the exercise cannot establish, such as crash durability.</td>
+</tr>
+<tr>
+<td>File location</td>
+<td>A sanitized reference to the authorized practice folder.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The purpose is to demonstrate that seeing information before saving and retrieving retained information after reopening are different claims.</p>
+<h3 id="10-3-multiple-role-reasoning-required">10.3 Multiple-role reasoning (required)</h3>
+<p>Choose one device or information object and explain how it performs different roles in different tasks.</p>
+<p>For example, consider a network adapter.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Task</th>
+<th scope="col">Selected system boundary</th>
+<th scope="col">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser sends a request.</td>
+<td>Local computer.</td>
+<td>Output.</td>
+</tr>
+<tr>
+<td>Browser receives a response.</td>
+<td>Local computer.</td>
+<td>Input.</td>
+</tr>
+<tr>
+<td>Local and remote systems communicate.</td>
+<td>Entire communication system.</td>
+<td>Internal information transfer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also perform this reasoning exercise using a touchscreen, multifunction printer or file.</p>
+<p>The important requirement is to explain why the role changes based on the task and boundary, rather than simply memorizing that a device supports two roles.</p>
+<h3 id="10-4-additional-transfer-problems">10.4 Additional transfer problems</h3>
+<h4 id="problem-1-document-displayed-correctly-but-saving-failed">Problem 1 — Document displayed correctly but saving failed</h4>
+<p>An editor displays your document correctly but reports that saving failed.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which visible result succeeded?</td>
+<td>The document was displayed correctly.</td>
+</tr>
+<tr>
+<td>Which requirement remains unfulfilled or unverified?</td>
+<td>Persistent retention of the intended document.</td>
+</tr>
+<tr>
+<td>What should you check?</td>
+<td>Save status, intended filename and authorized file location.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Correct output does not necessarily establish successful persistence.</p>
+<h4 id="problem-2-calculator-displays-96-instead-of-20">Problem 2 — Calculator displays 96 instead of 20</h4>
+<p>Suppose the expected calculation is 12 + 8, but the calculator displays 96.</p>
+<p>There are multiple possible explanations.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Possible fault</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input problem</td>
+<td>The user entered 88 instead of 12, then added 8.</td>
+</tr>
+<tr>
+<td>Processing problem</td>
+<td>Multiplication was performed instead of the requested addition.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both could produce 96.</p>
+<p>Checking the actual input expression and requested operation helps distinguish these explanations. The output alone does not identify the root cause.</p>
+<h4 id="problem-3-filtering-records">Problem 3 — Filtering records</h4>
+<p>A program reads the following values from an existing file:</p>
+<pre><code class="language-text">3, 7, 2, 9
+</code></pre>
+<p>The program keeps only values greater than 4 and passes the result to another program without saving a new file.</p>
+<div class="widget" id="transferFilter"><p class="caption">INPUT — Previously saved records</p><div class="tile-grid" style="--cols:4"><div class="tile filter-tile" data-value="3"><strong class="quantity">3</strong><span class="small">Remove</span></div><div class="tile filter-tile" data-value="7"><strong class="quantity">7</strong><span class="small">Keep</span></div><div class="tile filter-tile" data-value="2"><strong class="quantity">2</strong><span class="small">Remove</span></div><div class="tile filter-tile" data-value="9"><strong class="quantity">9</strong><span class="small">Keep</span></div></div><label class="field" for="transferLimit">Processing rule: keep values greater than <span id="transferLimitLabel">4</span></label><input class="range" id="transferLimit" max="10" min="0" step="1" type="range" value="4"/><div class="scale"><span>0</span><span>4</span><span>10</span></div><div class="resultpanel"><div class="caption">OUTPUT — Passed to another program</div><output class="bigresult" id="transferOutput">7, 9</output></div><p class="caption">No new persistent output file is required in this task.</p></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IPOS element</th>
+<th scope="col">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Previously saved records: 3, 7, 2, 9.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Keep values greater than 4.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>7, 9.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>The original file already exists. Saving a new file is not required.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a basic example of the type of information transformation used in data engineering.</p>
+<h4 id="problem-4-an-application-appears-slow">Problem 4 — An application appears slow</h4>
+<p>Suppose an application's screen changes slowly.</p>
+<p>A team concludes that the monitor must be responsible.</p>
+<p>However, other plausible causes exist.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Possible area</th>
+<th scope="col">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input handling</td>
+<td>The application may be slow to respond to user actions.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>The requested operations may take time.</td>
+</tr>
+<tr>
+<td>Working memory or storage access</td>
+<td>Accessing necessary information may introduce delays.</td>
+</tr>
+<tr>
+<td>Network communication</td>
+<td>The application may be waiting for a remote response.</td>
+</tr>
+<tr>
+<td>Display-related operations</td>
+<td>Presenting the result may introduce delay.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The screen is where the symptom becomes visible. It is not necessarily where the underlying problem originates.</p>
+<p>At this stage, reason about these possibilities conceptually rather than running benchmarks or modifying the computer.</p>
+<hr/>
+<h2 id="section-11">11. Engineering relevance, limitations and trade-offs</h2>
+<p>The IPOS model is applicable to many engineering disciplines, from basic software development to advanced AI systems.</p>
+<h3 id="11-1-transfer-to-later-disciplines">11.1 Transfer to later disciplines</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Engineering context</th>
+<th scope="col">Functional model</th>
+<th scope="col">What you will study later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineering</td>
+<td>Input form or file, application rules, result and optional saved state.</td>
+<td>Validation, error handling, tests and program design.</td>
+</tr>
+<tr>
+<td>Data Engineering</td>
+<td>Source records, transformation, resulting data and destination storage.</td>
+<td>ETL, data quality, orchestration and persistence.</td>
+</tr>
+<tr>
+<td>Backend Engineering</td>
+<td>Incoming request, service logic, returned response and optional state.</td>
+<td>Service interfaces, concurrency and reliability.</td>
+</tr>
+<tr>
+<td>Full-stack AI Engineering</td>
+<td>User action, local or remote processing and displayed or transmitted answer.</td>
+<td>UI/API integration and error handling.</td>
+</tr>
+<tr>
+<td>ML and AI Engineering</td>
+<td>Input example, trained-model computation, prediction or generated content.</td>
+<td>Training, inference, evaluation and deployment.</td>
+</tr>
+<tr>
+<td>AI Infrastructure and DevOps</td>
+<td>Workload input, resource consumption, outputs and saved artifacts.</td>
+<td>Capacity, observability, performance, recovery and automation.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="application-1-data-engineering-and-etl">Application 1 — Data Engineering and ETL</h4>
+<p>ETL stands for:</p>
+<ul>
+<li><strong>Extract:</strong> Retrieve information from a source.</li>
+<li><strong>Transform:</strong> Perform operations on that information.</li>
+<li><strong>Load:</strong> Place the resulting information into a destination.</li>
+</ul>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><ellipse cx="16" cy="6" rx="12" ry="4"></ellipse><path d="M4 6v20c0 5 24 5 24 0V6M4 13c0 5 24 5 24 0M4 20c0 5 24 5 24 0"></path></svg><strong>Source data</strong><span class="small">Previously stored records</span></div><div class="arrow">Extract<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="9" rx="2" width="10" x="2" y="3"></rect><rect height="9" rx="2" width="10" x="20" y="20"></rect><path d="M12 7h13v13m-4-4 4 4 4-4"></path></svg><strong>Transformation</strong><span class="small">Filter, clean or modify information according to defined rules</span></div><div class="arrow">Load<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><ellipse cx="16" cy="6" rx="12" ry="4"></ellipse><path d="M4 6v20c0 5 24 5 24 0V6M4 13c0 5 24 5 24 0M4 20c0 5 24 5 24 0"></path></svg><strong>Destination storage</strong><span class="small">Retained transformed information</span></div></div></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">ETL activity</th>
+<th scope="col">Relationship with IPOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract</td>
+<td>Retrieve input information.</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>Perform processing operations.</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>Produce and retain information at a destination.</td>
+</tr>
+</tbody>
+</table></div>
+<p>ETL is a specific type of data workflow that can be explained using IPOS.</p>
+<p>However, ETL and IPOS are not identical concepts. IPOS is a broader functional model applicable to many types of computing tasks.</p>
+<h4 id="application-2-file-upload">Application 2 — File upload</h4>
+<p>Imagine selecting a document and uploading it to a remote application.</p>
+<div class="widget"><svg aria-label="Local system reads and transfers file; remote service validates and retains if required" class="diagram" role="img" viewBox="0 0 340 220"><title>Local system reads and transfers file; remote service validates and retains if required</title><rect fill="#2563eb" fill-opacity="0.04" height="201" rx="9" stroke="#2563eb" stroke-dasharray="4 3" width="137" x="5" y="9"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="73.5" y="27">Local system</text><rect fill="#87929f" fill-opacity="0.08" height="39" rx="6" stroke="#87929f" width="111" x="18" y="43"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="73.5" y="66.24">Selected file</text><path d="M74 82 L74 104 M71.0 100.0 L74 104 L77.0 100.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#2563eb" fill-opacity="0.08" height="43" rx="6" stroke="#2563eb" width="111" x="18" y="104"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="73.5" y="122.4">Read and prepare</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="73.5" y="135.4">file data</text><path d="M74 147 L74 165 M71.0 161.0 L74 165 L77.0 161.0" fill="none" stroke="#87929f" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#87929f" fill-opacity="0.08" height="32" rx="6" stroke="#87929f" width="111" x="18" y="165"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="73.5" y="184.4">Progress display</text><rect fill="#9333ea" fill-opacity="0.04" height="201" rx="9" stroke="#9333ea" stroke-dasharray="4 3" width="137" x="198" y="9"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="266.5" y="27">Remote service</text><rect fill="#9333ea" fill-opacity="0.08" height="39" rx="6" stroke="#9333ea" width="111" x="211" y="43"></rect><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="266.5" y="66.24">Receive data</text><path d="M267 82 L267 104 M264.0 100.0 L267 104 L270.0 100.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="43" rx="6" stroke="#9333ea" width="111" x="211" y="104"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="266.5" y="122.4">Validate or</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="266.5" y="135.4">transform</text><path d="M267 147 L267 165 M264.0 161.0 L267 165 L270.0 161.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#d97706" fill-opacity="0.08" height="32" rx="6" stroke="#d97706" width="111" x="211" y="165"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="266.5" y="184.4">Retain if required</text><path d="M129 124 H170 V63 H211 l-6 -4 m6 4 l-6 4" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="170" y="115">Transfer</text></svg></div>
+<p>The local computer reads and transmits the file information. The remote service receives the information and may validate, transform or retain it.</p>
+<p>A progress indicator is output produced by the application's user interface.</p>
+<p>However, seeing a progress bar reach 100% does not necessarily establish that the remote service has successfully committed the file to persistent storage.</p>
+<p>Successful completion depends on the actual application requirements and evidence.</p>
+<p>No real file upload is required for this lesson.</p>
+<h4 id="application-3-ai-model-inference">Application 3 — AI model inference</h4>
+<p>Consider an AI application that receives a question and generates an answer.</p>
+<div class="widget"><div class="flow"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M3 3h26v21H12l-9 6zM8 10h16M8 16h12"></path></svg><strong>Input</strong><span class="small">"What is a computer?"</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M16 4c-6-7-14 3-10 8-7 5-2 14 5 13 1 6 5 5 5 0V4zm0 0c6-7 14 3 10 8 7 5 2 14-5 13-1 6-5 5-5 0M8 12l5 3m11-3-5 3M8 22l5-3m11 3-5-3"></path></svg><strong>Processing — Model inference</strong><span class="small">Apply a trained model to represented input information</span></div><div class="paired"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="2" width="18" x="7" y="7"></rect><rect height="8" width="8" x="12" y="12"></rect><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"></path></svg><strong>Computing resources</strong></div><span aria-hidden="true">↔</span><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="15" rx="2" width="30" x="1" y="8"></rect><path d="M5 12h5v7H5zM14 12h5v7h-5zM23 12h5v7h-5zM5 23v3m4-3v3m4-3v3m4-3v3m4-3v3m4-3v3"></path></svg><strong>Working information</strong></div></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><strong>Output</strong><span class="small">A computer is a system capable of performing computations.</span></div><div class="arrow">Depending on application design and policy<svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><ellipse cx="16" cy="6" rx="12" ry="4"></ellipse><path d="M4 6v20c0 5 24 5 24 0V6M4 13c0 5 24 5 24 0M4 20c0 5 24 5 24 0"></path></svg><strong>Optional persistence</strong><span class="small">Conversation history, generated content or other retained artifacts</span></div></div><p class="caption">Conceptual AI inference example, not an executed model request.</p></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">IPOS element</th>
+<th scope="col">AI application example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>User question and other required information.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Computations performed by applying the trained model.</td>
+</tr>
+<tr>
+<td>Working memory</td>
+<td>Active model-related and input-related information needed during execution.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Generated response or prediction.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Model files, retained input or generated results, depending on the system.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every AI model requires a GPU. The computing resources depend on the model, workload and implementation.</p>
+<p>Similarly, sending a prompt does not by itself establish that the prompt has been persistently saved.</p>
+<p>These subjects will be studied in greater depth in machine learning, AI engineering and infrastructure engineering.</p>
+<h3 id="11-2-trade-offs-to-recognize">11.2 Trade-offs to recognize</h3>
+<p>A <strong>trade-off</strong> occurs when an engineering decision provides certain advantages while introducing limitations or costs.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Design choice</th>
+<th scope="col">Potential advantage</th>
+<th scope="col">Limitation or question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporary working state</td>
+<td>Supports active operations without saving every intermediate result.</td>
+<td>May be lost when the environment stops; resources are finite.</td>
+</tr>
+<tr>
+<td>Buffered movement</td>
+<td>Can smooth variations in input/output and reduce some repeated work.</td>
+<td>Consumes memory, may add latency and creates information that may not yet be retained.</td>
+</tr>
+<tr>
+<td>Persistent result</td>
+<td>Can be retrieved, reviewed or used again.</td>
+<td>Requires storage resources and may introduce write time and data-management obligations.</td>
+</tr>
+<tr>
+<td>Immediate presentation</td>
+<td>Provides feedback to a person or another task.</td>
+<td>Does not independently prove persistence or correctness.</td>
+</tr>
+<tr>
+<td>Concurrent tasks</td>
+<td>Can improve responsiveness or resource utilization.</td>
+<td>Competing resources and intermediate state complicate diagnosis.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="example-calculator-versus-business-transaction">Example — Calculator versus business transaction</h4>
+<p>Consider two computing applications.</p>
+<div class="widget"><div class="tile-grid" style="--cols:2"><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="28" rx="3" width="22" x="5" y="2"></rect><rect height="6" width="14" x="9" y="6"></rect><path d="M10 17h2m4 0h2m4 0h1M10 22h2m4 0h2m4 0h1M10 26h2m4 0h2m4 0h1"></path></svg><strong>Basic calculator</strong><span class="small">Task: Read a total</span><hr/>Immediate presentation is important.<span class="small">Saving every result may be unnecessary.</span></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M6 2l5 3 5-3 5 3 5-3v28l-5-3-5 3-5-3-5 3zM11 10h10m-10 6h10m-10 6h10"></path></svg><strong>Business transaction system</strong><span class="small">Task: Record a transaction</span><hr/>Correct and reliable retention may be essential.<span class="small">Displaying confirmation alone may be insufficient.</span></div></div></div>
+<p>Both systems perform computation, but their acceptance conditions differ.</p>
+<p>For a calculator, displaying the correct total may complete the task.</p>
+<p>For a business transaction system, the result may also need to be reliably retained, retrievable and recoverable according to specified requirements.</p>
+<p>Engineering decisions must be based on the actual task rather than a universal assumption that every result should be saved or every operation should prioritize speed.</p>
+<p>Performance measurements such as latency and throughput are deferred to the later performance module.</p>
+<h3 id="11-3-fault-localization-reasoning">11.3 Fault-localization reasoning</h3>
+<p><strong>Fault localization is the process of narrowing down where a problem may originate within a system.</strong></p>
+<p>The IPOS model provides a useful starting point.</p>
+<div class="widget"><div class="flow"><div class="tile"><strong>Problem</strong><span class="small">The expected result is missing or incorrect.</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><path d="M16 2v20m-7-7 7 7 7-7M4 28h24"></path></svg><strong>1. Check input</strong><span class="small">Was the correct information supplied and accepted?</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="18" rx="2" width="18" x="7" y="7"></rect><rect height="8" width="8" x="12" y="12"></rect><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"></path></svg><strong>2. Check processing</strong><span class="small">Were the required operations performed correctly?</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="20" rx="3" width="28" x="2" y="3"></rect><path d="M16 23v6M8 29h16"></path></svg><strong>3. Check output</strong><span class="small">Did the intended result reach the correct destination?</span></div><div class="arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 20 24"><path d="M10 2v18m-5-5 5 5 5-5"></path></svg></div><div class="tile"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 32 32"><rect height="22" rx="4" width="26" x="3" y="5"></rect><circle cx="13" cy="15" r="6"></circle><path d="M13 15l8-5m1 12h3"></path></svg><strong>4. Check storage</strong><span class="small">If retention is required, is the expected information accessible?</span></div></div></div>
+<h4 id="interactive-fault-localization-exercise">Interactive fault-localization exercise</h4>
+<div class="widget" id="fault"><label class="field" for="faultSelect">Select a scenario</label><select id="faultSelect"><option value="0">Scenario 1 — Calculator input</option><option value="1">Scenario 2 — Incorrect operation</option><option value="2">Scenario 3 — Missing presentation</option><option value="3">Scenario 4 — Failed save</option></select><p><strong id="faultText">You intended to enter 8, but the calculator received 9.</strong></p><fieldset><legend>Which functional area is primarily implicated by the supplied facts?</legend><label class="radio-row"><input name="faultAnswer" type="radio" value="Input"/>Input</label><label class="radio-row"><input name="faultAnswer" type="radio" value="Processing"/>Processing</label><label class="radio-row"><input name="faultAnswer" type="radio" value="Output"/>Output</label><label class="radio-row"><input name="faultAnswer" type="radio" value="Storage"/>Storage</label></fieldset><div class="buttons"><button class="action" disabled="" id="faultCheck" type="button">Check answer</button></div><div hidden="" id="faultFeedback" role="status"><strong id="faultVerdict"></strong><p id="faultExplanation"></p></div><p class="caption">These scenarios supply specific facts for teaching. Actual system failures require appropriate investigation before establishing the root cause.</p></div>
+<p>The IPOS model helps engineers ask the right questions. It does not automatically identify the exact defective component or underlying software issue.</p>
+<p>Never fill storage, terminate processes, disconnect devices, change network settings or intentionally trigger a system crash to demonstrate a failure in this introductory lesson.</p>
+<hr/>
+<h2 id="section-12">12. Knowledge assessment and misconception correction</h2>
+<p>This section contains the original lesson's 15 conceptual assessment questions.</p>
+<p>Try answering each question independently before checking the answer guidance.</p>
+<h3 id="knowledge-assessment-questions">Knowledge assessment questions</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">No.</th>
+<th scope="col">Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Define the four IPOS roles and give an example of each.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Why is a keyboard event different from a final character displayed in an editor?</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>How does a saved file become input to another operation?</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Why are main RAM and persistent storage not interchangeable?</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Can an output exist without a new saved file? Give two examples.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Can an application produce output without a screen? Give an example.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>How can one touchscreen participate in input and output?</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Explain a network adapter's roles relative to the local computer.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>What is a buffer, and why can buffering involve trade-offs?</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Why does saving and reopening a note not prove crash durability?</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Why is saving a file not automatically making a backup?</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Describe one observed fact and one inferred step in the note exercise.</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>Why does a browser displaying a page not prove that it just contacted a remote service?</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>Why is the IPOS diagram not a mandatory physical or timing sequence?</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>If a tool requires elevated privileges to complete an ordinary note task, what should you do?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="answer-guidance-read-after-attempting">Answer guidance (read after attempting)</h3>
+<div class="widget" id="quiz"><div class="split"><span class="caption">15 questions with expandable answers</span><button id="toggleAnswers" type="button">Reveal all</button></div><div class="quiz-item"><details><summary><strong>1. Define the four IPOS roles.</strong></summary><p>Input supplies information; processing performs operations; output presents or transfers results; storage retains information. Example: type a document, edit it, view it and save it.</p></details></div><div class="quiz-item"><details><summary><strong>2. Why is a keyboard event different from a displayed character?</strong></summary><p>A keyboard event represents a key-related action. Software interprets it and performs the operations needed to update and display the resulting character.</p></details></div><div class="quiz-item"><details><summary><strong>3. How does a saved file become input?</strong></summary><p>An application reads previously retained information from the file and uses it in a new computing task.</p></details></div><div class="quiz-item"><details><summary><strong>4. Why are RAM and storage not interchangeable?</strong></summary><p>Main RAM generally holds active, volatile information. Persistent storage retains saved information for later access. Using storage to support virtual memory does not increase installed physical RAM.</p></details></div><div class="quiz-item"><details><summary><strong>5. Can output exist without a new saved file?</strong></summary><p>Yes. A calculator can display a result, and an audio player can play sound without necessarily saving a new result.</p></details></div><div class="quiz-item"><details><summary><strong>6. Can an application produce output without a screen?</strong></summary><p>Yes. A program can transmit a network response or successfully create a file without displaying a foreground window.</p></details></div><div class="quiz-item"><details><summary><strong>7. How can a touchscreen perform two roles?</strong></summary><p>Touch events supply input, while the screen presents visible output.</p></details></div><div class="quiz-item"><details><summary><strong>8. What are a network adapter's roles?</strong></summary><p>Receiving data provides input and transmitting data provides output relative to the local computer.</p></details></div><div class="quiz-item"><details><summary><strong>9. What is a buffer?</strong></summary><p>A temporary holding area for information during transfer or processing. It may reduce interruptions or improve efficiency, but consumes resources and may introduce delay.</p></details></div><div class="quiz-item"><details><summary><strong>10. Why does reopening not prove crash durability?</strong></summary><p>Successful reopening demonstrates accessible content during the exercise. It does not test what would happen after an unexpected crash or power loss, and caches or buffers may be involved.</p></details></div><div class="quiz-item"><details><summary><strong>11. Why is saving not automatically a backup?</strong></summary><p>Saving may update the only working copy. A backup provides additional recovery capability appropriate to the failure being considered.</p></details></div><div class="quiz-item"><details><summary><strong>12. Give an observed and an inferred fact.</strong></summary><p>Observed: seeing the matching string after reopening, if actually performed. Inferred: reasoning that the application and system maintained working information and performed file-access operations.</p></details></div><div class="quiz-item"><details><summary><strong>13. Why does displaying a webpage not prove a fresh network request?</strong></summary><p>The browser may use cached or previously available information. A visible page does not establish that a new remote transaction occurred.</p></details></div><div class="quiz-item"><details><summary><strong>14. Why is IPOS not a mandatory sequence?</strong></summary><p>Its roles describe functional relationships. Processing, input, output and retention can repeat, overlap and cross different boundaries.</p></details></div><div class="quiz-item"><details><summary><strong>15. What should you do if elevated privileges are requested?</strong></summary><p>Cancel the operation, use a permitted ordinary alternative or document the access limitation. Never bypass restrictions merely to complete the lesson.</p></details></div></div>
+<h3 id="common-misconceptions-to-correct">Common misconceptions to correct</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Misconception</th>
+<th scope="col">Correct mental model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A monitor is the entire computer.</td>
+<td>A conventional monitor presents information. A computer contains computing resources, although some smart displays contain their own computers.</td>
+</tr>
+<tr>
+<td>Every displayed result is a saved file.</td>
+<td>Visible output can be temporary. Persistent retention must be verified separately when required.</td>
+</tr>
+<tr>
+<td>RAM is equivalent to disk space.</td>
+<td>Working memory and persistent storage have distinct functions.</td>
+</tr>
+<tr>
+<td>All outputs pass through a screen.</td>
+<td>Results can be transmitted, printed, played as sound, retained or passed to another operation.</td>
+</tr>
+<tr>
+<td>Input always comes from a person.</td>
+<td>Files, sensors, applications and remote services can also supply information.</td>
+</tr>
+<tr>
+<td>Every device has exactly one role.</td>
+<td>A device may perform multiple roles depending on its capabilities, task and system boundary.</td>
+</tr>
+<tr>
+<td>A diagram proves how my device is wired.</td>
+<td>Functional diagrams are conceptual models. Actual topology requires appropriate evidence.</td>
+</tr>
+<tr>
+<td>A successful save proves there is a backup.</td>
+<td>Persistent retention and additional recovery capability are separate requirements.</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="overall">Overall conceptual understanding</h2>
+<p>The entire lesson can be understood using the following integrated IPOS model.</p>
+<div class="widget"><svg aria-label="Integrated IPOS model with feedback, working state, storage and verification" class="diagram" role="img" viewBox="0 0 350 375"><title>Integrated IPOS model with feedback, working state, storage and verification</title><rect fill="#87929f" fill-opacity="0.08" height="36" rx="6" stroke="#87929f" width="128" x="111" y="5"></rect><text fill="currentColor" font-size="12" font-weight="400" text-anchor="middle" x="175.0" y="27.08">Task requirement</text><path d="M175 41 L175 63 M172.0 59.0 L175 63 L178.0 59.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#87929f" fill-opacity="0.035" height="252" rx="12" stroke="#87929f" stroke-dasharray="4 3" width="340" x="5" y="63"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="175" y="82">SELECTED COMPUTING SYSTEM</text><rect fill="#2563eb" fill-opacity="0.08" height="57" rx="6" stroke="#2563eb" width="89" x="16" y="100"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="60.5" y="118.9">Input</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60.5" y="131.9">Information</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60.5" y="144.9">and actions</text><path d="M105 129 L126 129 M122.0 132.0 L126 129 L122.0 126.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#9333ea" fill-opacity="0.08" height="57" rx="6" stroke="#9333ea" width="98" x="126" y="100"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="125.24000000000001">Processing</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="175.0" y="139.24">Operations</text><path d="M224 129 L245 129 M241.0 132.0 L245 129 L241.0 126.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="57" rx="6" stroke="#16934c" width="89" x="245" y="100"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="289.5" y="125.24000000000001">Output</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="289.5" y="139.24">Results</text><path d="M164 157 L164 190 M161.0 186.0 L164 190 L167.0 186.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M186 190 L186 157 M189.0 161.0 L186 157 L183.0 161.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#2563eb" fill-opacity="0.08" height="45" rx="6" stroke="#2563eb" width="118" x="116" y="190"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="175.0" y="209.4">Working memory</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="222.4">Temporary information</text><path d="M164 235 L164 264 M161.0 260.0 L164 264 L167.0 260.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M186 264 L186 235 M189.0 239.0 L186 235 L183.0 239.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="143" y="251">Write</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="206" y="251">Read</text><rect fill="#d97706" fill-opacity="0.08" height="40" rx="6" stroke="#d97706" width="118" x="116" y="264"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="175.0" y="280.9">Persistent storage</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="293.9">Retained information</text><path d="M290 157 V179 H60 V157 l-4 5 m4 -5 l4 5" fill="none" stroke="#87929f" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="60" y="191">Feedback</text><path d="M175 315 L175 334 M172.0 330.0 L175 334 L178.0 330.0" fill="none" stroke="#87929f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><rect fill="#16934c" fill-opacity="0.08" height="36" rx="6" stroke="#16934c" width="200" x="75" y="334"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="175.0" y="348.9">Verification</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="361.9">Check the intended requirement</text></svg><p class="caption">Integrated conceptual model of information flow, working state, retention and verification.</p></div>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fundamental concept</th>
+<th scope="col">Remember in simple terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Information entering a task.</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Operations performed on information.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Information produced or communicated.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Retaining information for later access.</td>
+</tr>
+<tr>
+<td>System boundary</td>
+<td>Defines which parts of a system are being analyzed.</td>
+</tr>
+<tr>
+<td>Working memory</td>
+<td>Holds information needed during active operations.</td>
+</tr>
+<tr>
+<td>Persistent storage</td>
+<td>Retains appropriately saved information beyond ordinary power cycles.</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Relevant information describing a system at a particular point.</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>Temporary holding area for information during processing or transfer.</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>Retrieve information.</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>Place or update information at a destination.</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Retaining information for future access.</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Additional recovery capability.</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Output that influences a subsequent input or action.</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Multiple activities making progress over overlapping periods.</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Checking whether a result satisfies the requirement.</td>
+</tr>
+<tr>
+<td>Fault localization</td>
+<td>Narrowing down the possible origin of a problem.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="relationship-between-lesson-01-and-lesson-02">Relationship between Lesson 01 and Lesson 02</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Lesson 01</th>
+<th scope="col">Lesson 02</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is a computer?</td>
+<td>How does information move through a computer system?</td>
+</tr>
+<tr>
+<td>What is computation?</td>
+<td>How does processing transform information?</td>
+</tr>
+<tr>
+<td>What is an algorithm?</td>
+<td>How do processing rules act on input?</td>
+</tr>
+<tr>
+<td>What is a program?</td>
+<td>How do instructions support input, processing, output and storage?</td>
+</tr>
+<tr>
+<td>What is representation?</td>
+<td>How is represented information received, maintained and retained?</td>
+</tr>
+<tr>
+<td>What is correctness?</td>
+<td>How do we verify output and persistence against task requirements?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The central engineering principle:</strong> Every computing task can be analyzed by identifying what information enters the selected system, what operations are performed, what results are produced and what information needs to be retained. These roles depend on the task, its boundary and its requirements.</p>
+<p>Understanding IPOS is fundamental to later learning in computer architecture, operating systems, networking, software engineering, data engineering and artificial intelligence.</p>
+<hr/>
+<p><em>Coverage and review note: All 12 instructional sections, original substantive headings, tables, worked examples, practical activities and 15 assessment questions have been covered in simplified language. Additional diagrams, interactive simulations and explanatory examples have been included to support understanding. Section 13 — Mastery verification, learning notes and next action — has been intentionally excluded as requested. The simulations are educational models, not actual hardware measurements, file operations or network requests. The original Markdown file remains unchanged.</em></p>
+<footer>Computer Fundamentals · Lesson 02 · Self-contained offline HTML</footer></main></div><script>'use strict';
+const $=id=>document.getElementById(id);
+const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
+const put=(id,value)=>{$(id).textContent=String(value);};
+const click=(id,fn)=>$(id).addEventListener('click',fn);
+const on=(id,fn)=>$(id).addEventListener('input',fn);
+const hide=(id,yes)=>{$(id).hidden=!!yes;};
+const disable=(id,yes)=>{$(id).disabled=!!yes;};
+function setTabs(id,i){all('button',$(id)).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+// Exact decimal addition for entered finite decimal values, including scientific notation.
+function decimalParts(raw){const s=String(raw).trim();if(!s||s.length>400||!Number.isFinite(Number(s)))return null;const m=s.match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i);if(!m)return null;const frac=m[3]??m[4]??'';const exp=Number(m[5]||0);if(!Number.isSafeInteger(exp)||Math.abs(exp)>400)return null;let n=BigInt((m[2]||'0')+frac)*(m[1]==='-'?-1n:1n);return [n,frac.length-exp];}
+function addDecimal(a,b){const x=decimalParts(a),y=decimalParts(b);if(!x||!y)return null;const scale=Math.max(x[1],y[1],0);const n=x[0]*10n**BigInt(scale-x[1])+y[0]*10n**BigInt(scale-y[1]);const neg=n<0n;let digits=(neg?-n:n).toString().padStart(scale+1,'0');let s=scale?digits.slice(0,-scale)+'.'+digits.slice(-scale):digits;if(scale)s=s.replace(/0+$/,'').replace(/\.$/,'');s=(neg?'-':'')+s;return Number.isFinite(Number(s))?s:null;}
+let result=null,saved=null;
+function renderCalc(){put('calcResult',result?.sum??'—');put('calcExpression',result?`${result.a} + ${result.b}`:'Not calculated');put('calcSaved',saved?.sum??'—');put('calcSavedLabel',saved?'Retained result':'Nothing saved');disable('saveResult',!result);disable('reopenResult',!saved);disable('calculate',addDecimal($('price1').value,$('price2').value)===null);}
+click('calculate',()=>{const a=$('price1').value,b=$('price2').value,sum=addDecimal(a,b);if(sum!==null)result={a,b,sum};renderCalc();});click('saveResult',()=>{if(result)saved={...result};renderCalc();});click('clearResult',()=>{result=null;renderCalc();});click('reopenResult',()=>{if(saved)result={...saved};renderCalc();});on('price1',renderCalc);on('price2',renderCalc);renderCalc();
+function quality(){const val=$('qualityInput').value,sum=addDecimal('12',val);put('qualityActual',sum??'—');const correct=sum==='20';put('qualityStatus',sum===null?'Enter a valid finite number.':correct?'The input and result match the original requirement.':'The addition is correct for the entered values, but the input differs from the original requirement.');$('qualityStatus').className=sum===null?'caption':correct?'success':'warning';}on('qualityInput',quality);quality();
+all('button',$('procTabs')).forEach((b,i)=>b.addEventListener('click',()=>{setTabs('procTabs',i);for(let j=0;j<4;j++)hide('proc'+j,j!==i);}));on('procText',()=>put('procTextOutput',$('procText').value+'s'));
+function filter(prefix,container,nums){const n=Number($(prefix+'Limit').value);put(prefix+'LimitLabel',n);all('.filter-tile',$(container)).forEach(tile=>{const keep=Number(tile.dataset.value)>n;tile.classList.toggle('keep',keep);tile.querySelector('.small').textContent=keep?'Keep':'Remove';});put(prefix+'Output',nums.filter(v=>v>n).join(', ')||'Empty result');}
+on('processLimit',()=>filter('process','proc2',[3,7,2]));filter('process','proc2',[3,7,2]);on('transferLimit',()=>filter('transfer','transferFilter',[3,7,2,9]));filter('transfer','transferFilter',[3,7,2,9]);
+on('brightness',()=>{const n=Number($('brightness').value);put('brightnessValue',n);$('brightOverlay').setAttribute('fill',n<100?'#000':'#fff');$('brightOverlay').setAttribute('opacity',Math.abs(n-100)/100);});
+let buffered=3,received=3,played=0;
+function renderBuffer(){put('bufferReceived',received);put('bufferCount',buffered+'/8');put('bufferPlayed',played);all('.buffer-cell',$('bufferCells')).forEach((c,i)=>c.classList.toggle('filled',i<buffered));disable('bufferReceive',buffered>=8);disable('bufferPlay',buffered===0);put('bufferStatus',buffered===0?'Buffer empty: playback needs additional information.':buffered===8?'Buffer full: consume some information before receiving more in this simplified model.':'Buffered information remains available for playback.');$('bufferStatus').className=buffered===0?'warning':'caption';}
+click('bufferReceive',()=>{if(buffered<8){buffered++;received++;}renderBuffer();});click('bufferPlay',()=>{if(buffered>0){buffered--;played++;}renderBuffer();});click('bufferReset',()=>{buffered=received=3;played=0;renderBuffer();});renderBuffer();
+let taken=false,photoSaved=false,photoOpen=false;
+function renderPhoto(){hide('photoPreview',!(taken||photoOpen));hide('photoEmpty',taken||photoOpen);put('photoPreviewLabel',photoOpen?'Reopened simulated saved photograph':'Visible photograph preview');put('workingPhoto',taken?'Available':'Empty');put('savedPhoto',photoSaved?'photo.jpg':'Not saved');disable('savePhoto',!taken);disable('openPhoto',!photoSaved);}
+click('capturePhoto',()=>{taken=true;photoOpen=false;renderPhoto();});click('savePhoto',()=>{if(taken)photoSaved=true;renderPhoto();});click('closePhoto',()=>{taken=photoOpen=false;renderPhoto();});click('openPhoto',()=>{if(photoSaved){photoOpen=true;taken=false;}renderPhoto();});click('resetPhoto',()=>{taken=photoSaved=photoOpen=false;renderPhoto();});renderPhoto();
+const stages=[['Enter website address','The user supplies the address and navigation request.'],['Send request','The outgoing request is output from the local system and input to the remote service.'],['Remote processing','The remote service prepares the requested response.'],['Receive response','The response is remote output and local input.'],['Process information','The browser processes the response using its working resources.'],['Display webpage','The browser presents the page. Saving a separate local copy is not required.']];let stage=0;
+function renderBrowser(){put('browserStep',`Step ${stage+1} of ${stages.length}`);put('browserTitle',stages[stage][0]);put('browserDesc',stages[stage][1]);$('browserBar').style.width=(stage+1)/stages.length*100+'%';$('browserLocal').setAttribute('fill-opacity',stage===0||stage>=4?.18:.05);$('browserRemote').setAttribute('fill-opacity',stage===2?.22:.05);$('requestArrow').setAttribute('stroke',stage===1?'#2563eb':'#94a3b8');$('requestArrow').setAttribute('stroke-width',stage===1?3:1);$('responseArrow').setAttribute('stroke',stage===3?'#16a34a':'#94a3b8');$('responseArrow').setAttribute('stroke-width',stage===3?3:1);$('browserPage').setAttribute('visibility',stage===5?'visible':'hidden');disable('browserPrev',stage===0);put('browserNext',stage===5?'Restart ↻':'Next step →');}
+click('browserPrev',()=>{stage=Math.max(0,stage-1);renderBrowser();});click('browserNext',()=>{stage=(stage+1)%stages.length;renderBrowser();});renderBrowser();
+let draft='',noteFile=null,noteOpen=true,noteStatus='New blank document',pending=false;
+function renderNote(){hide('noteDraft',!noteOpen);hide('noteClosed',noteOpen);hide('notePrompt',!pending);if($('noteDraft').value!==draft)$('noteDraft').value=draft;disable('noteSave',!noteOpen);disable('noteClose',!noteOpen);disable('noteReopen',noteFile===null||noteOpen);put('noteWorking',noteOpen?(draft||'(Blank document)'):'No active document');put('noteStored',noteFile===null?'No saved file':noteFile||'(Empty saved file)');put('noteStatus','Status: '+noteStatus);const reopened=noteOpen&&noteStatus==='Reopened the simulated saved file';put('noteCheck',reopened?(draft==='12 + 8 = 20'?'The reopened text matches the expected string.':'The reopened text differs from the expected string.'):'');$('noteCheck').className=draft==='12 + 8 = 20'?'success':'warning';hide('noteCheck',!reopened);}
+on('noteDraft',()=>{draft=$('noteDraft').value;noteStatus='Working document updated';pending=false;renderNote();});click('noteSave',()=>{if(noteOpen){noteFile=draft;noteStatus='Simulated file saved';pending=false;}renderNote();});function closeDoc(msg){noteOpen=false;draft='';pending=false;noteStatus=msg;renderNote();}click('noteClose',()=>{if(!noteOpen)return;if(draft!==(noteFile??'')){pending=true;noteStatus='Unsaved changes detected';renderNote();}else closeDoc('Document closed');});click('noteSaveClose',()=>{noteFile=draft;closeDoc('Saved and closed');});click('noteDiscard',()=>closeDoc('Simulated unsaved changes discarded'));click('noteCancel',()=>{pending=false;noteStatus='Close cancelled';renderNote();});click('noteReopen',()=>{if(noteFile!==null&&!noteOpen){draft=noteFile;noteOpen=true;noteStatus='Reopened the simulated saved file';}renderNote();});click('noteReset',()=>{draft='';noteFile=null;noteOpen=true;pending=false;noteStatus='New blank document';renderNote();});renderNote();
+const fields=["Task and intended result", "System boundary", "Inputs and sources", "Processing operations", "Output and destination", "Working information", "Persistent information", "Diagram and arrow legend", "Assumption or limitation"],work=Array.from({length:3},()=>Array(9).fill(''));let task=0;
+const tasks=['Calculate 17 + 6 and read the total.','Capture, view and retain a photograph.','Request and view a documentation webpage.'];
+function countWork(){put('worksheetCount',work[task].filter(x=>x.trim()).length+' of 9 fields completed for this exercise. Completion does not establish correctness.');}
+function renderWork(){setTabs('worksheetTabs',task);put('worksheetTask',tasks[task]);fields.forEach((_,i)=>{$('work'+i).value=work[task][i];});countWork();}
+fields.forEach((_,i)=>on('work'+i,()=>{work[task][i]=$('work'+i).value;countWork();hide('copyFallback',true);put('copyStatus','');}));all('button',$('worksheetTabs')).forEach((b,i)=>b.addEventListener('click',()=>{task=i;renderWork();}));renderWork();
+function workText(){return work.map((answers,j)=>['EXERCISE '+(j+1)+': '+['Calculator','Photograph','Browser'][j],...answers.map((a,k)=>fields[k]+': '+a)].join('\n')).join('\n\n');}
+click('copyWork',async()=>{const text=workText();try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);hide('copyFallback',true);put('copyStatus','Exercise work copied.');}catch(e){const f=$('copyFallback');f.hidden=false;f.value=text;f.focus();f.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}put('copyStatus',ok?'Exercise work copied.':'Clipboard access is unavailable. The text is selected; use your browser’s Copy command.');}});click('downloadWork',()=>{const url=URL.createObjectURL(new Blob([workText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ipos-independent-diagrams.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+const faults=[["You intended to enter 8, but the calculator received 9.", "Input", "The supplied information differs from the intended input."], ["The correct inputs 12 and 8 are supplied, but the application multiplies them instead of adding.", "Processing", "The performed operation differs from the required operation."], ["A result is known to have been calculated correctly, but it is not presented to the intended recipient.", "Output", "The supplied scenario identifies a problem delivering the result."], ["The document displays correctly, but the application reports a failure when saving it.", "Storage", "Visible output succeeded, but the persistence requirement remains unfulfilled or unverified."]];let faultIndex=0;
+function resetFault(){faultIndex=Number($('faultSelect').value);put('faultText',faults[faultIndex][0]);all('input[name="faultAnswer"]').forEach(r=>{r.checked=false;});disable('faultCheck',true);hide('faultFeedback',true);}
+$('faultSelect').addEventListener('change',resetFault);all('input[name="faultAnswer"]').forEach(r=>r.addEventListener('change',()=>{disable('faultCheck',false);hide('faultFeedback',true);}));click('faultCheck',()=>{const r=document.querySelector('input[name="faultAnswer"]:checked');if(!r)return;const correct=r.value===faults[faultIndex][1];put('faultVerdict',(correct?'Correct':'Review this answer')+' — '+faults[faultIndex][1]);$('faultVerdict').className=correct?'success':'failure';put('faultExplanation',faults[faultIndex][2]);hide('faultFeedback',false);});resetFault();
+const details=all('#quiz details');function quizLabel(){put('toggleAnswers',details.every(d=>d.open)?'Collapse all':'Reveal all');}details.forEach(d=>d.addEventListener('toggle',quizLabel));click('toggleAnswers',()=>{const open=!details.every(d=>d.open);details.forEach(d=>d.open=open);quizLabel();});
+
+const root=document.documentElement;let theme='auto';try{const saved=localStorage.getItem('lesson02-theme');if(['auto','light','dark'].includes(saved))theme=saved;}catch(e){}function applyTheme(){if(theme==='auto')delete root.dataset.theme;else root.dataset.theme=theme;$('theme').textContent='Theme: '+theme;}$('theme').addEventListener('click',()=>{theme=({auto:'light',light:'dark',dark:'auto'})[theme];applyTheme();try{localStorage.setItem('lesson02-theme',theme);}catch(e){}});applyTheme();$('print').addEventListener('click',()=>window.print());
+const navLinks=all('nav a');const titles=all('main h1,main h2');let scheduled=false;function progress(){scheduled=false;const max=root.scrollHeight-innerHeight;$('readingBar').style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):100)+'%';let active='intro';titles.forEach(h=>{if(h.getBoundingClientRect().top<=115)active=h.id;});navLinks.forEach(a=>{const yes=a.getAttribute('href')==='#'+active;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(progress);}}, {passive:true});addEventListener('resize',progress);all('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false;}));progress();
+</script></body></html>
